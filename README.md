@@ -31,5 +31,8 @@ Para lanzarla a mano: *Actions › Actualizar mercado › Run workflow*.
 
 ## Pendiente
 
-- Idealista: la integración está preparada pero desactivada. Necesita que Idealista conceda acceso a su API y guardar las credenciales como *secrets* del repositorio; nunca en el código.
+- Idealista: `scripts/ofertas.py` trae cada mañana las ofertas de vivienda de Zaragoza (alquiler y venta) con la API oficial y las muestra en Cartera y rentabilidad, con la foto principal y el enlace a cada anuncio. Está desactivada hasta que Idealista conceda acceso: entonces hay que guardar `IDEALISTA_API_KEY` e `IDEALISTA_API_SECRET` en Settings › Secrets and variables › Actions. Las claves nunca van en el código. Sin ellas el script no hace ninguna llamada.
+  - Solo se guardan los campos que usa la app (sin datos de contacto). Las fotos no se copian: se enlaza la miniatura que da la API.
+  - Son anuncios de terceros: no forman parte de la cartera ni de sus indicadores.
+  - Por defecto hace una petición por operación al día (`OFERTAS_PAGINAS=1`) para no pasar del cupo del plan gratuito.
 - Fases 4 a 8 del plan (gestión integral, laboratorio de decisiones, asistente, integración con el cuadro de mando definitivo).

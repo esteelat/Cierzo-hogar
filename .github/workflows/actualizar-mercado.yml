@@ -25,6 +25,12 @@ jobs:
           python-version: "3.12"
       - name: Comprobar fuentes y actualizar datos
         run: python scripts/actualizar.py
+      - name: Ofertas de Idealista (API oficial)
+        # Sin los secrets no hace ninguna llamada y deja las ofertas como estaban.
+        env:
+          IDEALISTA_API_KEY: ${{ secrets.IDEALISTA_API_KEY }}
+          IDEALISTA_API_SECRET: ${{ secrets.IDEALISTA_API_SECRET }}
+        run: python scripts/ofertas.py
       - name: Guardar cambios
         run: |
           git config user.name "cierzo-hogar-bot"
