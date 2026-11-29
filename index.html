@@ -1449,7 +1449,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 
-.mk-l{height:470px;border-radius:10px;background:#EEE7D7;z-index:0}
+.mk-l{height:600px;border-radius:10px;background:#EEE7D7;z-index:0}
 .sin-calles .mk-l{background:#F3EFE6}
 .mk-tiles{font-size:12px;color:var(--muted);margin:6px 0 0}
 .mk-lab{display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -1458,6 +1458,65 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-container{font-family:Inter,system-ui,sans-serif}
 .mzp{cursor:pointer}.mzp.sel{stroke:#C9A15B;stroke-width:3.5}
 @media(max-width:700px){.mk-l{height:360px}}
+
+.mk-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.mk-wrap .mk-map{margin:0}
+.mk-wrap .mk-l{border-radius:0}
+.mk-float{position:absolute;z-index:500;top:14px;left:14px;width:300px;max-height:calc(100% - 28px);overflow:auto;background:var(--surface);border-radius:12px;box-shadow:0 12px 32px -12px rgba(10,25,19,.35);padding:14px 16px}
+.mk-float h3{margin:2px 0 8px;font-size:17px;line-height:1.2}
+.mk-float h4{font-size:11.5px;color:var(--muted);font-weight:650;margin:12px 0 6px}
+.fl-h{display:flex;justify-content:space-between;gap:8px}.fl-h .x{border:0;background:var(--beige-2);width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none}
+.fl-t{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fl-t div{background:#EAF2EE;border-radius:8px;padding:8px 10px}
+.fl-t span{display:block;font-size:11.5px;color:var(--muted)}.fl-t b{font-size:17px;font-variant-numeric:tabular-nums}.fl-t small{display:block;font-size:11px;color:var(--muted)}
+.fl-b{display:grid;grid-template-columns:92px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:12px;padding:3px 0}
+.fl-b div{position:relative;height:9px;background:var(--line-2);border-radius:5px}
+.fl-b i{position:absolute;left:0;top:0;bottom:0;background:var(--brand);border-radius:5px}
+.fl-b em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#C9A15B;border-radius:1px}
+.fl-b b{text-align:right;font-variant-numeric:tabular-nums}
+.fl-op{font-size:12.5px;background:var(--beige-2);border-radius:8px;padding:8px 10px;margin:10px 0 0;line-height:1.45}
+.fl-a{display:flex;gap:6px;margin-top:10px}.fl-a .btn{font-size:12.5px;padding:6px 10px;text-decoration:none}
+.mk-legf{position:absolute;z-index:500;right:12px;bottom:34px;background:var(--surface);border-radius:10px;box-shadow:0 10px 26px -12px rgba(10,25,19,.35);padding:10px 12px;display:grid;gap:4px;font-size:11.5px;min-width:150px}
+.mk-legf b{font-size:12px;margin-bottom:2px}
+.mk-legf span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.mk-legf i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.mk-legf .lg-dot{border-radius:50%;background:#C9A15B}
+.mk-rankd{margin-top:12px}.mk-rankd summary{cursor:pointer;font-size:13px;margin-bottom:8px}
+.mk-rankd #mkRank{max-width:720px}
+@media(max-width:900px){.mk-float{position:static;width:auto;max-height:none;box-shadow:none;border-top:1px solid var(--line);border-radius:0}.mk-legf{position:static;box-shadow:none;border-top:1px solid var(--line);border-radius:0;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.mk-l{height:420px}}
+
+.cr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.inm{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);cursor:pointer;transition:box-shadow .2s,transform .2s}
+.inm:hover,.inm:focus-visible{box-shadow:0 14px 30px -18px rgba(10,25,19,.5);transform:translateY(-2px);outline:none}
+.inm.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.inm-f{position:relative}.inm-img{display:block;width:100%;height:auto}
+.inm-tag{position:absolute;top:10px;left:10px;background:var(--surface);border-radius:999px;font-size:11px;font-weight:650;padding:3px 9px}
+.inm-il{position:absolute;bottom:6px;right:8px;font-size:10px;color:rgba(19,38,30,.55)}
+.inm-b{padding:12px 14px 14px;display:grid;gap:8px}
+.inm-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.inm-t b{display:block;font-size:14px;line-height:1.3}.inm-t span{font-size:12px;color:var(--muted)}
+.inm-p{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.inm-p b{font-size:19px;font-variant-numeric:tabular-nums}.inm-p small{font-size:12px;color:var(--muted);font-weight:500}.inm-p span{font-size:12px;color:var(--muted)}
+.ring{--p:50;--c:#2F8F6F;flex:none;width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;font-size:12.5px;font-weight:700;background:radial-gradient(closest-side,var(--surface) 76%,transparent 78%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line-2) 0)}
+.pz{justify-self:start;font-size:11.5px;font-weight:650;border-radius:999px;padding:3px 9px}
+.pz.ok{background:#E4EFEA;color:#1F5A47}.pz.alto{background:#F6E1DC;color:#8E3B2E}.pz.bajo{background:#E3ECF6;color:#2E4F7A}
+.fi-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0 4px}
+.gauge{display:grid;justify-items:center;text-align:center;gap:2px}.gauge svg{width:100%;max-width:190px}.gauge b{font-size:17px;margin-top:-6px}.gauge span{font-size:11px;color:var(--muted)}
+.fi-sc{display:flex;gap:10px;align-items:center}.fi-sc .ring{width:58px;height:58px;font-size:16px}.fi-sc b{display:block;font-size:14px}.fi-sc span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+@media(max-width:600px){.fi-top{grid-template-columns:1fr}}
+
+.kb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.kb-c{background:var(--beige-2);border-radius:12px;padding:12px;min-width:0}
+.kb-c header{display:flex;align-items:center;gap:8px;font-size:13px}
+.kb-c header em{margin-left:auto;font-style:normal;font-weight:700;background:var(--surface);border-radius:999px;padding:1px 9px;font-size:12px}
+.kb-dot{width:10px;height:10px;border-radius:50%;border:2px solid #C9A15B;background:var(--surface);flex:none}.kb-dot.fin{background:#C9A15B}
+.kb-s{font-size:11.5px;color:var(--muted);margin:4px 0 10px}
+.kb-i{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;font-size:12.5px}
+.kb-ih{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.kb-sv{font-size:10.5px;font-weight:650;border-radius:999px;padding:2px 7px}.kb-sv.a{background:#E4EFEA;color:#1F5A47}.kb-sv.v{background:#F4EAD3;color:#7A5714}
+.kb-i p{margin:5px 0 0;color:var(--muted)}
+.kb-m{display:flex;justify-content:space-between;gap:6px;align-items:baseline}.kb-m b{color:var(--text);white-space:nowrap}
+.kb-more{font-size:12px;color:var(--muted);text-align:center;margin:4px 0 0}
+@media(max-width:1100px){.kb{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;padding-bottom:6px}}
 
 </style>
 </head>
@@ -1678,7 +1737,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <label>Superficie media <input type="range" id="mkM2" min="0" max="95" step="5" aria-label="Superficie media mínima"><span id="mkM2T"></span></label>
             <span class="off" title="Las estadísticas públicas no separan por habitaciones ni tipo de vivienda. Llegará con los anuncios de la fase 7.">Habitaciones y tipo de vivienda: sin datos públicos</span>
             <span>Periodo: 2024 · Fuente: AEAT</span></div>
-          <div class="g2" style="margin:0"><div><div class="mk-map" id="mkMapa"></div><div class="mk-leg" id="mkLeg"></div></div><div id="mkRank"></div></div>
+          <div class="mk-wrap"><div class="mk-map" id="mkMapa"></div><aside class="mk-float" id="mkFloat" aria-live="polite"></aside><div class="mk-legf" id="mkLeg"></div></div>
+          <details class="mk-rankd"><summary class="lnk">Ver el ranking de todas las zonas</summary><div id="mkRank"></div></details>
           <p class="nota" id="mkNota"></p></div>
         <div class="panel mb" id="mkFicha"></div>
         <div class="panel mb"><div class="panel-h"><div><h2>Radar de oportunidades y cambios de mercado</h2><p>Señales calculadas con los datos cargados, con su fuente, fecha, impacto y confianza</p></div></div><div class="sen-g" id="mkSen"></div></div>
@@ -1695,7 +1755,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="panel mb"><div class="panel-h"><div><h2>Comparativa de la cartera</h2><p>Pulsa un inmueble para ver su ficha</p></div>
           <div class="mk-ctrl" style="margin:0"><div class="seg" data-seg="crOp"><button data-v="todas" class="on">Todos</button><button data-v="alq">Alquiler</button><button data-v="venta">Venta</button></div>
           <label>Ordenar por <select id="crOrden"><option value="indice">Índice de atractivo</option><option value="neta">Rentabilidad neta</option><option value="zona">Precio frente a la zona</option><option value="ingresos">Ingresos para Cierzo</option><option value="desv">Desviación de gastos</option></select></label></div></div>
-          <div class="tw" id="crTabla"></div></div>
+          <div class="cr-cards" id="crCards"></div><details class="mk-rankd"><summary class="lnk">Ver como tabla</summary><div class="tw" id="crTabla"></div></details></div>
         <div class="g2"><div class="panel" id="crFicha"></div>
           <div><div class="panel mb"><div class="panel-h"><div><h2>Pesos del índice de atractivo</h2><p>Puntuación interna de 0 a 100, no es una tasación</p></div></div><div id="crPesos"></div></div>
             <div class="panel"><div class="panel-h"><div><h2 id="crCompT">Comparables</h2><p>Anuncios parecidos que guardas a mano</p></div></div><div id="crCompL"></div>
@@ -1706,6 +1766,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <section class="vista" id="v-comercial">
         <div class="ph"><div><h2 class="ph-t">De cada contacto a la firma</h2><p>Embudo comercial, canales y captación de propietarios con datos simulados, y un simulador de alquiler para los clientes jóvenes.</p><div class="chips" data-chips="comercial"></div></div></div>
         <div class="kstrip" id="cmK"></div>
+        <div class="panel mb"><div class="panel-h"><div><h2>Pipeline comercial</h2><p>Operaciones abiertas por etapa. Contactos simulados y anónimos.</p></div><div class="seg" data-seg="cmServ"><button data-v="todos" class="on">Todos</button><button data-v="Alquiler">Alquiler</button><button data-v="Compraventa">Compraventa</button></div></div><div class="kb" id="cmKb"></div></div>
         <div class="g2"><div class="panel"><div class="panel-h"><div><h2>Embudo comercial</h2><p>Cuántos contactos llegan a cada etapa</p></div></div><div id="cmEmb"></div></div>
           <div class="panel"><div class="panel-h"><div><h2>Motivos de pérdida</h2><p>Operaciones que no siguieron adelante</p></div></div><div id="cmMot"></div></div></div>
         <div class="panel mb"><div class="panel-h"><div><h2>Canales de captación</h2><p>Qué canal trae más contactos, visitas y operaciones cerradas</p></div></div><div class="tw" id="cmCan"></div></div>
@@ -3036,10 +3097,12 @@ const MK={op:"alq",met:"alq",sel:"50005",max:800,minM2:0};
 const ZCENT=["50001","50004","50005","50006","50008","50009"],ZPROX=["50002","50003","50007","50010","50014","50015","50017","50018"];
 const fuenteLink=k=>`<a href="${MERC.fuentes[k].url}" target="_blank" rel="noopener">${MERC.fuentes[k].corto}</a>`;
 const metOp=()=>MK.op==="comp"?["vref"]:["alq","alqN","m2alq","tension","rent","viv"];
-function escala(v,min,max){const t=max>min?(v-min)/(max-min):.5;const a=[232,240,234],b=[23,63,53];return `rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*t)).join(",")})`}
+const CLR=["#E6EFE9","#BFD9C9","#88B8A2","#4E8B72","#1F5A47"];
+function cortes(vals){const o=[...vals].sort((a,b)=>a-b);return [.2,.4,.6,.8].map(q=>o[Math.round(q*(o.length-1))])}
+function escala(v){const b=MK.cortes||[];let i=0;while(i<b.length&&v>b[i])i++;return CLR[i]}
 function zonasVisibles(){return ZON.filter(z=>!z.fuera||true).filter(z=>z.alq<=MK.max&&z.m2>=MK.minM2)}
 function pintarMercado(){
-  const m=MET[MK.met],vis=zonasVisibles(),vals=ZON.map(z=>z[m.k]),min=Math.min(...vals),max=Math.max(...vals);
+  const m=MET[MK.met],vis=zonasVisibles(),vals=ZON.map(z=>z[m.k]),min=Math.min(...vals),max=Math.max(...vals);MK.cortes=cortes(vals);
   const ult=k=>MERC.ciudad.filter(c=>c.ind===k).slice(-1)[0];
   const cv=ult("Compraventas de vivienda en 12 meses"),pr=ult("Precio registral de la vivienda"),po=ult("Precio ofertado en alquiler");
   $("mkK").innerHTML=[
@@ -3057,7 +3120,7 @@ function pintarMercado(){
   $("mkRank").innerHTML=`<div class="rk-h"><b>${m.n}</b><span>${m.u}</span></div>`+orden.map(z=>`<button type="button" class="rk ${z.cp===MK.sel?"on":""}" data-cp="${z.cp}"><span class="rk-n">${z.cp} · ${z.n}</span><span class="rk-b"><i style="width:${z[m.k]/top*100}%"></i></span><span class="rk-v">${m.f(z[m.k])}</span></button>`).join("")+`<div class="rk-mun">Municipio: <b>${MK.met==="tension"?MET.tension.f((MUN.alqN/MUN.alq-1)*100):m.f(MUN[m.k])}</b></div>`;
   $("mkRank").querySelectorAll(".rk").forEach(b=>b.onclick=()=>{MK.sel=b.dataset.cp;MK.mover=true;pintarMercado()});
   $("mkNota").innerHTML=`${m.d} Fuente: ${fuenteLink(m.src)}. ${MK.op==="comp"?"Para compraventa no hay precios por código postal en fuentes abiertas: se muestra el valor de referencia del Catastro y, arriba, el precio registral de toda la ciudad.":""}`;
-  pintarFichaZona();pintarSenales();pintarHistorico();pintarSync();
+  pintarFloat(m);pintarFichaZona();pintarSenales();pintarHistorico();pintarSync();
 }
 /* Mapa real: límites oficiales de los códigos postales (CNIG/CartoCiudad), con
    Leaflet incluido en la página. El callejero de OpenStreetMap se ve donde el
@@ -3077,7 +3140,8 @@ const osmLink=cp=>`https://www.openstreetmap.org/search?query=${encodeURICompone
 function dibujarMapaZ(m,vis,min,max){
   const vset=new Set(vis.map(z=>z.cp)),cart=typeof CART!=="undefined"?CART:[];
   const estilo=cp=>{const z=ZON.find(x=>x.cp===cp);if(!z)return {fill:"#D9D4C7",op:.45,tip:`${cp} · sin datos de la AEAT`};return {fill:escala(z[m.k],min,max),op:vset.has(cp)?.85:.15,z}};
-  $("mkLeg").innerHTML=`<span class="lg-g"><i style="background:${escala(min,min,max)}"></i>${m.f(min)}</span><span class="lg-bar"></span><span class="lg-g"><i style="background:${escala(max,min,max)}"></i>${m.f(max)}</span><span class="lg-g"><i style="background:#D9D4C7"></i>sin datos</span><span class="lg-s"><i class="lg-dot"></i> inmuebles de Cierzo (simulados) · límites oficiales de los códigos postales (CNIG/CartoCiudad)</span>`;
+  const cb=MK.cortes,et=[`hasta ${m.f(cb[0])}`,`${m.f(cb[0])} – ${m.f(cb[1])}`,`${m.f(cb[1])} – ${m.f(cb[2])}`,`${m.f(cb[2])} – ${m.f(cb[3])}`,`más de ${m.f(cb[3])}`];
+  $("mkLeg").innerHTML=`<b>${m.n}</b>`+CLR.map((c,i)=>`<span><i style="background:${c}"></i>${et[i]}</span>`).join("")+`<span><i style="background:#D9D4C7"></i>sin datos</span><span><i class="lg-dot"></i>Cierzo (simulado)</span>`;
   if(window.L)return mapaLeaflet(m,estilo,cart);
   /* Sin Leaflet: los mismos límites dibujados en SVG */
   const W=720,H=470,[[la0,lo0],[la1,lo1]]=BBOX,k=Math.cos(41.65*Math.PI/180);
@@ -3095,14 +3159,14 @@ function mapaLeaflet(m,estilo,cart){
   const el=$("mkMapa");
   if(!LMAP){
     el.innerHTML=`<div id="mkL" class="mk-l" role="region" aria-label="Mapa de Zaragoza por códigos postales"></div><p class="mk-tiles" id="mkTiles" hidden>El callejero de fondo no se puede cargar en esta vista; se muestran los límites oficiales de cada código postal. En la web de GitHub se ve con las calles.</p>`;
-    LMAP=L.map("mkL",{scrollWheelZoom:false,zoomSnap:.25,attributionControl:true});
+    LMAP=L.map("mkL",{scrollWheelZoom:false,zoomSnap:.25,attributionControl:true,zoomControl:false});L.control.zoom({position:"topright"}).addTo(LMAP);
     LMAP.attributionControl.setPrefix(false);
     const t=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · límites: CNIG/CartoCiudad'}).addTo(LMAP);
     let fallos=0;t.on("tileerror",()=>{if(++fallos===1){$("mkTiles").hidden=false;el.classList.add("sin-calles")}});
-    LMAP.fitBounds(BBOX);
+    LMAP.fitBounds(BBOX,{paddingTopLeft:[window.innerWidth>900?300:0,0]});
   }
   if(LGEO)LGEO.remove();if(LMK)LMK.remove();
-  LGEO=L.geoJSON(GEO,{style:f=>{const cp=f.properties.cp,e=estilo(cp),sel=cp===MK.sel;return {color:sel?"#C9A15B":"#ffffff",weight:sel?4:1.3,fillColor:e.fill,fillOpacity:e.z?e.op*.85:.35}},
+  LGEO=L.geoJSON(GEO,{style:f=>{const cp=f.properties.cp,e=estilo(cp),sel=cp===MK.sel;return {color:sel?"#C9A15B":"#ffffff",weight:sel?4:1.3,fillColor:e.fill,fillOpacity:e.z?e.op*.88:.35}},
     onEachFeature:(f,l)=>{const cp=f.properties.cp,e=estilo(cp);
       l.bindTooltip(e.z?`<b>${cp} · ${escR(e.z.n)}</b><br>${m.n}: ${m.f(e.z[m.k])}`:escR(e.tip),{sticky:true});
       if(e.z)l.on("click",()=>{MK.sel=cp;pintarMercado()})}}).addTo(LMAP);
@@ -3110,6 +3174,20 @@ function mapaLeaflet(m,estilo,cart){
     return L.marker(c,{interactive:false,keyboard:false,icon:L.divIcon({className:"mk-lab",iconSize:[34,20],iconAnchor:[17,10],html:`<span>${z.cp.slice(3)}</span>${n?`<i>${n}</i>`:""}`})})}).filter(Boolean)).addTo(LMAP);
   requestAnimationFrame(()=>{LMAP.invalidateSize();
     if(MK.mover&&MK.sel){const lay=LGEO.getLayers().find(l=>l.feature.properties.cp===MK.sel);if(lay)LMAP.flyToBounds(lay.getBounds(),{maxZoom:13.5,padding:[30,30],duration:.6})}MK.mover=false});
+}
+function pintarFloat(m){
+  const z=ZON.find(x=>x.cp===MK.sel)||null,ref=MUN;
+  const bar=(l,v,r,f)=>{const mx=Math.max(v,r)*1.12;return `<div class="fl-b"><span>${l}</span><div><i style="width:${v/mx*100}%"></i><em style="left:${r/mx*100}%" title="Ciudad"></em></div><b>${f(v)}</b></div>`};
+  if(!z){$("mkFloat").innerHTML=`<h3>Zaragoza</h3><p class="k-s">Pulsa una zona del mapa para ver sus datos.</p><div class="fl-t"><div><span>Alquiler medio</span><b>${eur(ref.alq)}</b></div><div><span>Contratos nuevos</span><b>${eur(ref.alqN)}</b></div><div><span>Rentabilidad bruta</span><b>${num(ref.rent,1)} %</b></div><div><span>Viviendas alquiladas</span><b>${num(ref.viv)}</b></div></div>`;return}
+  const op=oportunidadesZona(z);
+  $("mkFloat").innerHTML=`<div class="fl-h"><div><span class="k-s">${z.cp}</span><h3>${escR(z.n)}</h3></div><button class="x" type="button" id="flX" aria-label="Quitar selección">×</button></div>
+   <div class="fl-t"><div><span>Alquiler medio</span><b>${eur(z.alq)}</b><small>al mes</small></div><div><span>Contratos nuevos</span><b>${eur(z.alqN)}</b><small>+${num(z.tension,0)} % sobre el medio</small></div></div>
+   <h4>Frente a la ciudad <span class="k-s">(la marca es la media)</span></h4>
+   ${bar("Alquiler medio",z.alq,ref.alq,eur)}${bar("Alquiler por m²",z.m2alq,ref.m2alq,v=>num(v,1)+" €")}${bar("Rentabilidad",z.rent,ref.rent,v=>num(v,1)+" %")}${bar("Superficie",z.m2,ref.m2,v=>v+" m²")}
+   ${op.length?`<p class="fl-op">${op[0]}</p>`:""}
+   <div class="fl-a"><a class="btn" href="#mkFicha" id="flFicha">Ficha completa</a><a class="btn" href="${gmaps(z.cp)}" target="_blank" rel="noopener">Google Maps</a></div>`;
+  $("flX").onclick=()=>{MK.sel=null;pintarMercado()};
+  $("flFicha").onclick=e=>{e.preventDefault();$("mkFicha").scrollIntoView({behavior:"smooth",block:"start"})};
 }
 function oportunidadesZona(z){
   const o=[];
@@ -3261,8 +3339,27 @@ function pintarCartera(){
     .map(([l,v,s])=>`<div class="k"><div class="k-l">${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`).join("");
   segOn("crOp",CR.op);$("crOrden").value=CR.orden;
   $("crTabla").innerHTML=`<table class="md-t cr-t"><thead><tr><th>Inmueble</th><th>Operación</th><th class="num">Precio</th><th class="num">€/m² frente a referencia</th><th class="num">Rent. neta</th><th class="num">Índice</th><th>Estado</th></tr></thead><tbody>${filas.map(({c,e,i})=>`<tr class="${c.id===CR.sel?"on":""}" data-inm="${c.id}" tabindex="0"><td><b>${c.id}</b> ${c.desc}<div class="k-s">${e.z.n}</div></td><td>${c.op.replace(" con gestión integral"," + gestión")}</td><td class="num">${c.op==="Venta"?eur(c.precio):eur(c.precio)+"/mes"}</td><td class="num ${e.difZona>=20?"down":e.difZona<=-5?"up":""}">${(e.difZona>=0?"+":"")+num(e.difZona,0)+" %"}<div class="k-s">${c.op==="Venta"?"precio registral ciudad":"contratos nuevos zona"}</div></td><td class="num">${e.neta==null?"—":num(e.neta,1)+" %"}</td><td class="num"><span class="idx" style="--v:${i.total}">${num(i.total,0)}</span></td><td>${c.estadoCom}${e.extra?` <span class="chip simulado" style="cursor:default">gasto extra</span>`:""}</td></tr>`).join("")}</tbody></table>`;
+  $("crCards").innerHTML=filas.map(({c,e,i})=>tarjetaInm(c,e,i)).join("");
+  $("crCards").querySelectorAll(".inm").forEach(el=>{const go=()=>{CR.sel=el.dataset.inm;pintarCartera();$("crFicha").scrollIntoView({behavior:"smooth",block:"start"})};el.onclick=go;el.onkeydown=ev=>{if(ev.key==="Enter")go()}});
   $("crTabla").querySelectorAll("tr[data-inm]").forEach(r=>{r.onclick=()=>{CR.sel=r.dataset.inm;pintarCartera()};r.onkeydown=ev=>{if(ev.key==="Enter"){CR.sel=r.dataset.inm;pintarCartera()}}});
   pintarFichaInm();pintarZonasCart(todas);pintarPesos();pintarComparables();
+}
+function fachada(c){
+  const z=ZON.findIndex(q=>q.cp===c.cp),h=[150,32,205,95,18,260,120,340][z%8],pisos=c.op==="Venta"?5:4,ven=3;
+  let w="";for(let f=0;f<pisos;f++)for(let v=0;v<ven;v++)w+=`<rect x="${70+v*42}" y="${34+f*26}" width="22" height="15" rx="2" fill="${(f*ven+v)%5===c.hab%5?"#F3D9A4":"#DCE7E1"}"/>`;
+  return `<svg viewBox="0 0 260 170" class="inm-img" aria-hidden="true"><rect width="260" height="170" fill="hsl(${h} 28% 88%)"/><circle cx="214" cy="34" r="16" fill="hsl(${h} 45% 95%)"/><rect x="56" y="22" width="148" height="${pisos*26+20}" rx="3" fill="hsl(${h} 18% 62%)"/><rect x="56" y="18" width="148" height="8" rx="2" fill="hsl(${h} 18% 48%)"/>${w}<rect x="114" y="${pisos*26+18}" width="32" height="24" rx="2" fill="hsl(${h} 25% 35%)"/>${c.terraza?`<rect x="62" y="${34+26+15}" width="130" height="4" rx="1" fill="hsl(${h} 18% 40%)"/>`:""}<rect y="${pisos*26+42}" width="260" height="${170-(pisos*26+42)}" fill="hsl(${h} 20% 78%)"/></svg>`;
+}
+function anillo(v10){const p=Math.max(0,Math.min(10,v10))*10,c=v10>=7?"#2F8F6F":v10>=5.5?"#C9A15B":"#C0614F";return `<span class="ring" style="--p:${p};--c:${c}" title="Índice de atractivo ${num(v10,1)} de 10">${num(v10,1)}</span>`}
+function etiquetaPrecio(d){return d>5?`<span class="pz alto">Por encima de la referencia</span>`:d<-5?`<span class="pz bajo">Por debajo de la referencia</span>`:`<span class="pz ok">Precio ajustado</span>`}
+function tarjetaInm(c,e,i){return `<article class="inm ${c.id===CR.sel?"on":""}" data-inm="${c.id}" tabindex="0" role="button" aria-label="${c.id}, ${escR(c.desc)}">
+  <div class="inm-f">${fachada(c)}<span class="inm-tag">${c.estadoCom}</span><span class="inm-il">ilustración</span></div>
+  <div class="inm-b"><div class="inm-t"><div><b>${escR(c.desc)}</b><span>${c.id} · ${escR(e.z.n)}</span></div>${anillo(i.total/10)}</div>
+   <div class="inm-p"><b>${c.op==="Venta"?eur(c.precio):eur(c.precio)+"<small>/mes</small>"}</b><span>${c.m2} m² · ${c.hab} hab.</span></div>
+   ${etiquetaPrecio(e.difZona)}${e.extra?`<span class="pz alto">Gasto extraordinario</span>`:""}</div></article>`}
+function medidor(v,ref,u){
+  const lo=ref*.7,hi=ref*1.3,t=Math.max(0,Math.min(1,(v-lo)/(hi-lo))),a=Math.PI*(1-t),R=70,cx=90,cy=84;
+  const x=cx+R*Math.cos(a),y=cy-R*Math.sin(a),rx=cx+R*Math.cos(Math.PI/2),ry=cy-R;
+  return `<div class="gauge"><svg viewBox="0 0 180 100" aria-hidden="true"><path d="M20 84 A70 70 0 0 1 160 84" fill="none" stroke="var(--line-2)" stroke-width="12" stroke-linecap="round"/><path d="M20 84 A70 70 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${t>.58?"#C0614F":t<.42?"#2F8F6F":"#C9A15B"}" stroke-width="12" stroke-linecap="round"/><line x1="${rx}" y1="${ry-8}" x2="${rx}" y2="${ry+8}" stroke="var(--text)" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#fff" stroke="var(--text)" stroke-width="2"/></svg><b>${num(v,u==="€/m²"&&v>100?0:1)} ${u}</b><span>Referencia ${num(ref,ref>100?0:1)} ${u} · la marca superior es la referencia</span></div>`;
 }
 function pintarFichaInm(){
   const c=CART.find(x=>x.id===CR.sel),e=economia(c),ix=indice(c),venta=c.op==="Venta";
@@ -3274,6 +3371,7 @@ function pintarFichaInm(){
     <dt>Precio</dt><dd><b>${venta?eur(c.precio):eur(c.precio)+" al mes"}</b> · ${num(e.m2p,venta?0:1)} €/m² · ${venta?`precio registral de la ciudad ${num(PREC_REG)} €/m²`:`contratos nuevos de la zona ${num(e.refM2,1)} €/m²`} (${e.difZona>=0?"+":""}${num(e.difZona,0)} %)</dd>
     <dt>Ubicación</dt><dd><a href="${gmaps(c.cp)}" target="_blank" rel="noopener">Ver la zona ${c.cp} en Google Maps</a> <span class="k-s">(los inmuebles simulados no tienen dirección exacta)</span></dd>
     <dt>Fotografías y documentos</dt><dd class="k-s">Se añadirán cuando la cartera tenga inmuebles reales. Contratos: fase 4.</dd></dl>
+   <div class="fi-top">${medidor(e.m2p,e.refM2,venta?"€/m²":"€/m² al mes")}<div class="fi-sc">${anillo(ix.total/10)}<div><b>Índice de atractivo</b><span>${num(ix.total/10,1)} de 10 · ${ix.total>=70?"muy atractivo":ix.total>=55?"atractivo con mejoras":"necesita cambios"}</span>${etiquetaPrecio(e.difZona)}</div></div></div>
    <h4>Panel económico ${venta?"":"(enero a noviembre)"}</h4>
    <div class="tw"><table class="md-t"><thead><tr><th></th><th class="num">Previsto</th><th class="num">Real</th><th class="num">Diferencia</th></tr></thead><tbody>
     ${venta?"":`<tr><td>Renta cobrada por el propietario</td><td class="num">${eur(e.rentaP)}</td><td class="num">${eur(e.rentaR)}</td><td class="num ${e.rentaR<e.rentaP?"down":""}">${eur(e.rentaR-e.rentaP)}</td></tr>`}
@@ -3348,12 +3446,24 @@ function pintarComercial(){
   const tMedio=cerr.reduce((t,c)=>t+c.dias,0)/(cerr.length||1);
   $("cmK").innerHTML=[["Contactos recibidos",num(n),"enero a noviembre · simulados"],["Visitas realizadas",num(vis),`${num(vis/n*100,0)} % de los contactos`],["Operaciones cerradas",num(cerr.length),`${num(cerr.length/n*100,1)} % de conversión · ${num(perd.length)} perdidas`],["Tiempo medio de cierre",num(tMedio,0)+" días",`honorarios generados: ${eur(ing)}`]]
     .map(([l,v,s])=>`<div class="k"><div class="k-l">${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`).join("");
+  pintarKanban();
   $("cmEmb").innerHTML=ETAPAS.map((e,i)=>{const v=alcanz[i],p=i?v/alcanz[i-1]*100:100;return `<div class="emb-r"><span class="emb-n">${i+1}. ${e}</span><span class="emb-b"><i style="width:${v/n*100}%"></i></span><b>${num(v)}</b><span class="emb-p">${i?num(p,0)+" % pasa":""}</span></div>`}).join("");
   const mot={};perd.forEach(c=>mot[c.motivo]=(mot[c.motivo]||0)+1);
   $("cmMot").innerHTML=Object.entries(mot).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="emb-r sm"><span class="emb-n">${m}</span><span class="emb-b"><i style="width:${v/perd.length*100}%;background:var(--crit)"></i></span><b>${v}</b><span class="emb-p">${num(v/perd.length*100,0)} %</span></div>`).join("");
   $("cmCan").innerHTML=`<table class="md-t"><thead><tr><th>Canal</th><th class="num">Contactos</th><th class="num">Visitas</th><th class="num">Cerradas</th><th class="num">Conversión</th><th class="num">Coste de captación</th></tr></thead><tbody>${CANALES.map(ca=>{const a=CRM.filter(c=>c.canal===ca),v=a.filter(c=>c.etapa>=4).length,ce=a.filter(c=>c.cerrada).length;return {ca,a:a.length,v,ce,conv:a.length?ce/a.length*100:0}}).sort((x,y)=>y.ce-x.ce).map(x=>`<tr><td>${x.ca}</td><td class="num">${x.a}</td><td class="num">${x.v}</td><td class="num">${x.ce}</td><td class="num"><b>${num(x.conv,1)} %</b></td><td class="num k-s">sin dato</td></tr>`).join("")}</tbody></table><p class="nota">El coste por canal aparecerá cuando se registre el gasto de marketing separado por canal; el presupuesto solo tiene el total mensual.</p>`;
   $("cmCapt").innerHTML=`<table class="md-t"><thead><tr><th>Propietario e inmueble</th><th>Servicio</th><th>Contacto</th><th>Estado</th><th>Próxima acción</th><th>Responsable</th><th class="num">Ingreso posible</th></tr></thead><tbody>${CAPT.map(o=>{const z=ZON.find(q=>q.cp===o.cp);return `<tr><td><b>${o.prop}</b><div class="k-s">${o.inm} · ${z?z.n:o.cp}</div></td><td>${o.serv}</td><td>${o.fecha}</td><td>${o.estado}</td><td>${o.accion}</td><td>${o.resp}</td><td class="num">${eur(o.serv==="Gestión integral"?PRECIO.gest*12:o.serv==="Venta"?PRECIO.comp:PRECIO.alq)}${o.serv==="Gestión integral"?"<div class='k-s'>al año</div>":""}</td></tr>`}).join("")}</tbody></table>`;
   pintarSimJoven();
+}
+const KB_COL=[{n:"Nuevos contactos",e:[0,1]},{n:"Interesados",e:[2]},{n:"Visitas",e:[3,4]},{n:"Negociación y documentación",e:[5,6,7]},{n:"Firmados",e:[8,9]}];
+const KBS={serv:"todos"};
+function pintarKanban(){
+  const base=CRM.filter(c=>KBS.serv==="todos"||c.serv===KBS.serv);
+  const col=k=>base.filter(c=>k.e.includes(c.etapa)&&(c.cerrada||!c.perdida)).sort((a,b)=>b.mes-a.mes||b.id-a.id);
+  const cols=KB_COL.map(k=>({...k,items:col(k)}));
+  $("cmKb").innerHTML=cols.map((k,i)=>{const hon=k.items.reduce((t,c)=>t+(c.serv==="Alquiler"?PRECIO.alq:PRECIO.comp),0);
+    return `<section class="kb-c"><header><span class="kb-dot ${i===cols.length-1?"fin":""}"></span><b>${k.n}</b><em>${k.items.length}</em></header><p class="kb-s">${i===cols.length-1?"Honorarios cobrados":"Honorarios posibles"}: ${eur(hon)}</p>
+     ${k.items.slice(0,3).map(c=>`<article class="kb-i"><div class="kb-ih"><b>Contacto ${String(c.id).padStart(3,"0")}</b><span class="kb-sv ${c.serv==="Alquiler"?"a":"v"}">${c.serv}</span></div><p>${ETAPAS[c.etapa]} · alta en ${MESL[c.mes]}</p><p class="kb-m"><span>${c.canal}</span><b>${eur(c.serv==="Alquiler"?PRECIO.alq:PRECIO.comp)}</b></p></article>`).join("")}
+     ${k.items.length>3?`<p class="kb-more">y ${k.items.length-3} más</p>`:""}</section>`}).join("");
 }
 function pintarSimJoven(){
   const ing=SJ.ingreso;
@@ -3384,7 +3494,7 @@ const GRUPO={dashboard:"General",presupuesto:"General",tesoreria:"General",radar
 function segOn(name,v){document.querySelectorAll(`[data-seg="${name}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 document.querySelectorAll("[data-seg]").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
   const n=sg.dataset.seg;UI[n]=b.dataset.v;segOn(n,b.dataset.v);
-  if(n==="dbSerie")pintarDashboard();else if(n.startsWith("pb"))pintarPresupuesto();else if(n==="cmiEst")pintarCMI();else if(n==="decNiv")pintarDecisiones();else if(n==="mdTab"){MOD.tab=b.dataset.v;pintarModelo()}else if(n==="mkOp"){MK.op=b.dataset.v;MK.met=MK.op==="comp"?"vref":"alq";pintarMercado()}else if(n==="crOp"){CR.op=b.dataset.v;pintarCartera()}else if(n==="rdFuente"){RD.fuente=b.dataset.v;RD.off=0;RD.sim={est:{},chk:{}};RD.sel=null;RD.modo="lista";RD.cats=new Set(RD_CK);pintarRadar()}}));
+  if(n==="dbSerie")pintarDashboard();else if(n.startsWith("pb"))pintarPresupuesto();else if(n==="cmiEst")pintarCMI();else if(n==="decNiv")pintarDecisiones();else if(n==="mdTab"){MOD.tab=b.dataset.v;pintarModelo()}else if(n==="mkOp"){MK.op=b.dataset.v;MK.met=MK.op==="comp"?"vref":"alq";pintarMercado()}else if(n==="cmServ"){KBS.serv=b.dataset.v;pintarKanban()}else if(n==="crOp"){CR.op=b.dataset.v;pintarCartera()}else if(n==="rdFuente"){RD.fuente=b.dataset.v;RD.off=0;RD.sim={est:{},chk:{}};RD.sel=null;RD.modo="lista";RD.cats=new Set(RD_CK);pintarRadar()}}));
 function pintarVista(v){({dashboard:pintarDashboard,presupuesto:pintarPresupuesto,tesoreria:()=>{pintarTesoreria();pintarTesRadar()},radar:pintarRadar,modelo:pintarModelo,mercado:pintarMercado,cartera:pintarCartera,comercial:pintarComercial,simulador:()=>pintarSim(false),cmi:pintarCMI,mapa:()=>pintarMapa(),decisiones:pintarDecisiones,informes:pintarInforme})[v]()}
 function pintarTodo(){pintarDecisiones();rdAvisos();bannerModelo();pintarVista(vista)}
 function ir(){
