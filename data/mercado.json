@@ -41,6 +41,16 @@
    "modo": "Copia fija · PDF, carga manual",
    "proxima": "—"
   },
+  "geo": {
+   "n": "Centro Nacional de Información Geográfica (CNIG) · CartoCiudad, límites de códigos postales (procesados en el repositorio ds-codigos-postales)",
+   "corto": "CNIG/CartoCiudad",
+   "url": "https://github.com/inigoflores/ds-codigos-postales",
+   "tipo": "Límites de los códigos postales",
+   "periodo": "2015",
+   "frecuencia": "Sin actualización periódica",
+   "modo": "Copia fija, simplificada a unos 25 m",
+   "proxima": "—"
+  },
   "padron": {
    "n": "Ayuntamiento de Zaragoza · Padrón municipal, octubre de 2025 (nota de prensa del 6 de noviembre de 2025)",
    "corto": "Padrón oct. 2025",

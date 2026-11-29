@@ -14,6 +14,10 @@ La web es un único archivo, `index.html`, que funciona sin servidor. Se publica
 
 Los objetivos, indicadores y relaciones del cuadro de mando son una **propuesta de la app** hasta que el grupo los apruebe (pantalla *Modelo de control*).
 
+## Mapa
+
+Los límites de los códigos postales son del Centro Nacional de Información Geográfica (CNIG, CartoCiudad), procesados en [ds-codigos-postales](https://github.com/inigoflores/ds-codigos-postales) y simplificados a unos 25 m (`data/cp-zaragoza.geojson`). El mapa usa Leaflet, incluido en la propia página, y el callejero de OpenStreetMap. Cada zona enlaza con Google Maps.
+
 ## Actualización automática
 
 `.github/workflows/actualizar-mercado.yml` ejecuta `scripts/actualizar.py` cada día a las 05:17 UTC.
