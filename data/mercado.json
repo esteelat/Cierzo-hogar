@@ -41,16 +41,6 @@
    "modo": "Copia fija · PDF, carga manual",
    "proxima": "—"
   },
-  "geo": {
-   "n": "Centro Nacional de Información Geográfica (CNIG) · CartoCiudad, límites de códigos postales (procesados en el repositorio ds-codigos-postales)",
-   "corto": "CNIG/CartoCiudad",
-   "url": "https://github.com/inigoflores/ds-codigos-postales",
-   "tipo": "Límites de los códigos postales",
-   "periodo": "2015",
-   "frecuencia": "Sin actualización periódica",
-   "modo": "Copia fija, simplificada a unos 25 m",
-   "proxima": "—"
-  },
   "padron": {
    "n": "Ayuntamiento de Zaragoza · Padrón municipal, octubre de 2025 (nota de prensa del 6 de noviembre de 2025)",
    "corto": "Padrón oct. 2025",
@@ -60,6 +50,56 @@
    "frecuencia": "Anual",
    "modo": "Copia fija",
    "proxima": "Con GitHub: API del Ayuntamiento, comprobación semanal"
+  },
+  "idealistaV": {
+   "n": "Idealista · Informe de precios de vivienda en venta, Zaragoza, octubre 2026 (sala de prensa)",
+   "corto": "Idealista venta, oct. 2026",
+   "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/venta/aragon/zaragoza-provincia/zaragoza/",
+   "tipo": "Precio de anuncio en venta por distrito",
+   "periodo": "oct. 2026",
+   "frecuencia": "Mensual",
+   "modo": "Copia fija · informe público, carga manual",
+   "proxima": "Carga manual del informe de noviembre"
+  },
+  "idealistaA": {
+   "n": "Idealista · Informe de precios de vivienda en alquiler, Zaragoza, octubre 2026 (sala de prensa)",
+   "corto": "Idealista alquiler, oct. 2026",
+   "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/aragon/zaragoza-provincia/zaragoza/",
+   "tipo": "Precio de anuncio en alquiler por distrito",
+   "periodo": "oct. 2026",
+   "frecuencia": "Mensual",
+   "modo": "Copia fija · informe público, carga manual",
+   "proxima": "Carga manual del informe de noviembre"
+  },
+  "fotocasaV": {
+   "n": "Fotocasa · Índice de precio de la vivienda en venta, Zaragoza capital, noviembre 2026",
+   "corto": "Fotocasa venta, nov. 2026",
+   "url": "https://www.fotocasa.es/es/indice-precio-vivienda/zaragoza-capital/todas-las-zonas",
+   "tipo": "Precio de anuncio en venta por distrito",
+   "periodo": "nov. 2026",
+   "frecuencia": "Mensual",
+   "modo": "Copia fija · índice público, carga manual",
+   "proxima": "Carga manual del índice de diciembre"
+  },
+  "fotocasaA": {
+   "n": "Fotocasa · Índice de precio de la vivienda en alquiler, Zaragoza capital, noviembre 2026",
+   "corto": "Fotocasa alquiler, nov. 2026",
+   "url": "https://www.fotocasa.es/es/indice-precio-vivienda/alquiler/zaragoza-capital/todas-las-zonas",
+   "tipo": "Precio de anuncio en alquiler por distrito (redondeado al euro)",
+   "periodo": "nov. 2026",
+   "frecuencia": "Mensual",
+   "modo": "Copia fija · índice público, carga manual",
+   "proxima": "Carga manual del índice de diciembre"
+  },
+  "tinsa3t26": {
+   "n": "Tinsa · Precio de la vivienda en Zaragoza (IMIE mercados locales), 3.er trimestre 2026",
+   "corto": "Tinsa 3T 2026",
+   "url": "https://www.tinsa.es/precio-vivienda/aragon/zaragoza/zaragoza/",
+   "tipo": "Valor de tasación de vivienda terminada, nueva y usada",
+   "periodo": "3T 2026",
+   "frecuencia": "Trimestral",
+   "modo": "Copia fija · web pública, carga manual",
+   "proxima": "Carga manual del 4T 2026"
   }
  },
  "zonas": [
@@ -78,7 +118,8 @@
    "vref": 134631,
    "vrefN": 123974,
    "rent": 5.3,
-   "rentN": 6.6
+   "rentN": 6.6,
+   "dist": "Casco Histórico"
   },
   {
    "cp": "50002",
@@ -95,7 +136,8 @@
    "vref": 76432,
    "vrefN": 74538,
    "rent": 7.5,
-   "rentN": 9.4
+   "rentN": 9.4,
+   "dist": "Las Fuentes"
   },
   {
    "cp": "50003",
@@ -112,7 +154,8 @@
    "vref": 96080,
    "vrefN": 92438,
    "rent": 6.3,
-   "rentN": 7.9
+   "rentN": 7.9,
+   "dist": "Almozara"
   },
   {
    "cp": "50004",
@@ -129,7 +172,8 @@
    "vref": 130801,
    "vrefN": 126512,
    "rent": 5.5,
-   "rentN": 6.7
+   "rentN": 6.7,
+   "dist": "Centro"
   },
   {
    "cp": "50005",
@@ -163,7 +207,8 @@
    "vref": 136370,
    "vrefN": 129396,
    "rent": 5.4,
-   "rentN": 6.8
+   "rentN": 6.8,
+   "dist": "Centro"
   },
   {
    "cp": "50007",
@@ -180,7 +225,8 @@
    "vref": 81774,
    "vrefN": 80563,
    "rent": 7.1,
-   "rentN": 9.1
+   "rentN": 9.1,
+   "dist": "Torrero · La Paz"
   },
   {
    "cp": "50008",
@@ -197,7 +243,8 @@
    "vref": 136505,
    "vrefN": 136379,
    "rent": 5.2,
-   "rentN": 6.3
+   "rentN": 6.3,
+   "dist": "Centro"
   },
   {
    "cp": "50009",
@@ -214,7 +261,8 @@
    "vref": 166027,
    "vrefN": 161538,
    "rent": 4.8,
-   "rentN": 5.7
+   "rentN": 5.7,
+   "dist": "Universidad · San Francisco"
   },
   {
    "cp": "50010",
@@ -248,7 +296,8 @@
    "vref": 100706,
    "vrefN": 98774,
    "rent": 6.3,
-   "rentN": 8.0
+   "rentN": 8.0,
+   "dist": "Miralbueno"
   },
   {
    "cp": "50012",
@@ -265,7 +314,8 @@
    "vref": 153285,
    "vrefN": 152949,
    "rent": 5.1,
-   "rentN": 6.2
+   "rentN": 6.2,
+   "dist": "Oliver · Valdefierro"
   },
   {
    "cp": "50013",
@@ -299,7 +349,8 @@
    "vref": 113446,
    "vrefN": 107198,
    "rent": 5.8,
-   "rentN": 7.5
+   "rentN": 7.5,
+   "dist": "Arrabal · Barrio Jesús"
   },
   {
    "cp": "50015",
@@ -316,7 +367,8 @@
    "vref": 91539,
    "vrefN": 88160,
    "rent": 6.7,
-   "rentN": 8.5
+   "rentN": 8.5,
+   "dist": "Actur · Rey Fernando"
   },
   {
    "cp": "50016",
@@ -333,7 +385,8 @@
    "vref": 116082,
    "vrefN": 110261,
    "rent": 5.7,
-   "rentN": 7.0
+   "rentN": 7.0,
+   "dist": "Av. Cataluña · Santa Isabel · Movera"
   },
   {
    "cp": "50017",
@@ -350,7 +403,8 @@
    "vref": 82795,
    "vrefN": 79085,
    "rent": 7.1,
-   "rentN": 9.1
+   "rentN": 9.1,
+   "dist": "Delicias"
   },
   {
    "cp": "50018",
@@ -367,7 +421,8 @@
    "vref": 164140,
    "vrefN": 158382,
    "rent": 4.6,
-   "rentN": 5.5
+   "rentN": 5.5,
+   "dist": "Salvador Allende · Parque Goya · Zorongo"
   },
   {
    "cp": "50019",
@@ -384,7 +439,8 @@
    "vref": 131168,
    "vrefN": 127564,
    "rent": 5.7,
-   "rentN": 6.5
+   "rentN": 6.5,
+   "dist": "Casablanca"
   },
   {
    "cp": "50620",
@@ -402,7 +458,8 @@
    "vrefN": 56536,
    "rent": 8.7,
    "rentN": 12.0,
-   "fuera": true
+   "fuera": true,
+   "dist": "Casetas · Garrapinillos · Monzalbarba"
   }
  ],
  "municipio": {
@@ -548,6 +605,282 @@
    "fuente": "padron",
    "origen": "Ayuntamiento de Zaragoza",
    "tipo": "registrado"
+  },
+  {
+   "ind": "Precio ofertado en venta",
+   "periodo": "oct. 2026",
+   "valor": 2363,
+   "unidad": "€/m²",
+   "varTri": 0.6,
+   "varAnual": 7.7,
+   "fuente": "idealistaV",
+   "origen": "Idealista",
+   "tipo": "anunciado"
+  },
+  {
+   "ind": "Precio ofertado en alquiler",
+   "periodo": "oct. 2026",
+   "valor": 12.4,
+   "unidad": "€/m² al mes",
+   "varTri": 1.0,
+   "varAnual": 9.6,
+   "fuente": "idealistaA",
+   "origen": "Idealista",
+   "tipo": "anunciado"
+  },
+  {
+   "ind": "Precio ofertado en venta (Fotocasa)",
+   "periodo": "nov. 2026",
+   "valor": 2265,
+   "unidad": "€/m²",
+   "varTri": 2.3,
+   "varAnual": 6.9,
+   "fuente": "fotocasaV",
+   "origen": "Fotocasa",
+   "tipo": "anunciado"
+  },
+  {
+   "ind": "Precio ofertado en alquiler (Fotocasa)",
+   "periodo": "nov. 2026",
+   "valor": 13,
+   "unidad": "€/m² al mes",
+   "varTri": 1.1,
+   "varAnual": 8.9,
+   "fuente": "fotocasaA",
+   "origen": "Fotocasa",
+   "tipo": "anunciado"
+  },
+  {
+   "ind": "Valor de tasación de la vivienda",
+   "periodo": "3T 2026",
+   "valor": 2209,
+   "unidad": "€/m²",
+   "varAnual": 12.95,
+   "fuente": "tinsa3t26",
+   "origen": "Tinsa",
+   "tipo": "tasado"
+  }
+ ],
+ "distritos": [
+  {
+   "n": "Centro",
+   "iv": 3059,
+   "ivA": 10.4,
+   "fv": 3214,
+   "fvA": 17.2,
+   "ia": 12.8,
+   "iaA": 7.2,
+   "fa": 14,
+   "faA": 11.6
+  },
+  {
+   "n": "Actur · Rey Fernando",
+   "iv": 2941,
+   "ivA": 8.6,
+   "fv": 2761,
+   "fvA": 6.0,
+   "ia": null,
+   "iaA": null,
+   "fa": 11,
+   "faA": -2.5
+  },
+  {
+   "n": "Universidad · San Francisco",
+   "iv": 2790,
+   "ivA": 8.5,
+   "fv": 2598,
+   "fvA": -3.1,
+   "ia": 12.5,
+   "iaA": 6.8,
+   "fa": 13,
+   "faA": 11.9
+  },
+  {
+   "n": "Casablanca",
+   "iv": 2763,
+   "ivA": 19.4,
+   "fv": 3056,
+   "fvA": 9.4,
+   "ia": null,
+   "iaA": null,
+   "fa": null,
+   "faA": null
+  },
+  {
+   "n": "Ruiseñores",
+   "iv": 2761,
+   "ivA": 11.4,
+   "fv": null,
+   "fvA": null,
+   "ia": null,
+   "iaA": null,
+   "fa": null,
+   "faA": null
+  },
+  {
+   "n": "Montecanal · Valdespartera · Rosales",
+   "iv": 2500,
+   "ivA": 11.8,
+   "fv": 2474,
+   "fvA": 16.1,
+   "ia": null,
+   "iaA": null,
+   "fa": 9,
+   "faA": -8.5
+  },
+  {
+   "n": "Miraflores · San José",
+   "iv": 2470,
+   "ivA": 4.7,
+   "fv": 2470,
+   "fvA": 7.4,
+   "ia": 12.4,
+   "iaA": 9.3,
+   "fa": 13,
+   "faA": 1.3
+  },
+  {
+   "n": "Casco Histórico",
+   "iv": 2372,
+   "ivA": 7.9,
+   "fv": 2096,
+   "fvA": -7.0,
+   "ia": 13.3,
+   "iaA": 12.3,
+   "fa": 14,
+   "faA": 10.6
+  },
+  {
+   "n": "Miralbueno",
+   "iv": 2339,
+   "ivA": 4.8,
+   "fv": 2493,
+   "fvA": -1.2,
+   "ia": null,
+   "iaA": null,
+   "fa": null,
+   "faA": null
+  },
+  {
+   "n": "Arrabal · Barrio Jesús",
+   "iv": 2305,
+   "ivA": 6.1,
+   "fv": 2184,
+   "fvA": 16.4,
+   "ia": 12.7,
+   "iaA": 11.6,
+   "fa": 12,
+   "faA": 5.0
+  },
+  {
+   "n": "Almozara",
+   "iv": 2278,
+   "ivA": -6.0,
+   "fv": 1975,
+   "fvA": -1.0,
+   "ia": null,
+   "iaA": null,
+   "fa": 12,
+   "faA": 20.2
+  },
+  {
+   "n": "Delicias",
+   "iv": 2274,
+   "ivA": 9.8,
+   "fv": 2322,
+   "fvA": 10.0,
+   "ia": 12.4,
+   "iaA": 11.6,
+   "fa": 13,
+   "faA": 17.5
+  },
+  {
+   "n": "Salvador Allende · Parque Goya · Zorongo",
+   "iv": 2264,
+   "ivA": 8.9,
+   "fv": null,
+   "fvA": null,
+   "ia": null,
+   "iaA": null,
+   "fa": null,
+   "faA": null
+  },
+  {
+   "n": "Las Fuentes",
+   "iv": 2237,
+   "ivA": 7.9,
+   "fv": 2203,
+   "fvA": 5.8,
+   "ia": 12.5,
+   "iaA": 13.6,
+   "fa": 12,
+   "faA": -0.1
+  },
+  {
+   "n": "Torrero · La Paz",
+   "iv": 2214,
+   "ivA": 16.3,
+   "fv": 2203,
+   "fvA": 15.7,
+   "ia": 12.4,
+   "iaA": 11.7,
+   "fa": 13,
+   "faA": -1.7
+  },
+  {
+   "n": "Oliver · Valdefierro",
+   "iv": 1963,
+   "ivA": 7.5,
+   "fv": 1850,
+   "fvA": 2.3,
+   "ia": null,
+   "iaA": null,
+   "fa": 11,
+   "faA": 1.9
+  },
+  {
+   "n": "Av. Cataluña · Santa Isabel · Movera",
+   "iv": 1881,
+   "ivA": 16.5,
+   "fv": 1415,
+   "fvA": 26.5,
+   "ia": null,
+   "iaA": null,
+   "fa": null,
+   "faA": null
+  },
+  {
+   "n": "Casetas · Garrapinillos · Monzalbarba",
+   "iv": 1522,
+   "ivA": 10.7,
+   "fv": 1329,
+   "fvA": 16.2,
+   "ia": null,
+   "iaA": null,
+   "fa": null,
+   "faA": null
+  },
+  {
+   "n": "Barrios rurales del norte",
+   "iv": 1453,
+   "ivA": 7.0,
+   "fv": 1292,
+   "fvA": 15.2,
+   "ia": null,
+   "iaA": null,
+   "fa": null,
+   "faA": null
+  },
+  {
+   "n": "Romareda (Pol. Universidad)",
+   "iv": null,
+   "ivA": null,
+   "fv": null,
+   "fvA": null,
+   "ia": 12.0,
+   "iaA": 9.1,
+   "fa": null,
+   "faA": null
   }
  ]
 }
