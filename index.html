@@ -1758,8 +1758,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="cr-cards" id="crCards"></div><details class="mk-rankd"><summary class="lnk">Ver como tabla</summary><div class="tw" id="crTabla"></div></details></div>
         <div class="g2"><div class="panel" id="crFicha"></div>
           <div><div class="panel mb"><div class="panel-h"><div><h2>Pesos del índice de atractivo</h2><p>Puntuación interna de 0 a 100, no es una tasación</p></div></div><div id="crPesos"></div></div>
-            <div class="panel"><div class="panel-h"><div><h2 id="crCompT">Comparables</h2><p>Anuncios parecidos que guardas a mano</p></div></div><div id="crCompL"></div>
-              <form class="cr-form" id="crForm"><input name="desc" class="full" placeholder="Descripción del anuncio" maxlength="80"><input name="precio" type="number" min="0" placeholder="Precio (€)"><input name="m2" type="number" min="1" placeholder="m²"><input name="hab" type="number" min="0" placeholder="Habitaciones"><input name="ext" placeholder="Extras (ascensor, terraza…)" maxlength="60"><input name="fuente" placeholder="Fuente (portal)" maxlength="40"><input name="url" class="full" placeholder="Enlace, si el portal lo permite" maxlength="300"><button class="btn pri full" type="submit">Guardar comparable</button></form><p class="err" id="crErr"></p></div></div></div>
+            <div class="panel"><div class="panel-h"><div><h2 id="crCompT">Comparables</h2><p>Anuncios reales parecidos que añades a mano desde el portal</p></div></div><div id="crCompL"></div><p class="nota" id="crCompHelp"></p>
+              <form class="cr-form" id="crForm"><input name="url" class="full" placeholder="Pega el enlace del anuncio (por ejemplo, de idealista.com)" maxlength="300"><input name="desc" class="full" placeholder="Descripción del anuncio" maxlength="80"><input name="precio" type="number" min="0" placeholder="Precio (€)"><input name="m2" type="number" min="1" placeholder="m²"><input name="hab" type="number" min="0" placeholder="Habitaciones"><input name="ext" placeholder="Extras (ascensor, terraza…)" maxlength="60"><input name="fuente" placeholder="Fuente (portal)" maxlength="40"><button class="btn pri full" type="submit">Guardar comparable</button></form><p class="err" id="crErr"></p></div></div></div>
         <div class="panel"><div class="panel-h"><div><h2>Rendimiento por zonas</h2><p>Inmuebles de la muestra agrupados por código postal</p></div></div><div class="tw" id="crZonas"></div></div>
       </section>
 
@@ -3399,7 +3399,9 @@ function pintarPesos(){
   $("crReset").onclick=()=>{CR.pesos={...IDX_DEF};LS.set("ch-indice-pesos",CR.pesos);pintarCartera()};
 }
 function pintarComparables(){
-  const c=CART.find(x=>x.id===CR.sel),mios=CR.comp.filter(x=>x.inm===c.id);
+  const c=CART.find(x=>x.id===CR.sel),mios=CR.comp.filter(x=>x.inm===c.id),z=ZON.find(q=>q.cp===c.cp);
+  const q=`https://www.idealista.com/${c.op==="Venta"?"venta":"alquiler"}-viviendas/zaragoza-zaragoza/`;
+  $("crCompHelp").innerHTML=`Busca en <a href="${q}" target="_blank" rel="noopener">idealista.com</a> pisos de la zona ${c.cp} (${escR(z.n)}) con ${c.hab} habitaciones y unos ${c.m2} m². Copia el enlace y los datos del anuncio en el formulario. La app no lee los anuncios por su cuenta: Idealista solo lo permite con su API oficial.`;
   $("crCompT").innerHTML=`Comparables de <b>${c.id}</b> (${num(c.precio/c.m2,1)} €/m²)`;
   $("crCompL").innerHTML=mios.length?`<table class="md-t"><thead><tr><th>Anuncio</th><th class="num">Precio</th><th class="num">€/m²</th><th class="num">Diferencia</th><th>Fuente y fecha</th><th></th></tr></thead><tbody>${mios.map(m=>{const pm=m.precio/m.m2,d=(c.precio/c.m2/pm-1)*100;return `<tr><td>${escR(m.desc)}<div class="k-s">${m.m2} m² · ${m.hab} hab.${m.ext?" · "+escR(m.ext):""}</div></td><td class="num">${eur(m.precio)}</td><td class="num">${num(pm,1)}</td><td class="num">${d>=0?"+":""}${num(d,0)} %</td><td>${m.url?`<a href="${escR(m.url)}" target="_blank" rel="noopener">${escR(m.fuente)}</a>`:escR(m.fuente)} · ${escR(m.fecha)}</td><td><button class="lnk" type="button" data-del="${m.id}">Quitar</button></td></tr>`}).join("")}</tbody></table><p class="nota">Son precios anunciados, no operaciones cerradas.</p>`:`<p class="nota">Todavía no hay comparables guardados para este inmueble. Añade anuncios parecidos de la zona con su fuente y fecha.</p>`;
   $("crCompL").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{CR.comp=CR.comp.filter(x=>x.id!==b.dataset.del);LS.set("ch-comparables",CR.comp);pintarComparables()});
@@ -3410,6 +3412,7 @@ $("crForm").onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new For
   CR.comp.push({id:"cmp-"+Date.now(),inm:CR.sel,desc:d.desc.trim(),precio,m2,hab:+d.hab||0,ext:d.ext.trim(),fuente:d.fuente.trim(),fecha:fDia(new Date()),url:d.url.trim()});
   LS.set("ch-comparables",CR.comp);$("crErr").textContent="";ev.target.reset();pintarComparables();toast("Comparable guardado")};
 $("crOrden").onchange=e=>{CR.orden=e.target.value;pintarCartera()};
+$("crForm").url.oninput=e=>{const f=$("crForm").fuente;if(/idealista\.com/i.test(e.target.value)&&!f.value)f.value="Idealista";if(/fotocasa\.es/i.test(e.target.value)&&!f.value)f.value="Fotocasa"};
 
 /* =========================================================
    20. FASE 3 (parcial) · GESTIÓN COMERCIAL Y SIMULADOR PARA JÓVENES
