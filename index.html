@@ -1555,6 +1555,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .of-vacio ol{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55}
 @media(max-width:800px){.of-vacio{grid-template-columns:1fr}}
 
+.mk-gm{height:600px;background:#EEE7D7;position:relative}
+.mk-gm iframe,.gm-mini iframe{border:0;width:100%;height:100%;display:block}
+.mk-gm .gm-pie,.gm-pie{font-size:11.5px;color:var(--muted);margin:6px 0 0}
+.mk-wrap.en-google .mk-map,.mk-wrap.en-google .mk-legf{display:none}
+.mk-wrap.en-google .mk-gm{display:block}
+.mk-gm .gm-tag{position:absolute;right:12px;top:12px;z-index:2;background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12px;box-shadow:0 6px 16px -8px rgba(10,25,19,.4)}
+.gm-mini{height:260px;border-radius:10px;overflow:hidden;background:#EEE7D7;margin-top:4px}
+#crFichaM h4{margin:18px 0 6px}
+@media(max-width:700px){.mk-gm{height:380px}}
+
 </style>
 </head>
 <body>
@@ -1768,13 +1778,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="ph"><div><h2 class="ph-t">El mercado de Zaragoza por códigos postales</h2><p>Datos públicos oficiales con su fuente y fecha. Los precios de anuncios, los alquileres registrados y las compraventas inscritas se muestran siempre por separado.</p><div class="chips" data-chips="mercado"></div></div></div>
         <div class="kstrip" id="mkK"></div>
         <div class="panel mb"><div class="mk-ctrl">
+            <div class="seg" data-seg="mkVista" aria-label="Tipo de mapa"><button data-v="datos" class="on">Mapa de datos</button><button data-v="google">Google Maps</button></div>
             <div class="seg" data-seg="mkOp"><button data-v="alq" class="on">Alquiler</button><button data-v="comp">Compraventa</button></div>
             <label>Ver <select id="mkMet" aria-label="Indicador del mapa"></select></label>
             <label>Alquiler medio <input type="range" id="mkMax" min="450" max="800" step="10" aria-label="Alquiler medio máximo"><span id="mkMaxT"></span></label>
             <label>Superficie media <input type="range" id="mkM2" min="0" max="95" step="5" aria-label="Superficie media mínima"><span id="mkM2T"></span></label>
             <span class="off" title="Las estadísticas públicas no separan por habitaciones ni tipo de vivienda. Llegará con los anuncios de la fase 7.">Habitaciones y tipo de vivienda: sin datos públicos</span>
             <span>Periodo: 2024 · Fuente: AEAT</span></div>
-          <div class="mk-wrap"><div class="mk-map" id="mkMapa"></div><aside class="mk-float" id="mkFloat" aria-live="polite"></aside><div class="mk-legf" id="mkLeg"></div></div>
+          <div class="mk-wrap"><div class="mk-map" id="mkMapa"></div><div class="mk-gm" id="mkGm" hidden></div><aside class="mk-float" id="mkFloat" aria-live="polite"></aside><div class="mk-legf" id="mkLeg"></div></div>
           <details class="mk-rankd"><summary class="lnk">Ver el ranking de todas las zonas</summary><div id="mkRank"></div></details>
           <p class="nota" id="mkNota"></p></div>
         <div class="panel mb" id="mkFicha"></div>
@@ -1801,7 +1812,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="mk-ctrl" style="margin:0"><div class="seg" data-seg="ofOp"><button data-v="alquiler" class="on">Alquiler</button><button data-v="venta">Venta</button></div>
           <label>Ordenar por <select id="ofOrden"><option value="nuevas">Más recientes</option><option value="pm2">Precio por m² más bajo</option><option value="ref">Más baratas frente a su distrito</option><option value="precio">Precio más bajo</option></select></label></div></div>
           <div id="ofBody"></div></div>
-        <div class="g2"><div class="panel" id="crFicha"></div>
+        <div class="g2"><div class="panel" id="crFicha"><div id="crFichaB"></div><div id="crFichaM"></div></div>
           <div><div class="panel mb"><div class="panel-h"><div><h2>Pesos del índice de atractivo</h2><p>Puntuación interna de 0 a 100, no es una tasación</p></div></div><div id="crPesos"></div></div>
             <div class="panel"><div class="panel-h"><div><h2 id="crCompT">Comparables</h2><p>Anuncios reales parecidos que añades a mano desde el portal</p></div></div><div id="crCompL"></div><p class="nota" id="crCompHelp"></p>
               <form class="cr-form" id="crForm"><input name="url" class="full" placeholder="Pega el enlace del anuncio (por ejemplo, de idealista.com)" maxlength="300"><input name="desc" class="full" placeholder="Descripción del anuncio" maxlength="80"><input name="precio" type="number" min="0" placeholder="Precio (€)"><input name="m2" type="number" min="1" placeholder="m²"><input name="hab" type="number" min="0" placeholder="Habitaciones"><input name="ext" placeholder="Extras (ascensor, terraza…)" maxlength="60"><input name="fuente" placeholder="Fuente (portal)" maxlength="40"><button class="btn pri full" type="submit">Guardar comparable</button></form><p class="err" id="crErr"></p></div></div></div>
@@ -3119,7 +3130,7 @@ function pintarMercado(){
   $("mkRank").innerHTML=`<div class="rk-h"><b>${m.n}</b><span>${m.u}</span></div>`+orden.map(z=>`<button type="button" class="rk ${z.cp===MK.sel?"on":""}" data-cp="${z.cp}"><span class="rk-n">${z.cp} · ${z.n}</span><span class="rk-b"><i style="width:${z[m.k]/top*100}%"></i></span><span class="rk-v">${m.f(z[m.k])}</span></button>`).join("")+`<div class="rk-mun">Municipio: <b>${MK.met==="tension"?MET.tension.f((MUN.alqN/MUN.alq-1)*100):m.f(MUN[m.k])}</b></div>`;
   $("mkRank").querySelectorAll(".rk").forEach(b=>b.onclick=()=>{MK.sel=b.dataset.cp;MK.mover=true;pintarMercado()});
   $("mkNota").innerHTML=`${m.d} Fuente: ${fuenteLink(m.src)}. ${MK.op==="comp"?"Para compraventa no hay precios por código postal en fuentes abiertas: se muestra el valor de referencia del Catastro y, arriba, el precio registral de toda la ciudad.":""}`;
-  pintarFloat(m);pintarFichaZona();pintarDistritos();pintarSenales();pintarHistorico();pintarSync();
+  pintarFloat(m);pintarFichaZona();pintarDistritos();pintarSenales();if(typeof pintarGoogleMercado==="function"&&MK.vista)pintarGoogleMercado();pintarHistorico();pintarSync();
 }
 /* Mapa real: límites oficiales de los códigos postales (CNIG/CartoCiudad), con
    Leaflet incluido en la página. El callejero de OpenStreetMap se ve donde el
@@ -3244,6 +3255,35 @@ function pintarDistritos(){
   $("mdNota").innerHTML=`Son precios de anuncio, no de cierre: lo que piden los vendedores y caseros. Cada portal agrupa los barrios a su manera y he emparejado los distritos por nombre, así que la comparación es orientativa. ${V?"":"Fotocasa redondea el alquiler al euro y, donde tiene pocos anuncios, repite la media de una zona más amplia; en esos distritos se deja sin dato. "}Fuentes: ${fuenteLink(V?"idealistaV":"idealistaA")}, ${fuenteLink(V?"fotocasaV":"fotocasaA")}${V?`, ${fuenteLink("catedra2t26")} y ${fuenteLink("tinsa3t26")}`:` y ${fuenteLink("aeat")}`}. Datos consultados el 29 de noviembre de 2026.`;
 }
 $("mdOp").onclick=e=>{const b=e.target.closest("button");if(b){MD.op=b.dataset.v;pintarDistritos()}};
+
+/* Google Maps incrustado (mapa de Google con la búsqueda de la zona). No necesita
+   clave ni guarda nada. El mapa de datos sigue en Leaflet porque Google no permite
+   pintar sus teselas con otras librerías. */
+const gEmbed=(q,z)=>`https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${z||14}&hl=es&output=embed`;
+const gPunto=(lat,lon)=>`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+const gStreet=(lat,lon)=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}`;
+function iframeGM(el,q,z,titulo){
+  const src=gEmbed(q,z);
+  if(el.dataset.src===src)return;el.dataset.src=src;
+  el.innerHTML=`<iframe src="${src}" title="${escR(titulo)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+}
+MK.vista="datos";
+function pintarGoogleMercado(){
+  const g=MK.vista==="google",w=$("mkGm").parentNode;w.classList.toggle("en-google",g);$("mkGm").hidden=!g;
+  segOn("mkVista",MK.vista);
+  if(!g){if(LMAP)setTimeout(()=>LMAP.invalidateSize(),0);return}
+  const z=ZON.find(x=>x.cp===MK.sel);
+  iframeGM($("mkGm"),z?`${z.cp} Zaragoza, España`:"Zaragoza, España",z?14:12,z?`Google Maps: código postal ${z.cp}`:"Google Maps: Zaragoza");
+  if(!$("mkGm").querySelector(".gm-tag"))$("mkGm").insertAdjacentHTML("beforeend",`<a class="gm-tag" id="gmAbrir" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+  $("gmAbrir").href=z?gmaps(z.cp):"https://www.google.com/maps/search/?api=1&query=Zaragoza";
+}
+document.querySelector('[data-seg="mkVista"]').onclick=e=>{const b=e.target.closest("button");if(b){MK.vista=b.dataset.v;pintarGoogleMercado()}};
+function pintarMapaFicha(c,z){
+  const el=$("crFichaM");
+  if(el.dataset.cp!==c.cp){el.dataset.cp=c.cp;
+    el.innerHTML=`<h4>Mapa de la zona ${c.cp} · ${escR(z.n)}</h4><div class="gm-mini" id="crGm"></div><p class="gm-pie">Google Maps. Los inmuebles de la muestra son simulados y no tienen dirección exacta: el mapa muestra su código postal. <a href="${gmaps(c.cp)}" target="_blank" rel="noopener">Abrir en Google Maps</a></p>`;
+    iframeGM($("crGm"),`${c.cp} Zaragoza, España`,14,`Google Maps: código postal ${c.cp}`)}
+}
 /* Radar de mercado: señales calculadas con los datos cargados */
 function senales(){
   const s=[],f=MERC.consultado;
@@ -3390,12 +3430,13 @@ function pintarFichaInm(){
   const c=CART.find(x=>x.id===CR.sel),e=economia(c),ix=indice(c),venta=c.op==="Venta";
   const fuertes=Object.keys(IDX_F).filter(k=>ix.f[k]>=75),debiles=Object.keys(IDX_F).filter(k=>ix.f[k]<=45);
   const bar=(l,v)=>`<div class="ix-r"><span>${l}</span><span class="ix-b"><i style="width:${v}%"></i></span><b>${num(v,0)}</b></div>`;
-  $("crFicha").innerHTML=`<div class="fz-h"><div><span class="k-s">${c.id} · ${e.z.cp} ${e.z.n}</span><h3>${c.desc}</h3></div><span class="chip simulado" style="cursor:default">Simulado</span></div>
+  pintarMapaFicha(c,e.z);
+  $("crFichaB").innerHTML=`<div class="fz-h"><div><span class="k-s">${c.id} · ${e.z.cp} ${e.z.n}</span><h3>${c.desc}</h3></div><span class="chip simulado" style="cursor:default">Simulado</span></div>
    <img class="fi-foto" src="${fotoDe(c)}" alt=""><p class="fi-cap">Imagen generada con IA para la demostración; no es una foto del inmueble.</p>
    <dl class="fz-dl"><dt>Operación</dt><dd>${c.op} · ${c.estadoCom}${c.dias?` · ${c.dias} días publicado`:""}</dd><dt>Propietario</dt><dd>${c.prop}</dd>
     <dt>Características</dt><dd>${c.m2} m² · ${c.hab} hab. · ${c.banos} ${c.banos===1?"baño":"baños"} · ${c.estado} · ${c.ascensor?"con":"sin"} ascensor · ${c.terraza?"con terraza":"sin terraza"} · certificado ${c.cee}</dd>
     <dt>Precio</dt><dd><b>${venta?eur(c.precio):eur(c.precio)+" al mes"}</b> · ${num(e.m2p,venta?0:1)} €/m² · ${venta?`precio registral de la ciudad ${num(PREC_REG)} €/m²`:`contratos nuevos de la zona ${num(e.refM2,1)} €/m²`} (${e.difZona>=0?"+":""}${num(e.difZona,0)} %)</dd>
-    <dt>Ubicación</dt><dd><a href="${gmaps(c.cp)}" target="_blank" rel="noopener">Ver la zona ${c.cp} en Google Maps</a> <span class="k-s">(los inmuebles simulados no tienen dirección exacta)</span></dd>
+    <dt>Ubicación</dt><dd><a href="#crFichaM" data-amapa>Ver el mapa de la zona ${c.cp}</a> <span class="k-s">(los inmuebles simulados no tienen dirección exacta)</span></dd>
     <dt>Documentos</dt><dd class="k-s">Se añadirán cuando la cartera tenga inmuebles reales. Contratos: fase 4.</dd></dl>
    <div class="fi-top">${medidor(e.m2p,e.refM2,venta?"€/m²":"€/m² al mes")}<div class="fi-sc">${anillo(ix.total/10)}<div><b>Índice de atractivo</b><span>${num(ix.total/10,1)} de 10 · ${ix.total>=70?"muy atractivo":ix.total>=55?"atractivo con mejoras":"necesita cambios"}</span>${etiquetaPrecio(e.difZona)}</div></div></div>
    <h4>Panel económico ${venta?"":"(enero a noviembre)"}</h4>
@@ -3413,6 +3454,7 @@ function pintarFichaInm(){
    <p class="rd-line"><b>Fortalezas:</b> ${fuertes.length?fuertes.map(k=>IDX_F[k].toLowerCase()).join(", "):"ninguna destacada"}. <b>Debilidades:</b> ${debiles.length?debiles.map(k=>IDX_F[k].toLowerCase()).join(", "):"ninguna destacada"}.</p>
    ${debiles.length?`<ul>${debiles.map(k=>`<li>${RECO[k]}</li>`).join("")}</ul>`:""}
    <p class="fz-src">Puntuación interna de Cierzo Hogar con los pesos de abajo; no es una tasación oficial. Datos de zona: ${fuenteLink("aeat")}.</p>`;
+  $("crFichaB").querySelector("[data-amapa]").onclick=ev=>{ev.preventDefault();$("crFichaM").scrollIntoView({behavior:"smooth",block:"center"})};
 }
 function pintarZonasCart(todas){
   const por={};todas.forEach(x=>{(por[x.c.cp]=por[x.c.cp]||[]).push(x)});
@@ -3471,7 +3513,7 @@ function pintarOfertas(){
      <div class="of-b"><div class="of-p"><b>${eur(o.precio)}${venta?"":"<small>/mes</small>"}</b><span class="k-s">${o.m2?o.m2+" m²":""}${o.hab!=null?" · "+o.hab+" hab.":""}</span></div>
       <div class="k-s">${escR([o.barrio,o.distrito].filter(Boolean).join(", ")||o.direccion||"Zaragoza")}${o.planta?` · planta ${escR(o.planta)}`:""}${o.ascensor?" · ascensor":""}</div>
       ${pm?`<div class="k-s">${num(pm,venta?0:1)} €/m² · ${d==null?"":`<b class="${d<=-5?"up":d>=5?"down":""}">${d>=0?"+":""}${num(d,0)} %</b> frente a ${escR(r.n)} (${num(r.v,venta?0:1)} €/m², anuncios)`}</div>`:""}
-      <div class="of-acc"><a class="btn" href="${escR(o.url)}" target="_blank" rel="noopener">Ver en idealista</a>${c&&(c.op==="Venta")===venta?`<button class="btn" type="button" data-ofc="${escR(o.id)}">Comparable de ${c.id}</button>`:""}</div></div></article>`).join("")}</div>
+      <div class="of-acc"><a class="btn" href="${escR(o.url)}" target="_blank" rel="noopener">Ver en idealista</a>${o.lat&&o.lon?`<a class="btn" href="${gPunto(o.lat,o.lon)}" target="_blank" rel="noopener">Mapa</a><a class="btn" href="${gStreet(o.lat,o.lon)}" target="_blank" rel="noopener">Street View</a>`:""}${c&&(c.op==="Venta")===venta?`<button class="btn" type="button" data-ofc="${escR(o.id)}">Comparable de ${c.id}</button>`:""}</div></div></article>`).join("")}</div>
    ${F.length>OFS.n?`<p style="text-align:center;margin:14px 0 0"><button class="btn" type="button" id="ofMas">Ver ${Math.min(12,F.length-OFS.n)} más</button></p>`:""}
    <p class="fz-src">Fuente: Idealista Property Search API, consultada el ${fLarga(new Date(OF.consultado+"T12:00"))}. Las referencias por distrito son precios de anuncio de ${fuenteLink(venta?"idealistaV":"idealistaA")}.</p>`;
   $("ofBody").querySelectorAll("[data-ofc]").forEach(b=>b.onclick=()=>{const o=L.find(x=>x.id===b.dataset.ofc);if(CR.comp.some(x=>x.inm===CR.sel&&x.url===o.url)){toast("Ya estaba guardado como comparable");return}
