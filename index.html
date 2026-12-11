@@ -1934,7 +1934,6 @@ body.pf-abierta{overflow:hidden}
           <label>Precio máximo <select id="ptPmax"></select></label>
           <label>Habitaciones <select id="ptHab"><option value="0">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select></label>
           <label>Superficie <select id="ptM2"><option value="0">Cualquiera</option><option value="40">Desde 40 m²</option><option value="60">Desde 60 m²</option><option value="80">Desde 80 m²</option><option value="100">Desde 100 m²</option></select></label>
-          <label class="of-jov"><input type="checkbox" id="ptJov"> Para jóvenes</label>
           <label class="of-jov"><input type="checkbox" id="ptFavF"> Solo favoritos</label>
           <button class="btn" type="button" id="ptLimpiar">Quitar filtros</button>
         </div>
@@ -3752,12 +3751,12 @@ function filtrosPortal(){
   const ops=PT.op==="venta"?[150000,200000,250000,300000,350000]:PT.op==="alquiler"?[400,600,800,1000,1200,1500]:[];
   $("ptPmax").disabled=!ops.length;
   $("ptPmax").innerHTML=ops.length?`<option value="0">Sin límite</option>`+ops.map(v=>`<option value="${v}" ${v==PT.pmax?"selected":""}>${eur(v)}${PT.op==="alquiler"?"/mes":""}</option>`).join(""):`<option value="0">Elige alquiler o venta</option>`;
-  $("ptHab").value=PT.hab;$("ptM2").value=PT.m2;$("ptJov").checked=PT.jov;$("ptFavF").checked=PT.fav;$("ptOrden").value=PT.orden;
+  $("ptHab").value=PT.hab;$("ptM2").value=PT.m2;$("ptFavF").checked=PT.fav;$("ptOrden").value=PT.orden;
   segOn("ptOp",PT.op);segOn("ptVista",PT.vista);
 }
 function resultadosPortal(){
   const F=favs();
-  let R=anuncios().filter(o=>(PT.op==="todas"||o.op===PT.op)&&(!PT.barrio||o.barrio===PT.barrio)&&(!PT.pmax||o.precio<=PT.pmax)&&(!PT.hab||(o.tipo!=="habitacion"&&o.hab>=PT.hab))&&(!PT.m2||o.m2>=PT.m2)&&(!PT.jov||o.jovenes)&&(!PT.fav||F.includes(o.id)));
+  let R=anuncios().filter(o=>(PT.op==="todas"||o.op===PT.op)&&(!PT.barrio||o.barrio===PT.barrio)&&(!PT.pmax||o.precio<=PT.pmax)&&(!PT.hab||(o.tipo!=="habitacion"&&o.hab>=PT.hab))&&(!PT.m2||o.m2>=PT.m2)&&(!PT.fav||F.includes(o.id)));
   const ord={nuevas:(a,b)=>b.visto_desde.localeCompare(a.visto_desde),baratos:(a,b)=>a.precio-b.precio,caros:(a,b)=>b.precio-a.precio,m2:(a,b)=>b.m2-a.m2,pm2:(a,b)=>(a.pm2??1e9)-(b.pm2??1e9)};
   return R.sort(ord[PT.orden]);
 }
@@ -3803,7 +3802,6 @@ $("ptBarrio").onchange=e=>{PT.barrio=e.target.value;pintarPortal()};
 $("ptPmax").onchange=e=>{PT.pmax=+e.target.value;pintarPortal()};
 $("ptHab").onchange=e=>{PT.hab=+e.target.value;pintarPortal()};
 $("ptM2").onchange=e=>{PT.m2=+e.target.value;pintarPortal()};
-$("ptJov").onchange=e=>{PT.jov=e.target.checked;pintarPortal()};
 $("ptFavF").onchange=e=>{PT.fav=e.target.checked;pintarPortal()};
 $("ptOrden").onchange=e=>{PT.orden=e.target.value;pintarPortal()};
 $("ptLimpiar").onclick=limpiarPortal;
