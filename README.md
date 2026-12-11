@@ -36,3 +36,10 @@ Para lanzarla a mano: *Actions › Actualizar mercado › Run workflow*.
   - Son anuncios de terceros: no forman parte de la cartera ni de sus indicadores.
   - Por defecto hace una petición por operación al día (`OFERTAS_PAGINAS=1`) para no pasar del cupo del plan gratuito.
 - Fases 4 a 8 del plan (gestión integral, laboratorio de decisiones, asistente, integración con el cuadro de mando definitivo).
+
+## Portal inmobiliario (demo) y mapa
+
+- **Portal inmobiliario**: 13 anuncios de demostración con buscador (operación, barrio, precio, habitaciones, superficie, jóvenes, favoritos), vista en lista o cuadrícula, mapa, ficha con galería y gestión de fotos. Las fotos están generadas con IA; los collages se guardan y se muestran como una sola imagen (`img/portal/`). Ningún anuncio es real.
+- **Mapa**: se dibuja dentro de la página con datos abiertos, sin depender de servicios externos: jerarquía viaria y ejes de calles del Ayuntamiento de Zaragoza (IDEZar, Ley 37/2007; «Origen de los datos: Ayuntamiento de Zaragoza»), límites postales del CNIG y puentes de OpenStreetMap (ODbL) para situar el Ebro.
+- Los anuncios y los pisos de la cartera simulada están en calles reales, comprobadas con los portales del callejero municipal; la posición es aproximada y no se da número de portal.
+- `scripts/datos-demo/` guarda los scripts que generaron estos datos (necesitan el callejero municipal descargado aparte).
