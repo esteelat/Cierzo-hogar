@@ -259,11 +259,15 @@ td.prev,th.prev{background:#FAF8F3}
 .rel{display:flex;flex-direction:column;gap:6px}
 .rel button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:6px;border:1px solid var(--line-2)}
 .rel button:hover{background:var(--soft-2)}
+.rel-sf{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:6px;border:1px dashed var(--line-2);color:var(--muted)}
+.rel-sf small{font-size:11.5px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 
 /* ========== Mapa ========== */
 .mapa svg{width:100%;height:auto;display:block}
 .nodo{cursor:pointer}
+.nodo.sf{cursor:default}
+.nodo.sf:hover rect.c{fill:#FBFBF8}
 .nodo rect.c{transition:fill .15s}
 .nodo:hover rect.c{fill:#F7FAF8}
 .nodo text{font-family:var(--ui);pointer-events:none}
@@ -2043,20 +2047,20 @@ const pctDif=(r,p)=>p?((r-p)/Math.abs(p)*100):0;
    2) Cambia su "estado" en FUENTES: "simulado" → "provisional" → "definitivo".
    Todas las pantallas, alertas e informes se recalculan solos.
    ========================================================= */
-const VERSION={n:"0.3",fase:"Prototipo",fecha:"noviembre de 2026"};
+const VERSION={n:"0.4",fase:"Prototipo",fecha:"diciembre de 2026"};
 const ESTADOS={
   simulado:{n:"Simulado",d:"Dato inventado para probar la app. Se sustituirá."},
   provisional:{n:"Provisional",d:"Estructura o dato propuesto, pendiente de que el grupo lo cierre."},
   definitivo:{n:"Definitivo",d:"Dato cerrado por el grupo y coherente con el trabajo final."}
 };
 const FUENTES={
-  presupuesto:{nivel:"B",n:"Presupuesto de ventas, costes e inversión",estado:"provisional",apartado:"4. Presupuesto de tesorería (Hari y Alejandro)",uso:"Dirección, desviaciones, líneas de negocio y simulador",pendiente:"Ya vienen del documento de tesorería: precios, totales anuales por línea, capital de 35.000 € e inversión de 13.700 €. Falta la hoja mensual del Excel para cuadrar el reparto por meses, el desglose de costes fijos y el de la inversión. La app trabaja sin IVA, por eso su saldo de caja no coincide con el del Excel."},
+  presupuesto:{nivel:"B",n:"Presupuesto de ventas, costes e inversión",estado:"definitivo",apartado:"4. Presupuesto de tesorería (Hari y Alejandro)",uso:"Dirección, desviaciones, líneas de negocio, tesorería y simulador",pendiente:"Nada en los totales: precios, operaciones, capital de 140.000 €, inversión, IVA, cobros (191.518,80 €), pagos (145.594,60 €) y saldos de febrero y diciembre coinciden con el documento. El reparto mensual de operaciones y marketing lo ha hecho la app para cuadrar esos totales."},
   real:{nivel:"A",n:"Resultados reales mes a mes",estado:"simulado",apartado:"Generado para la demostración (la empresa es ficticia)",uso:"Indicadores, desviaciones, alertas e informe",pendiente:"Se mantendrán simulados, pero recalculados a partir del presupuesto definitivo."},
   indicadores:{nivel:"C",n:"Objetivos, KPI, metas e iniciativas",estado:"definitivo",apartado:"7. Objetivos (Lara)",uso:"Cuadro de mando, alertas, mapa e informe",pendiente:"Nada en los objetivos. El valor real de cada indicador es simulado y la meta mensual intermedia la reparte la app."},
   dafo:{nivel:"C",n:"DAFO y CAME",estado:"definitivo",apartado:"5. DAFO y CAME (Paola)",uso:"Vista DAFO y CAME",pendiente:"Nada. La relación de cada acción con un objetivo del cuadro de mando es una propuesta de la app."},
-  mapa:{nivel:"B",n:"Líneas estratégicas, mapa y propuesta de valor",estado:"provisional",apartado:"1. Introducción (líneas) y 6. Mapa estratégico",uso:"Mapa estratégico y relaciones causa-efecto de las alertas",pendiente:"Líneas estratégicas justificadas, 16 a 22 objetivos y sus flechas causa-efecto."},
+  mapa:{nivel:"B",n:"Líneas estratégicas, mapa y propuesta de valor",estado:"definitivo",apartado:"6. Mapa estratégico (Pablo)",uso:"Mapa estratégico y relaciones causa-efecto de las alertas",pendiente:"Nada. Siete de los 18 objetivos del mapa no tienen ficha en el apartado 7, así que la app los dibuja pero no los mide."},
   responsables:{nivel:"B",n:"Puestos y responsables",estado:"provisional",apartado:"2. Organigrama",uso:"Fichas, alertas y recomendaciones",pendiente:"Nombres de los puestos del organigrama definitivo."},
-  calendario:{nivel:"A",n:"Calendario de vencimientos",estado:"provisional",apartado:"Propuesta de la app (calendario fiscal y laboral general de una S.L. y presupuesto de tesorería)",uso:"Radar de vencimientos, avisos y tesorería",pendiente:"Confirmar con la gestoría las obligaciones reales de la empresa y los días de pago con proveedores. Los importes de IVA son estimaciones."},
+  calendario:{nivel:"A",n:"Calendario de vencimientos",estado:"provisional",apartado:"Propuesta de la app (calendario fiscal y laboral general de una S.L. y presupuesto de tesorería)",uso:"Radar de vencimientos, avisos y tesorería",pendiente:"Confirmar con la gestoría las obligaciones reales de la empresa y los días de pago con proveedores. Los importes de IVA salen del presupuesto de tesorería."},
   mercado:{nivel:"B",n:"Datos públicos de mercado",estado:"definitivo",apartado:"AEAT (2024), Colegio de Registradores e Idealista vía Cátedra Unizar (2T 2026), padrón",uso:"Inteligencia Zaragoza, cartera, oportunidades",pendiente:"Copia fija del 29 de noviembre de 2026. La actualización automática necesita alojar la app en GitHub."},
   cartera:{nivel:"A",n:"Cartera de inmuebles",estado:"simulado",apartado:"Muestra simulada para la demostración",uso:"Cartera y rentabilidad, simulador de alquiler",pendiente:"Sustituir por los inmuebles reales cuando la empresa los tenga."},
   comercial:{nivel:"A",n:"Actividad comercial",estado:"simulado",apartado:"Contactos simulados, coherentes con las operaciones del presupuesto",uso:"Embudo, canales y captación",pendiente:"Registrar los contactos reales en el CRM."},
@@ -2066,33 +2070,54 @@ const chip=k=>`<button type="button" class="chip ${FUENTES[k].estado}" data-fuen
 const todoDefinitivo=ks=>ks.every(k=>FUENTES[k].estado==="definitivo");
 const CHIPS_VISTA={dafo:["dafo"],modelo:["indicadores","mapa"],mercado:["mercado"],cartera:["cartera","mercado"],comercial:["comercial","presupuesto"],radar:["calendario","presupuesto"],dashboard:["presupuesto","real","indicadores"],presupuesto:["presupuesto","real"],tesoreria:["presupuesto","real"],simulador:["presupuesto","supuestos"],cmi:["indicadores","real","responsables"],mapa:["mapa","indicadores"],decisiones:["indicadores","real","responsables"],informes:["presupuesto","real","indicadores"]};
 
-const SOCIOS=8;
+const SOCIOS=7;
 const LIN=[{k:"alq",n:"Alquiler",u:"operaciones"},{k:"comp",n:"Compraventa",u:"operaciones"},{k:"gest",n:"Gestión integral",u:"viviendas·mes"},{k:"adic",n:"Servicios adicionales",u:"servicios"}];
-/* Datos del presupuesto de tesorería del grupo (apartado 4, Hari y Alejandro), sin IVA.
-   Totales anuales del documento: 98 alquileres (16 en agosto y 18 en septiembre), 13 compraventas (ninguna en enero y febrero),
-   cartera de gestión integral de 5 a 42 viviendas. El reparto mensual lo ha hecho la app a partir de esos datos y de los cobros
-   de enero y septiembre del documento; sustituir por la hoja mensual del Excel cuando esté disponible. */
-const BASE={alq:[2,4,6,7,8,8,9,16,18,8,6,6],comp:[0,0,1,1,1,1,1,1,2,2,1,2],gest:[5,8,11,14,17,20,23,27,32,36,39,42],adic:[2,5,7,8,9,9,10,14,10,12,11,11]};
-const PRECIO={alq:650,comp:4200,gest:75,adic:180};
-/* coste variable directo de cada línea */
-const CV={alq:{tipo:"pct",v:0,n:"sin comisión por operación (el variable del equipo se paga como gratificación en diciembre)"},comp:{tipo:"pct",v:0,n:"sin comisión por operación (el variable del equipo se paga como gratificación en diciembre)"},gest:{tipo:"ud",v:8,n:"8 € por vivienda y mes en pequeñas incidencias"},adic:{tipo:"ud",v:60,n:"60 € por servicio de fotógrafo o certificador externo"}};
-/* Costes fijos sin IVA. El total de enero y febrero (unos 7.300 € al mes) sale de los saldos de caja del documento de tesorería;
-   el reparto por partidas es provisional. Un valor puede ser un número (igual todos los meses) o una lista de 12 meses. */
-const FIJOS={personal:[4800,4800,4800,4800,4800,5800,5800,5800,5800,5800,5800,7300],local:900,marketing:[700,700,700,700,700,700,1200,1200,1200,700,700,700],software:350,suministros:150,seguros:400};
+/* Presupuesto de tesorería definitivo del grupo (apartado 4, Hari y Alejandro). Totales del documento: 98 alquileres a 680 €,
+   12 compraventas a 4.500 €, 290 viviendas·mes de gestión a 80 € y 76 servicios adicionales a 190 € (ventas de 158.280 € sin IVA).
+   El documento da los totales anuales; el reparto mensual lo ha hecho la app y cuadra con sus cobros, pagos y saldos (febrero 116.420,60 €
+   y diciembre 185.924,20 €). Importes de ventas y costes sin IVA; el IVA se suma en cobros y pagos. */
+const BASE={alq:[2,4,6,7,8,8,9,16,18,8,6,6],comp:[0,0,1,1,1,1,1,1,2,1,1,2],gest:[5,9,13,16,19,22,25,29,33,37,40,42],adic:[1,3,5,6,6,6,7,10,9,8,8,7]};
+const PRECIO={alq:680,comp:4500,gest:80,adic:190};
+/* coste variable directo de cada línea (sin IVA) */
+const CV={alq:{tipo:"pct",v:0,n:"sin comisión por operación"},comp:{tipo:"pct",v:0,n:"sin comisión por operación"},gest:{tipo:"ud",v:8,n:"8 € por vivienda y mes en pequeñas incidencias"},adic:{tipo:"ud",v:60,n:"60 € por servicio de fotógrafo o certificador externo"}};
+/* Costes fijos sin IVA. Personal = nóminas (sin IVA): 3 personas de enero a mayo, refuerzo desde junio y gratificación en diciembre.
+   Seguros y gestoría van sin IVA. El reparto del marketing es el que hace cuadrar los pagos del documento. */
+const IVA=0.21;
+const FIJOS={personal:[4200,4200,4200,4200,4200,5250,5250,5250,5250,5250,5250,6300],local:900,marketing:[652.13,600,1580.889,1580.889,1580.889,1580.889,2080.889,2080.889,2080.889,1580.889,1580.889,1580.889],software:350,suministros:150,seguros:400};
+const FIJ_IVA={personal:false,local:true,marketing:true,software:true,suministros:true,seguros:false};
 const fijoMes=(k,m)=>Array.isArray(FIJOS[k])?FIJOS[k][m]:FIJOS[k];
 const FIJN={personal:"Personal",local:"Alquiler del local",marketing:"Marketing y portales",software:"Software y plataforma",suministros:"Suministros",seguros:"Seguros y gestoría"};
-/* Inversión inicial del documento de tesorería: 13.700 € en enero (adecuación y fianza del local, MVP de la plataforma y equipos).
+/* Inversión inicial del documento de tesorería: 12.200 € + IVA y fianza del local de 1.500 € (16.262 € pagados en enero).
    El reparto entre partidas es provisional. */
 const INV={reforma:{v:3500,a:10,n:"Adecuación y mobiliario del local"},equipos:{v:3000,a:4,n:"Equipos informáticos y de oficina"},plataforma:{v:5700,a:3,n:"MVP de la plataforma digital"}};
-const FIANZA=1500, GASTOS_INI=0, PAGO_INICIAL=13700; // 12.200 inmovilizado + 1.500 fianza
+const INV_T=sum(Object.values(INV).map(i=>i.v));
+const FIANZA=1500, GASTOS_INI=0, PAGO_INICIAL=INV_T*(1+IVA)+FIANZA; // 14.762 inversión con IVA + 1.500 fianza
 const AMORT=sum(Object.values(INV).map(i=>i.v/(i.a*12)));
 const SUP={mkt:{paso:500,efecto:0.04,max:0.24},agente:{coste:2000,efecto:0.08,rampa:2},invAnios:5};
-const DEF={capt:0,precio:0,mkt:0,pers:0,mesPers:3,fijos:0,retraso:0,aport:35000,inv:0,mesInv:5}; // aport = capital inicial total (documento de tesorería)
+const DEF={capt:0,precio:0,mkt:0,pers:0,mesPers:3,fijos:0,retraso:0,aport:140000,inv:0,mesInv:5}; // aport = capital inicial: 7 socios × 20.000 € (documento de tesorería)
 const cvLinea=(k,ing,u)=>CV[k].tipo==="pct"?ing*CV[k].v:u*CV[k].v;
+/* Caja con IVA: cobros = ventas × 1,21; pagos de proveedores con IVA; nóminas y seguros sin IVA;
+   liquidación del IVA (repercutido − soportado) en abril, julio y octubre; si sale a compensar, pasa al trimestre siguiente. */
+function caja(r,aport,retraso=0,extra=null){
+  const ivaRep=[],ivaSop=[],iva=[],cob=[],pag=[],saldo=[];let s=aport,comp=0;
+  for(let m=0;m<12;m++){
+    const im=m-retraso>=0?r.ing[m-retraso]:0;
+    const conIva=r.cv[m]+sum(Object.keys(r.fijDet[m]).map(k=>FIJ_IVA[k]?r.fijDet[m][k]:0));
+    const sinIva=r.fij[m]-sum(Object.keys(r.fijDet[m]).map(k=>FIJ_IVA[k]?r.fijDet[m][k]:0));
+    const inv=(m===0?INV_T:0)+(extra&&m===extra.mes?extra.v:0);
+    ivaRep.push(r.ing[m]*IVA);ivaSop.push((conIva+inv)*IVA);
+    let liq=0;
+    if(m===3||m===6||m===9){const q=m-3;liq=sum(ivaRep.slice(q,q+3))-sum(ivaSop.slice(q,q+3))-comp;comp=0;if(liq<0){comp=-liq;liq=0}}
+    iva.push(liq);
+    const c=im*(1+IVA),pg=(conIva+inv)*(1+IVA)+sinIva+(m===0?FIANZA:0)+liq;
+    s+=c-pg;cob.push(c);pag.push(pg);saldo.push(s);
+  }
+  Object.assign(r,{ivaRep,ivaSop,iva,cob,pag,saldo});return r;
+}
 
 function modelo(p){
   const L={}; LIN.forEach(l=>L[l.k]={u:[],ing:[],cv:[]});
-  const ing=[],cv=[],fij=[],fijDet=[],amort=[],ini=[],res=[],cob=[],pag=[],saldo=[];
+  const ing=[],cv=[],fij=[],fijDet=[],amort=[],ini=[],res=[];
   for(let m=0;m<12;m++){
     const efMkt=m>=1?Math.min(SUP.mkt.max,p.mkt/SUP.mkt.paso*SUP.mkt.efecto):0;
     const efPers=m>=p.mesPers+SUP.agente.rampa?p.pers*SUP.agente.efecto:0;
@@ -2108,13 +2133,9 @@ function modelo(p){
     const gi=m===0?GASTOS_INI:0;
     ing.push(ti);cv.push(tc);fij.push(tf);fijDet.push(det);amort.push(am);ini.push(gi);res.push(ti-tc-tf-am-gi);
   }
-  let s=p.aport;
-  for(let m=0;m<12;m++){
-    const c=m-p.retraso>=0?ing[m-p.retraso]:0;
-    const pg=cv[m]+fij[m]+(m===0?PAGO_INICIAL:0)+(p.inv&&m===p.mesInv?p.inv:0);
-    s+=c-pg;cob.push(c);pag.push(pg);saldo.push(s);
-  }
-  return cerrar({L,ing,cv,fij,fijDet,amort,ini,res,cob,pag,saldo,capital:p.aport,pendiente:sum(ing.slice(12-p.retraso))});
+  const r={L,ing,cv,fij,fijDet,amort,ini,res};caja(r,p.aport,p.retraso,p.inv?{mes:p.mesInv,v:p.inv}:null);
+  const pendiente=sum(ing.slice(12-p.retraso))*(1+IVA);
+  r.capital=p.aport;r.pendiente=pendiente;return cerrar(r);
 }
 function cerrar(r){
   r.TI=sum(r.ing);r.TC=sum(r.cv);r.TF=sum(r.fij);r.TA=sum(r.amort);r.TG=sum(r.ini);r.TR=sum(r.res);
@@ -2130,23 +2151,22 @@ const PRES=modelo(DEF);
    2. RESULTADOS REALES · estado en FUENTES.real (simulados: empresa ficticia)
    ========================================================= */
 const REALD={
- alq:{u:[2,4,5,7,8,7,10,15,19,8,5,6],p:[640,650,650,660,650,640,650,660,670,650,640,650]},
- comp:{u:[0,0,1,1,1,1,1,1,2,1,1,2],p:[0,0,4100,4200,4300,4100,4200,4000,4250,4200,4150,4300]},
- gest:{u:[5,7,11,13,16,19,22,26,33,35,37,40],p:Array(12).fill(75)},
- adic:{u:[2,5,6,8,9,8,10,13,11,12,10,11],p:[180,180,175,180,180,180,180,175,180,180,180,180]}
+ alq:{u:[2,4,5,7,8,7,10,15,19,8,5,6],p:[670,680,680,690,680,670,680,690,700,680,670,680]},
+ comp:{u:[0,0,1,1,1,1,1,1,2,1,1,2],p:[0,0,4400,4500,4600,4400,4500,4300,4550,4500,4450,4600]},
+ gest:{u:[5,8,13,15,18,21,24,28,34,36,38,41],p:Array(12).fill(80)},
+ adic:{u:[1,3,4,6,7,6,7,9,10,8,7,7],p:[190,190,185,190,190,190,190,185,190,190,190,190]}
 };
 const FIJ_REAL={
- personal:[4800,4800,4800,4800,4800,5800,5800,5800,6200,5800,5800,7300],
+ personal:[4200,4200,4200,4200,4200,5250,5250,5250,5600,5250,5250,6300],
  local:Array(12).fill(900),
- marketing:[700,850,950,700,700,800,1200,900,1600,800,700,700],
+ marketing:[650,720,1500,1580,1600,1650,2100,1900,2300,1580,1500,1550],
  software:[350,350,350,410,410,410,410,410,410,410,410,410],
  suministros:[190,180,160,140,130,150,180,200,160,150,170,190],
  seguros:Array(12).fill(400)
 };
 const REAL=(()=>{
   const L={};LIN.forEach(l=>L[l.k]={u:[],ing:[],cv:[],p:[]});
-  const ing=[],cv=[],fij=[],fijDet=[],amort=[],ini=[],res=[],cob=[],pag=[],saldo=[];
-  let s=DEF.aport;
+  const ing=[],cv=[],fij=[],fijDet=[],amort=[],ini=[],res=[];
   for(let m=0;m<12;m++){
     let ti=0,tc=0;
     LIN.forEach(l=>{const u=REALD[l.k].u[m],pr=u?REALD[l.k].p[m]:PRECIO[l.k],i=u*pr,c=cvLinea(l.k,i,u);
@@ -2154,9 +2174,9 @@ const REAL=(()=>{
     const det={};for(const k in FIJOS)det[k]=FIJ_REAL[k][m];
     const tf=sum(Object.values(det)),gi=m===0?GASTOS_INI:0;
     ing.push(ti);cv.push(tc);fij.push(tf);fijDet.push(det);amort.push(AMORT);ini.push(gi);res.push(ti-tc-tf-AMORT-gi);
-    const pg=tc+tf+(m===0?PAGO_INICIAL:0); s+=ti-pg; cob.push(ti);pag.push(pg);saldo.push(s);
   }
-  return cerrar({L,ing,cv,fij,fijDet,amort,ini,res,cob,pag,saldo,capital:DEF.aport,pendiente:0});
+  const r={L,ing,cv,fij,fijDet,amort,ini,res};caja(r,DEF.aport);
+  r.capital=DEF.aport;r.pendiente=0;return cerrar(r);
 })();
 /* previsión de caja: real hasta el cierre + flujos del presupuesto después (rolling forecast) */
 function prevision(m){const out=[];let s=REAL.saldo[m];for(let k=0;k<12;k++){if(k<=m)out.push(REAL.saldo[k]);else{s+=PRES.cob[k]-PRES.pag[k];out.push(s)}}return out}
@@ -2166,31 +2186,41 @@ function prevision(m){const out=[];let s=REAL.saldo[m];for(let k=0;k<12;k++){if(
    ========================================================= */
 const PERSP={F:"Financiera",C:"Clientes",P:"Procesos internos",A:"Aprendizaje y crecimiento"};
 const TIPO={F:"Indicadores de resultado",C:"Indicadores de resultado",P:"KPI de proceso",A:"KPI de proceso"};
-const LINEAS={L1:"L1 · Crecer entre los jóvenes",L2:"L2 · Servicio digital y transparente"};
+const LINEAS={L1:"L1 · Excelencia operativa y rentabilidad",L2:"L2 · Confianza y crecimiento digital"};
 const rep=v=>Array(12).fill(v);
 /* Objetivos definitivos del apartado 7 (Lara). Las metas anuales son las del documento; cuando la meta es anual,
    la app reparte el camino mes a mes para poder seguirla (metaTxt dice la meta tal cual). Los valores reales son simulados. */
 const acum=a=>{let t=0;return a.map(v=>t+=v)};
 const OBJ=[
- {id:"F1",p:"F",l:"L1",col:0.5,t:"Aumentar los ingresos\npor comisiones",ind:"Ingresos por comisiones de alquiler y compraventa (acumulado)",u:"eur",def:"Comisiones cobradas por alquileres y compraventas. Es el grueso de los ingresos del primer año.",fx:"Nº de operaciones × comisión media (base imponible): alquileres × 650 € + compraventas × 4.200 €",metaTxt:"118.300 € en 2026 (98 alquileres × 650 € + 13 compraventas × 4.200 €)",meta:acum(BASE.alq.map((v,i)=>v*PRECIO.alq+BASE.comp[i]*PRECIO.comp)),real:acum(REAL.L.alq.ing.map((v,i)=>v+REAL.L.comp.ing[i])),ini:"Campaña universitaria de julio a septiembre; propuesta de primera vivienda joven con financiación y ayudas públicas.",resp:"Dirección Comercial",freq:"Mensual. CRM y presupuesto de tesorería.",causa:"Menos operaciones de las previstas en los meses de temporada.",accion:"Reforzar la campaña universitaria y la captación de compradores jóvenes con ayudas públicas."},
+ {id:"F1",p:"F",l:"L1",col:0.5,t:"Aumentar los ingresos\npor comisiones",ind:"Ingresos por comisiones de alquiler y compraventa (acumulado)",u:"eur",def:"Comisiones cobradas por alquileres y compraventas. Es el grueso de los ingresos del primer año.",fx:"Nº de operaciones × comisión media (base imponible): alquileres × 650 € + compraventas × 4.200 €",metaTxt:"118.300 € en 2026 (98 alquileres × 650 € + 13 compraventas × 4.200 €)",meta:(a=>a.map(v=>v*118300/a[11]))(acum(BASE.alq.map((v,i)=>v*PRECIO.alq+BASE.comp[i]*PRECIO.comp))),real:acum(REAL.L.alq.ing.map((v,i)=>v+REAL.L.comp.ing[i])),ini:"Campaña universitaria de julio a septiembre; propuesta de primera vivienda joven con financiación y ayudas públicas.",resp:"Dirección Comercial",freq:"Mensual. CRM y presupuesto de tesorería.",causa:"Menos operaciones de las previstas en los meses de temporada.",accion:"Reforzar la campaña universitaria y la captación de compradores jóvenes con ayudas públicas."},
  {id:"F2",p:"F",l:"L2",col:2,t:"Aumentar los ingresos\nrecurrentes por gestión",ind:"Nº de viviendas en gestión integral",u:"n",def:"Viviendas cuyos propietarios nos confían la gestión completa del alquiler. Es el ingreso más estable de la empresa.",fx:"Viviendas con contrato de gestión activo a fin de mes",metaTxt:"42 viviendas en diciembre de 2026 (partiendo de 5 en enero)",meta:BASE.gest,real:REAL.L.gest.u,ini:"Campaña a propietarios con el pack «alquila sin riesgo»; oferta de servicios adicionales (fotografía y certificado energético).",resp:"Dirección de Gestión de Alquileres",freq:"Mensual. CRM.",causa:"Pocos propietarios conocen el servicio de gestión integral.",accion:"Ofrecer el pack «alquila sin riesgo» a cada propietario que alquila con nosotros."},
- {id:"F3",p:"F",l:"L2",col:3,t:"Asegurar la\nliquidez",ind:"Saldo final de caja",u:"eur",def:"Dinero disponible a final de mes, sin recurrir a financiación externa.",fx:"Saldo inicial + cobros − pagos",metaTxt:"Saldo positivo todos los meses (mínimo previsto de 12.321 € en febrero) y 86.665 € a 31-12-2026, sin financiación externa",meta:[...Array(11).fill(12321),86665],real:REAL.saldo,ini:"Reparto de ingresos 65/20/15 (operativa, reserva fiscal y colchón); revisión mensual frente al presupuesto; plan de contingencia.",resp:"Dirección Financiera y Controller",freq:"Mensual. Excel de tesorería.",causa:"Cobros más tardíos o menores de lo previsto.",accion:"Activar el plan de contingencia y revisar los pagos aplazables."},
+ {id:"F3",p:"F",l:"L1",col:3,t:"Asegurar la\nliquidez",ind:"Saldo final de caja",u:"eur",def:"Dinero disponible a final de mes, sin recurrir a financiación externa.",fx:"Saldo inicial + cobros − pagos",metaTxt:"Saldo positivo todos los meses (mínimo previsto de 12.321 € en febrero) y 86.665 € a 31-12-2026, sin financiación externa",meta:[...Array(11).fill(12321),86665],real:REAL.saldo,ini:"Reparto de ingresos 65/20/15 (operativa, reserva fiscal y colchón); revisión mensual frente al presupuesto; plan de contingencia.",resp:"Dirección Financiera y Controller",freq:"Mensual. Excel de tesorería.",causa:"Cobros más tardíos o menores de lo previsto.",accion:"Activar el plan de contingencia y revisar los pagos aplazables."},
  {id:"C1",p:"C",l:"L1",col:0.5,t:"Mejorar la satisfacción\nde los clientes",ind:"Satisfacción media",u:"nota",def:"Nota que ponen los clientes en la encuesta que reciben al cerrar cada operación.",fx:"Suma de puntuaciones de la encuesta ÷ nº de respuestas (escala 1-10)",metaTxt:"≥ 8,5 sobre 10 a diciembre de 2026",meta:rep(8.5),real:[7.8,8.0,8.1,8.3,8.2,8.4,8.5,8.3,8.4,8.6,8.6,8.7],ini:"Encuesta tras cada operación; asesor de referencia para cada cliente.",resp:"Dirección de Personas y Calidad",freq:"Trimestral. Encuesta online.",causa:"Picos de trabajo en temporada alta que alargan las respuestas.",accion:"Revisar las encuestas con nota baja y llamar a esos clientes."},
  {id:"C2",p:"C",l:"L2",col:2,t:"Fidelizar a los\npropietarios",ind:"Tasa de renovación de contratos de gestión",u:"pct",def:"Propietarios que siguen con nosotros cuando vence su contrato de gestión.",fx:"Contratos renovados ÷ contratos que vencen × 100",metaTxt:"≥ 85 % anual",meta:rep(85),real:[100,100,90,88,86,87,84,86,88,89,87,88],ini:"Informe mensual al propietario por la plataforma; llamada de seguimiento antes de cada vencimiento.",resp:"Dirección de Marketing y Comunicación",freq:"Trimestral. CRM.",causa:"Algún propietario no ve el valor del servicio cuando no ha habido incidencias.",accion:"Enviar el informe anual con lo que se ha cobrado y resuelto antes del vencimiento."},
  {id:"C3",p:"C",l:"L2",col:3,t:"Generar confianza\ny transparencia",ind:"% de operaciones con gastos y condiciones informados por escrito",u:"pct",def:"Operaciones en las que el cliente recibe por escrito, desde el inicio, todos los gastos y condiciones. Se mide también el % de consultas respondidas en 48 h (meta ≥ 95 %).",fx:"Operaciones informadas ÷ operaciones totales × 100",metaTxt:"100 % de las operaciones desde el inicio; ≥ 95 % de consultas respondidas en 48 h",meta:rep(100),real:[100,100,100,96,100,100,100,97,100,100,100,100],ini:"Documento informativo estándar de gastos; alertas de plazo de respuesta en el CRM.",resp:"Dirección Legal y Cumplimiento",freq:"Mensual. CRM.",causa:"Alguna operación urgente se tramitó sin el documento estándar.",accion:"Bloquear en el CRM el paso a firma sin el documento de gastos enviado."},
  {id:"P1",p:"P",l:"L1",col:0.5,t:"Captar inmuebles\nen exclusiva",ind:"Nº de inmuebles captados en exclusiva (acumulado)",u:"n",def:"Contratos de exclusiva firmados con propietarios. Sin inmuebles no hay operaciones.",fx:"Contratos de exclusiva firmados (acumulado)",metaTxt:"30 inmuebles a 30 de junio de 2026",meta:[5,10,15,20,25,30,30,30,30,30,30,30],real:[4,9,14,19,23,29,33,37,42,45,48,51],ini:"Campaña directa a propietarios; fotografía profesional y valoración incluidas en la exclusiva.",resp:"Dirección Comercial",freq:"Mensual. CRM.",causa:"Los propietarios prefieren no firmar exclusiva con una marca nueva.",accion:"Destacar en la visita la fotografía profesional y la valoración incluidas."},
- {id:"P2",p:"P",l:"L2",col:2,t:"Reducir el tiempo de\ncierre de las operaciones",ind:"Días medios de captación a firma",u:"d",inv:true,def:"Días que pasan desde que captamos un inmueble hasta que se firma la operación. Menos es mejor.",fx:"Suma de (fecha de firma − fecha de captación) ÷ nº de operaciones",metaTxt:"≤ 60 días de media a diciembre de 2026",meta:rep(60),real:[82,78,75,72,70,67,64,61,58,60,57,55],ini:"Firma digital y CRM con alertas de seguimiento; documentación online desde la plataforma.",resp:"Dirección de Gestión de Alquileres",freq:"Mensual. CRM.",causa:"Retrasos en la documentación de los inquilinos.",accion:"Pedir toda la documentación por la plataforma el mismo día de la visita."},
+ {id:"P2",p:"P",l:"L1",col:2,t:"Reducir el tiempo de\ncierre de las operaciones",ind:"Días medios de captación a firma",u:"d",inv:true,def:"Días que pasan desde que captamos un inmueble hasta que se firma la operación. Menos es mejor.",fx:"Suma de (fecha de firma − fecha de captación) ÷ nº de operaciones",metaTxt:"≤ 60 días de media a diciembre de 2026",meta:rep(60),real:[82,78,75,72,70,67,64,61,58,60,57,55],ini:"Firma digital y CRM con alertas de seguimiento; documentación online desde la plataforma.",resp:"Dirección de Gestión de Alquileres",freq:"Mensual. CRM.",causa:"Retrasos en la documentación de los inquilinos.",accion:"Pedir toda la documentación por la plataforma el mismo día de la visita."},
  {id:"P3",p:"P",l:"L2",col:3,t:"Digitalizar\nlos procesos",ind:"% de operaciones gestionadas en la plataforma",u:"pct",def:"Operaciones con documentación y firma online a través de nuestra plataforma.",fx:"Operaciones con documentación y firma online ÷ operaciones totales × 100",metaTxt:"≥ 90 % a diciembre de 2026, con la plataforma operativa desde el inicio de la actividad",meta:rep(90),real:[80,84,87,89,91,92,93,90,94,95,95,96],ini:"Desarrollo del MVP con la inversión inicial de enero; implantación de CRM y firma digital.",resp:"Dirección de Tecnología y Datos",freq:"Mensual. Plataforma y CRM.",causa:"Clientes que prefieren firmar en papel.",accion:"Acompañar la primera firma online en la oficina."},
  {id:"A1",p:"A",l:"L1",col:0.5,t:"Formar al equipo en\nmercado y normativa",ind:"% de plantilla formada",u:"pct",def:"Empleados que han completado la formación en normativa de vivienda, protección de datos y uso del CRM y la plataforma.",fx:"Empleados con la formación completada ÷ plantilla total × 100",metaTxt:"100 % a 30 de junio de 2026",meta:[17,33,50,67,83,100,100,100,100,100,100,100],real:[20,40,40,60,80,100,100,100,100,100,100,100],ini:"Cursos trimestrales de normativa de vivienda y protección de datos; formación en el uso del CRM y la plataforma.",resp:"Dirección de Personas y Calidad",freq:"Trimestral. Registro de formación.",causa:"La temporada alta deja poco tiempo para formarse.",accion:"Programar la formación en los meses de menos actividad."},
  {id:"A2",p:"A",l:"L2",col:2.5,t:"Fomentar la cultura de\nservicio y retener el talento",ind:"Rotación voluntaria",u:"pct",inv:true,def:"Personas que dejan la empresa por decisión propia. Menos es mejor.",fx:"Bajas voluntarias ÷ plantilla media × 100",metaTxt:"≤ 10 % anual en 2026",meta:rep(10),real:rep(0),ini:"Gratificación variable por objetivos en diciembre; reuniones mensuales de equipo con revisión de resultados.",resp:"Dirección General",freq:"Anual. Registros de personal.",causa:"Carga de trabajo alta en temporada.",accion:"Revisar cargas en la reunión mensual de equipo."}
 ];
-/* Relaciones causa-efecto: propuesta de la app (el apartado 7 no las define). Se pueden aprobar en «Modelo de control». */
-const FLECHAS=[["A1","P1"],["A1","C3"],["A2","C1"],["A2","P2"],
- ["P1","F2"],["P1","C1"],["P2","C1"],["P3","P2"],["P3","C3"],
- ["C1","C2"],["C3","C2"],["C1","F1"],["C2","F2"],
- ["F1","F3"],["F2","F3"]];
+/* Mapa estratégico definitivo (apartado 6, Pablo): 18 objetivos. Once tienen ficha en el apartado 7 (OBJ) y se miden;
+   los otros siete solo aparecen en el mapa (sin indicador ni meta en el documento). */
+const MAPA_EXTRA=[
+ {id:"F4",p:"F",l:"L1",t:"Controlar los costes de estructura y captación"},
+ {id:"C4",p:"C",l:"L1",t:"Aumentar el reconocimiento de marca en Zaragoza"},
+ {id:"C5",p:"C",l:"L2",t:"Ofrecer una experiencia digital cómoda (App)"},
+ {id:"P4",p:"P",l:"L2",t:"Garantizar el cumplimiento normativo"},
+ {id:"P5",p:"P",l:"L1",t:"Mejorar la calidad de la comercialización"},
+ {id:"A3",p:"A",l:"L2",t:"Desarrollar competencias digitales"},
+ {id:"A4",p:"A",l:"L1",t:"Mejorar la comunicación interna"}].map(o=>({...o,sinFicha:true}));
+/* Relaciones causa-efecto del apartado 6.3 (A2 no tiene flechas en el documento) */
+const FLECHAS=[["A1","P3"],["A1","P4"],["A3","P3"],["A3","P4"],["P3","C5"],["P4","C3"],["P3","C3"],["C3","C2"],["C5","C2"],["C2","F2"],
+ ["A4","P1"],["A1","P1"],["A1","P5"],["A4","P2"],["P1","C4"],["P5","C4"],["P2","C1"],["P5","C1"],["C4","F1"],["C1","F1"],
+ ["F4","F3"],["F1","F3"],["F2","F3"]];
 const byId=Object.fromEntries(OBJ.map(o=>[o.id,o]));
-const nomObj=id=>`${id} ${byId[id].t.replace("\n"," ").toLowerCase()}`;
+const NODOS=[...OBJ,...MAPA_EXTRA],nodoId=Object.fromEntries(NODOS.map(o=>[o.id,o]));
+const nomObj=id=>`${id} ${nodoId[id].t.replace("\n"," ").toLowerCase()}`;
 
 function fmt(o,v){
   if(o.u==="eur")return eur(v);
@@ -2253,7 +2283,7 @@ function causaDe(o,m){
     const f=a.fac.find(x=>x.v<0&&!Object.values(FIJN).includes(x.n));
     return f?`Sobre todo, ${f.n.toLowerCase()}: ${f.txt} (${eur(f.v)} en el resultado del mes).`:o.causa}
   if(o.id==="F3"){const a=analisis(m,"acum");return `En lo que va de año el resultado real va ${eur(a.t.rR-a.t.rP)} respecto al presupuesto y la caja depende de que los ingresos de los próximos meses se cobren a tiempo.`}
-  const malas=FLECHAS.filter(f=>f[1]===o.id).map(f=>byId[f[0]]).filter(c=>estado(c,m).s!=="verde");
+  const malas=FLECHAS.filter(f=>f[1]===o.id&&byId[f[0]]).map(f=>byId[f[0]]).filter(c=>estado(c,m).s!=="verde");
   if(malas.length)return `Coincide con ${malas.map(c=>`<b>${c.id} ${c.ind}</b> (${fmt(c,c.real[m])} frente a ${fmt(c,c.meta[m])})`).join(" y ")}, que según el mapa ${malas.length>1?"son inductores":"es un inductor"} de este objetivo.`;
   return `Hipótesis a comprobar: ${o.causa.charAt(0).toLowerCase()+o.causa.slice(1)}`;
 }
@@ -2504,9 +2534,9 @@ function pintarTesoreria(){
   const ent=hasta(REAL.cob,m),sal=hasta(REAL.pag,m),minR=Math.min(...REAL.saldo.slice(0,m+1)),minP=Math.min(...prev),mMin=prev.indexOf(minP);
   $("tsMeta").textContent=`Real: enero a ${MESL[m]} · previsión: ${m<11?`${MESL[m+1]} a diciembre`:"sin meses pendientes"}`;
   $("tsKpis").innerHTML=`
-   <div class="k"><div class="k-l">Saldo inicial <i class="info" data-tip="Capital social aportado por los ${SOCIOS} socios a 1 de enero, según el presupuesto de tesorería (provisional)">i</i></div><div class="k-v">${eur(ini)}</div><div class="k-s">1 de enero de 2026</div></div>
-   <div class="k"><div class="k-l">Entradas de efectivo</div><div class="k-v">${eur(ent)}</div><div class="k-s">Cobros enero-${MESL[m]}</div></div>
-   <div class="k"><div class="k-l">Salidas de efectivo</div><div class="k-v">${eur(sal)}</div><div class="k-s">Incluye ${eur(PAGO_INICIAL)} de inversión inicial</div></div>
+   <div class="k"><div class="k-l">Saldo inicial <i class="info" data-tip="Capital social: ${SOCIOS} socios × 20.000 € aportados a 1 de enero, según el presupuesto de tesorería">i</i></div><div class="k-v">${eur(ini)}</div><div class="k-s">1 de enero de 2026</div></div>
+   <div class="k"><div class="k-l">Entradas de efectivo</div><div class="k-v">${eur(ent)}</div><div class="k-s">Cobros enero-${MESL[m]}, IVA incluido</div></div>
+   <div class="k"><div class="k-l">Salidas de efectivo</div><div class="k-v">${eur(sal)}</div><div class="k-s">Incluye ${eur(PAGO_INICIAL)} de inversión y fianza</div></div>
    <div class="k"><div class="k-l">Saldo final</div><div class="k-v">${eur(REAL.saldo[m])}</div><div class="k-s">A final de ${MESL[m]} · <span class="${REAL.saldo[m]>=PRES.saldo[m]?"up":"down"}">${sgn(REAL.saldo[m]-PRES.saldo[m])} vs ppto.</span></div></div>
    <div class="k"><div class="k-l">Saldo mínimo del año</div><div class="k-v" style="color:${minP<10000?"var(--crit)":"var(--text)"}">${eur(minP)}</div><div class="k-s">${mMin<=m?"Real":"Previsto"} en ${MESL[mMin]} · colchón 10.000 €</div></div>`;
   const real=prev.map((v,i)=>i<=m?v:null),pre=prev.map((v,i)=>i>=m?v:null);
@@ -2527,8 +2557,10 @@ function pintarTesoreria(){
   const th=MESES.map((z,i)=>`<th class="${i>m?"prev":""}">${z}</th>`).join("");
   const fila=(n,arr,neg,b)=>`<tr${b?' class="tot"':""}><td>${n}</td>${arr.map((v,i)=>`<td class="${i>m?"prev":""} ${neg&&v<0?"down":""}">${num(v)}</td>`).join("")}</tr>`;
   const sIni=MESES.map((_,i)=>i?prev[i-1]:ini);
-  const pv=MESES.map((_,i)=>i<=m?REAL.cv[i]:PRES.cv[i]),pf=MESES.map((_,i)=>i<=m?REAL.fij[i]:PRES.fij[i]),pi=MESES.map((_,i)=>i===0?PAGO_INICIAL:0);
-  $("tsTabla").innerHTML=`<table><thead><tr><th>€</th>${th}</tr></thead><tbody>${fila("Saldo inicial",sIni)}${fila("Cobros",cob)}<tr class="sec"><td colspan="13">Pagos</td></tr>${fila("Costes variables",pv)}${fila("Costes fijos",pf)}${fila("Inversión inicial, fianza y lanzamiento",pi)}${fila("Total pagos",pag)}${fila("Saldo final",prev,true,true)}</tbody></table>`;
+  const src=i=>i<=m?REAL:PRES,conIva=(r,i)=>r.cv[i]+sum(Object.keys(r.fijDet[i]).map(k=>FIJ_IVA[k]?r.fijDet[i][k]:0));
+  const pv=MESES.map((_,i)=>conIva(src(i),i)*(1+IVA)),pn=MESES.map((_,i)=>src(i).fijDet[i].personal),ps=MESES.map((_,i)=>src(i).fijDet[i].seguros),
+    pq=MESES.map((_,i)=>src(i).iva[i]),pi=MESES.map((_,i)=>i===0?PAGO_INICIAL:0);
+  $("tsTabla").innerHTML=`<table><thead><tr><th>€</th>${th}</tr></thead><tbody>${fila("Saldo inicial",sIni)}${fila("Cobros (IVA incluido)",cob)}<tr class="sec"><td colspan="13">Pagos</td></tr>${fila("Proveedores y gastos (IVA incluido)",pv)}${fila("Nóminas",pn)}${fila("Seguros y gestoría",ps)}${fila("Liquidación de IVA",pq)}${fila("Inversión inicial y fianza",pi)}${fila("Total pagos",pag)}${fila("Saldo final",prev,true,true)}</tbody></table>`;
 }
 
 /* =========================================================
@@ -2547,7 +2579,7 @@ const CTRL=[
  {k:"pers",t:"Agentes nuevos",min:0,max:3,step:1,f:v=>v+(v===1?" persona":" personas"),h:"2.000 € al mes cada uno; supuesto: +8 % de operaciones a los 2 meses"},
  {k:"mesPers",t:"Mes de contratación",sel:true},
  {g:"Financiación e inversión"},
- {k:"aport",t:"Capital inicial",min:20000,max:160000,step:5000,f:eur,h:"35.000 € en el presupuesto; máximo 160.000 € (8 socios × 20.000 € según las pautas)"},
+ {k:"aport",t:"Capital inicial",min:20000,max:160000,step:5000,f:eur,h:"140.000 € en el presupuesto (7 socios × 20.000 €); máximo 160.000 € si entra también la octava socia"},
  {k:"inv",t:"Inversión adicional",min:0,max:60000,step:5000,f:eur,h:"Se amortiza en 5 años; no se supone efecto en ventas"},
  {k:"mesInv",t:"Mes de la inversión",sel:true}
 ];
@@ -2594,13 +2626,13 @@ function pintarSim(cambio){
   $("tabla").innerHTML=`<table><thead><tr><th>€</th>${MESES.map(z=>`<th>${z}</th>`).join("")}<th>Total</th></tr></thead><tbody>${fl("Ingresos",r.ing)}${fl("Costes variables",r.cv)}${fl("Costes fijos",r.fij)}${fl("Amortización",r.amort)}${fl("Gastos de lanzamiento",r.ini)}${fl("Resultado",r.res,true)}${fl("Cobros",r.cob)}${fl("Pagos",r.pag)}${fl("Saldo final",r.saldo,true)}</tbody></table>
    <p class="nota">Saldo inicial: aportación de los socios, ${eur(r.capital)}. ${P.retraso?`Quedan ${eur(r.pendiente)} pendientes de cobro a final de año.`:""}</p>`;
 }
-$("supuestos").innerHTML=`<p>Todos los importes son supuestos de demostración (estado: ${ESTADOS[FUENTES.presupuesto.estado].n.toLowerCase()}) y se sustituirán por los presupuestos del grupo.</p><ul>
- <li>Precios: alquiler ${eur(PRECIO.alq)} por operación, compraventa ${eur(PRECIO.comp)} (3 % de una vivienda de 140.000 €), gestión integral ${eur(PRECIO.gest)} por vivienda y mes, servicios adicionales ${eur(PRECIO.adic)}.</li>
+$("supuestos").innerHTML=`<p>Los importes salen del presupuesto de tesorería del grupo (apartado 4, estado: ${ESTADOS[FUENTES.presupuesto.estado].n.toLowerCase()}). El reparto mensual lo ha hecho la app para cuadrar con los totales del documento.</p><ul>
+ <li>Precios: alquiler ${eur(PRECIO.alq)} por operación, compraventa ${eur(PRECIO.comp)} (3 % de una vivienda de 150.000 €), gestión integral ${eur(PRECIO.gest)} por vivienda y mes, servicios adicionales ${eur(PRECIO.adic)}.</li>
  <li>Costes variables: ${LIN.map(l=>`${l.n.toLowerCase()}, ${CV[l.k].n}`).join("; ")}.</li>
- <li>Costes fijos de enero: ${Object.keys(FIJOS).map(k=>`${FIJN[k].toLowerCase()} ${eur(fijoMes(k,0))}`).join(", ")} (total ${eur(sum(Object.keys(FIJOS).map(k=>fijoMes(k,0))))} al mes). Desde junio se suma un refuerzo comercial a media jornada, de julio a septiembre más marketing y en diciembre la gratificación por objetivos, como en el presupuesto de tesorería.</li>
- <li>Pago inicial de ${eur(PAGO_INICIAL)} en enero: ${Object.values(INV).map(i=>`${i.n.toLowerCase()} ${eur(i.v)} (amortización en ${i.a} años)`).join(", ")} y fianza del local ${eur(FIANZA)} (no es gasto)${GASTOS_INI?` y ${eur(GASTOS_INI)} de lanzamiento y constitución (gasto de enero)`:""}. El reparto entre partidas es provisional. Amortización mensual: ${eur(AMORT)}.</li>
+ <li>Costes fijos de enero: ${Object.keys(FIJOS).map(k=>`${FIJN[k].toLowerCase()} ${eur(fijoMes(k,0))}`).join(", ")} (total ${eur(sum(Object.keys(FIJOS).map(k=>fijoMes(k,0))))} al mes). Las nóminas pasan de 4.200 € a 5.250 € en junio por el refuerzo comercial y a 6.300 € en diciembre por la gratificación; el marketing sube 500 € de julio a septiembre.</li>
+ <li>Pago inicial de ${eur(PAGO_INICIAL)} en enero: ${Object.values(INV).map(i=>`${i.n.toLowerCase()} ${eur(i.v)} (amortización en ${i.a} años)`).join(", ")} y fianza del local ${eur(FIANZA)} (no es gasto)${GASTOS_INI?` y ${eur(GASTOS_INI)} de lanzamiento y constitución (gasto de enero)`:""}. La inversión (${eur(INV_T)} sin IVA) es la del documento; el reparto entre partidas es provisional. Amortización mensual: ${eur(AMORT)}.</li>
  <li>Marketing adicional: +${SUP.mkt.efecto*100} % de operaciones por cada ${eur(SUP.mkt.paso)} al mes (máx. +${SUP.mkt.max*100} %). Agentes nuevos: ${eur(SUP.agente.coste)} al mes y +${SUP.agente.efecto*100} % de operaciones a los ${SUP.agente.rampa} meses.</li>
- <li>Punto muerto = (costes fijos + amortización) / 12 / margen de contribución. Sin IVA ni impuesto sobre sociedades.</li></ul>`;
+ <li>IVA del 21 %: se cobra en las ventas y se paga en local, marketing, software, suministros, costes variables e inversión. Nóminas y seguros van sin IVA. El IVA se liquida en abril, julio y octubre; si un trimestre sale a compensar, se descuenta en el siguiente.</li>\n <li>Punto muerto = (costes fijos + amortización) / 12 / margen de contribución, sin IVA. No incluye el impuesto sobre sociedades.</li></ul>`;
 
 /* =========================================================
    11. CUADRO DE MANDO INTEGRAL Y FICHA
@@ -2633,7 +2665,7 @@ function pintarCalor(){
 function abrirFicha(id){
   sel=id;const o=byId[id],e=estado(o,mes),pers=persistencia(o,mes);
   const causas=FLECHAS.filter(f=>f[1]===id).map(f=>f[0]),efectos=FLECHAS.filter(f=>f[0]===id).map(f=>f[1]);
-  const rel=ids=>ids.length?`<div class="rel">${ids.map(c=>`<button type="button" data-id="${c}"><i class="dot" style="background:${COL[estado(byId[c],mes).s]}"></i>${c} · ${byId[c].t.replace("\n"," ")}</button>`).join("")}</div>`:`<p class="k-s">Sin relaciones en el mapa actual.</p>`;
+  const rel=ids=>ids.length?`<div class="rel">${ids.map(c=>byId[c]?`<button type="button" data-id="${c}"><i class="dot" style="background:${COL[estado(byId[c],mes).s]}"></i>${c} · ${byId[c].t.replace("\n"," ")}</button>`:`<span class="rel-sf"><i class="dot" style="background:#C9CFC9"></i>${c} · ${nodoId[c].t} <small>(sin ficha)</small></span>`).join("")}</div>`:`<p class="k-s">Sin relaciones en el mapa actual.</p>`;
   $("drPanel").innerHTML=`<div class="dp-h"><div><div class="oc-id">${o.id} · ${PERSP[o.p]} · ${LINEAS[o.l]}</div><h2>${o.t.replace("\n"," ")}</h2><div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${pillEst(e.s)} ${tendencia(o,mes)}</div></div><button class="x" type="button" id="drX" aria-label="Cerrar ficha">×</button></div>
    <div class="dp-kv"><div><span>Valor actual</span><b>${fmt(o,e.r)}</b></div><div><span>Meta</span><b>${o.inv?"≤ ":""}${fmt(o,e.t)}</b></div><div><span>Cumplimiento</span><b>${num(Math.max(0,e.c*100))} %</b></div></div>
    <div class="dp-sec"><h3>DESCRIPCIÓN</h3><p style="margin:0">${o.def}</p></div>
@@ -2657,35 +2689,52 @@ $("drOv").onclick=cerrarFicha;
 /* =========================================================
    12. MAPA ESTRATÉGICO
    ========================================================= */
-const MW=1000,NW=200,NH=58,XC=[255,465,685,895],YR={F:100,C:250,P:400,A:550},MH=630;
-const XCf=c=>Number.isInteger(c)?XC[c]:XC[Math.floor(c)]+(XC[Math.ceil(c)]-XC[Math.floor(c)])*(c%1);
-function wrapText(t,x,y){const ls=t.split("\n");const y0=y-(ls.length-1)*8;return ls.map((l,i)=>`<tspan x="${x}" y="${y0+i*16+4}">${l}</tspan>`).join("")}
+const MW=1056,NW=146,NH=74,YR={F:100,C:250,P:400,A:550},MH=630,XL=[215,367,519,667,819,971],XDIV=593;
+const XC=[XL[0],XL[2],XL[3],XL[5]];
+const MPOS={F4:XL[0],F1:XL[1]+30,F3:XDIV,F2:XL[4],
+ C4:XL[0],C1:XL[1]+30,C3:XL[3],C2:XL[4],C5:XL[5],
+ P1:XL[0],P5:XL[1],P2:XL[2],P4:XL[3],P3:XL[4],
+ A4:XL[0],A1:XL[1]+30,A3:XL[3]+76,A2:XL[5]};
+const MTXT={F1:"Aumentar los\ningresos por\ncomisiones",F2:"Aumentar ingresos\nrecurrentes\npor gestión",F3:"Asegurar la\nliquidez",F4:"Controlar costes\nde estructura\ny captación",
+ C1:"Mejorar la\nsatisfacción\nde los clientes",C2:"Fidelizar a los\npropietarios",C3:"Generar confianza\ny transparencia",C4:"Aumentar el\nreconocimiento de\nmarca en Zaragoza",C5:"Experiencia\ndigital cómoda\n(App)",
+ P1:"Captar inmuebles\nen exclusiva",P2:"Reducir el tiempo\nde cierre de\noperaciones",P3:"Digitalizar\nlos procesos",P4:"Garantizar el\ncumplimiento\nnormativo",P5:"Mejorar la calidad\nde la\ncomercialización",
+ A1:"Formar al equipo\nen mercado\ny normativa",A2:"Cultura de servicio\ny retención\ndel talento",A3:"Desarrollar\ncompetencias\ndigitales",A4:"Mejorar la\ncomunicación\ninterna"};
+function wrapText(t,x,y){const ls=t.split("\n");const y0=y-(ls.length-1)*7;return ls.map((l,i)=>`<tspan x="${x}" y="${y0+i*14+4}">${l}</tspan>`).join("")}
 function pintarMapa(foco=null){
   const f=foco||null;
   let s=`<svg viewBox="0 0 ${MW} ${MH}" font-family="Inter,sans-serif" role="img" aria-label="Mapa estratégico"><defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B9C2BC"/></marker><marker id="pt2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#173F35"/></marker></defs>`;
   [["F","Financiera","Resultados"],["C","Clientes","Valor para el cliente"],["P","Procesos internos","Lo que hacemos"],["A","Aprendizaje y crecimiento","Capacidades"]].forEach(([k,n,sub],i)=>{
-    s+=`<rect x="8" y="${YR[k]-62}" width="${MW-16}" height="124" rx="12" fill="${i%2?"#F7F7F3":"#FBFBF8"}"/>`;
+    s+=`<rect x="8" y="${YR[k]-64}" width="${MW-16}" height="128" rx="12" fill="${i%2?"#F7F7F3":"#FBFBF8"}"/>`;
     const ln=n==="Aprendizaje y crecimiento"?["Aprendizaje y","crecimiento"]:n==="Procesos internos"?["Procesos","internos"]:[n];
-    s+=ln.map((t,j)=>`<text x="26" y="${YR[k]-4-(ln.length-1)*16+j*16}" font-size="13.5" font-weight="650" fill="#173F35">${t}</text>`).join("")+`<text x="26" y="${YR[k]+14}" font-size="11.5" fill="#9AA19C">${sub}</text>`});
-  s+=`<rect x="155" y="${YR.C-56}" width="${MW-171}" height="20" rx="10" fill="#E5EAE5"/><text x="${155+(MW-171)/2}" y="${YR.C-42}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#173F35">Propuesta de valor: intimidad con el cliente · cercanía y transparencia en cada trámite</text>`;
-  s+=`<text x="${(XC[0]+XC[1])/2}" y="22" text-anchor="middle" font-size="12" font-weight="650" fill="#173F35">${LINEAS.L1}</text><text x="${(XC[2]+XC[3])/2}" y="22" text-anchor="middle" font-size="12" font-weight="650" fill="#173F35">${LINEAS.L2}</text>`;
-  s+=`<line x1="${(XC[1]+XC[2])/2}" x2="${(XC[1]+XC[2])/2}" y1="32" y2="${MH-8}" stroke="#E5E3DB" stroke-dasharray="4 5"/>`;
-  FLECHAS.forEach(([a,b])=>{const A=byId[a],Bn=byId[b],ax=XCf(A.col),ay=YR[A.p],bx=XCf(Bn.col),by=YR[Bn.p];let d;
-    if(ay===by){const dir=bx>ax?1:-1;d=`M${ax+dir*NW/2} ${ay}L${bx-dir*NW/2} ${by}`}else d=`M${ax} ${ay-NH/2}C${ax} ${(ay+by)/2} ${bx} ${(ay+by)/2} ${bx} ${by+NH/2+2}`;
-    const hl=f&&(a===f||b===f);s+=`<path class="flecha${hl?" hl":""}" d="${d}" marker-end="url(#${hl?"pt2":"pt"})"/>`});
+    s+=ln.map((t,j)=>`<text x="22" y="${YR[k]-4-(ln.length-1)*16+j*16}" font-size="13.5" font-weight="650" fill="#173F35">${t}</text>`).join("")+`<text x="22" y="${YR[k]+14}" font-size="11.5" fill="#9AA19C">${sub}</text>`});
+  s+=`<rect x="140" y="${YR.C-62}" width="${MW-156}" height="18" rx="9" fill="#E5EAE5"/><text x="${140+(MW-156)/2}" y="${YR.C-49}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#173F35">Propuesta de valor: intimidad con la clientela · cercanía, confianza y transparencia en cada trámite</text>`;
+  s+=`<text x="${(XL[0]+XL[2])/2}" y="22" text-anchor="middle" font-size="12" font-weight="650" fill="#173F35">${LINEAS.L1}</text><text x="${(XL[3]+XL[5])/2}" y="22" text-anchor="middle" font-size="12" font-weight="650" fill="#173F35">${LINEAS.L2}</text>`;
+  s+=`<line x1="${XDIV}" x2="${XDIV}" y1="32" y2="${YR.F-NH/2-6}" stroke="#E5E3DB" stroke-dasharray="4 5"/><line x1="${XDIV}" x2="${XDIV}" y1="${YR.F+NH/2+6}" y2="${MH-8}" stroke="#E5E3DB" stroke-dasharray="4 5"/>`;
+  FLECHAS.forEach(([a,b])=>{const A=nodoId[a],Bn=nodoId[b],ax=MPOS[a],ay=YR[A.p],bx=MPOS[b],by=YR[Bn.p];let d;
+    if(ay===by){const dir=bx>ax?1:-1,vec=NODOS.some(o=>o.p===A.p&&o.id!==a&&o.id!==b&&(MPOS[o.id]-ax)*(MPOS[o.id]-bx)<0);
+      d=vec?`M${ax} ${ay-NH/2}C${ax} ${ay-NH/2-34} ${bx} ${by-NH/2-34} ${bx} ${by-NH/2-2}`:`M${ax+dir*NW/2} ${ay}L${bx-dir*(NW/2+2)} ${by}`}
+    else d=`M${ax} ${ay-NH/2}C${ax} ${(ay+by)/2} ${bx} ${(ay+by)/2} ${bx} ${by+NH/2+2}`;
+    const hl=f&&(a===f||b===f);s+=`<path class="flecha${hl?" hl":""}" data-a="${a}" data-b="${b}" d="${d}" marker-end="url(#${hl?"pt2":"pt"})"/>`});
   const vec=f?new Set([f,...FLECHAS.filter(x=>x[0]===f).map(x=>x[1]),...FLECHAS.filter(x=>x[1]===f).map(x=>x[0])]):null;
-  OBJ.forEach(o=>{const e=estado(o,mes),x=XCf(o.col),y=YR[o.p];
-    s+=`<g class="nodo${vec&&vec.has(o.id)?" hl":""}" data-id="${o.id}" tabindex="0" role="button" aria-label="${o.id} ${o.t.replace("\n"," ")}, ${NIVEL[e.s]}">
-      <rect class="c" x="${x-NW/2}" y="${y-NH/2}" width="${NW}" height="${NH}" rx="10" fill="#fff" stroke="${o.id===sel&&$("drawer").classList.contains("on")?"#173F35":"#E0DED6"}" stroke-width="${o.id===sel&&$("drawer").classList.contains("on")?2:1.2}"/>
-      <rect x="${x-NW/2}" y="${y-NH/2}" width="4" height="${NH}" rx="2" fill="${COL[e.s]}"/>
-      <text x="${x-NW/2+14}" y="${y-NH/2+15}" font-size="10.5" font-weight="600" fill="#9AA19C">${o.id}</text>
-      <text text-anchor="middle" font-size="12.5" font-weight="550" fill="#1E2723">${wrapText(o.t,x+6,y+6)}</text></g>`});
+  NODOS.forEach(o=>{const x=MPOS[o.id],y=YR[o.p],sf=!!o.sinFicha,e=sf?null:estado(o,mes),on=o.id===sel&&$("drawer").classList.contains("on");
+    s+=`<g class="nodo${sf?" sf":""}${vec&&vec.has(o.id)?" hl":""}" data-id="${o.id}" tabindex="0" ${sf?`aria-label="${o.id} ${o.t}, sin ficha en el apartado 7"`:`role="button" aria-label="${o.id} ${o.t.replace("\n"," ")}, ${NIVEL[e.s]}"`}>
+      ${sf?`<title>${o.id} · ${o.t}. Objetivo del mapa sin ficha en el apartado 7: no tiene indicador ni meta.</title>`:""}
+      <rect class="c" x="${x-NW/2}" y="${y-NH/2}" width="${NW}" height="${NH}" rx="10" fill="${sf?"#FBFBF8":"#fff"}" stroke="${on?"#173F35":sf?"#C9CFC9":"#E0DED6"}" stroke-width="${on?2:1.2}" ${sf?'stroke-dasharray="4 3"':""}/>
+      ${sf?"":`<rect x="${x-NW/2}" y="${y-NH/2}" width="4" height="${NH}" rx="2" fill="${COL[e.s]}"/>`}
+      <text x="${x-NW/2+11}" y="${y-NH/2+13}" font-size="10" font-weight="600" fill="#9AA19C">${o.id}${sf?" · sin ficha":""}</text>
+      <text text-anchor="middle" font-size="11.5" font-weight="550" fill="${sf?"#69726D":"#1E2723"}">${wrapText(MTXT[o.id],x+2,y+7)}</text></g>`});
   const c=$("mapaSvg");c.innerHTML=s+`</svg>`;c.classList.toggle("foco",!!f);
-  c.querySelectorAll(".nodo").forEach(n=>{n.onclick=()=>abrirFicha(n.dataset.id);n.onkeydown=e=>{if(e.key==="Enter")abrirFicha(n.dataset.id)};
+  c.querySelectorAll(".nodo").forEach(n=>{const sf=n.classList.contains("sf");if(!sf){n.onclick=()=>abrirFicha(n.dataset.id);n.onkeydown=e=>{if(e.key==="Enter")abrirFicha(n.dataset.id)}}
     n.onmouseenter=()=>pintarMapaFoco(n.dataset.id);n.onfocus=()=>pintarMapaFoco(n.dataset.id)});
-  c.onmouseleave=()=>{if(f)pintarMapa()};
+  c.onmouseleave=()=>pintarMapaFoco(null);
 }
-let focoT;function pintarMapaFoco(id){clearTimeout(focoT);focoT=setTimeout(()=>pintarMapa(id),20)}
+function pintarMapaFoco(id){
+  const c=$("mapaSvg");if(!c)return;
+  const vec=id?new Set([id,...FLECHAS.filter(x=>x[0]===id).map(x=>x[1]),...FLECHAS.filter(x=>x[1]===id).map(x=>x[0])]):null;
+  c.classList.toggle("foco",!!id);
+  c.querySelectorAll(".nodo").forEach(n=>n.classList.toggle("hl",!!vec&&vec.has(n.dataset.id)));
+  c.querySelectorAll(".flecha").forEach(p=>{const on=!!id&&(p.dataset.a===id||p.dataset.b===id);p.classList.toggle("hl",on);p.setAttribute("marker-end",`url(#${on?"pt2":"pt"})`)});
+}
 
 /* =========================================================
    13. DECISIONES DE GESTIÓN
@@ -2856,12 +2905,10 @@ const PREP={
 };
 
 /* ---------- Generador de vencimientos ---------- */
-function ivaTrimestre(y,q){ // estimación sin datos de facturas: 21 % sobre ingresos menos 21 % sobre gastos con IVA
+function ivaTrimestre(y,q){ // IVA repercutido − soportado del trimestre según el presupuesto (apartado 4)
   if(y!==AÑO_PRES)return null;
   const ms=[q*3,q*3+1,q*3+2];
-  const rep=0.21*sum(ms.map(m=>PRES.ing[m]));
-  const sop=0.21*sum(ms.map(m=>["local","marketing","software","suministros"].reduce((t,k)=>t+PRES.fijDet[m][k],0)))+(q===0?0.21*sum(Object.values(INV).map(i=>i.v)):0);
-  return Math.round(rep-sop);
+  return Math.round(sum(ms.map(m=>PRES.ivaRep[m]))-sum(ms.map(m=>PRES.ivaSop[m])));
 }
 function generar(base){
   const out=new Map(),add=e=>{if(!out.has(e.id))out.set(e.id,e)};
@@ -2893,7 +2940,7 @@ function generar(base){
     /* trimestrales */
     if([0,3,6,9].includes(m)){const q=(m/3+3)%4,yq=m===0?y-1:y,lbl=`${q+1}T ${yq}`;
       const iv=ivaTrimestre(yq,q);
-      add({id:`303-${yq}-${q}`,cat:"fis",t:`IVA trimestral · modelo 303 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,m===0?30:20),imp:iv===null?null:Math.max(iv,0),impN:iv!==null&&iv<0?`Saldo a compensar ≈ ${eur(-iv)}`:null,est:true,mov:iv&&iv>0?"salida":null,resp:RESP.fin,prep:"iva",obs:"Importe estimado por la app (21 % sobre ingresos menos 21 % sobre gastos con IVA). El importe real lo dará la gestoría."});
+      add({id:`303-${yq}-${q}`,cat:"fis",t:`IVA trimestral · modelo 303 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,m===0?30:20),imp:iv===null?null:Math.max(iv,0),impN:iv!==null&&iv<0?`Saldo a compensar ≈ ${eur(-iv)}`:null,est:true,mov:iv&&iv>0?"salida":null,resp:RESP.fin,prep:"iva",obs:"Importe del presupuesto de tesorería: IVA repercutido menos soportado del trimestre (el saldo a compensar pasa al siguiente). El importe real lo dará la gestoría."});
       add({id:`115-${yq}-${q}`,cat:"fis",t:`Retenciones del local · modelo 115 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,20),imp:yq===AÑO_PRES?Math.round(0.19*sum([q*3,q*3+1,q*3+2].map(k=>PRES.fijDet[k].local))):null,mov:"salida",resp:RESP.fin,prep:"ret",obs:"19 % del alquiler del local del trimestre."});
       add({id:`111-${yq}-${q}`,cat:"fis",t:`Retenciones de nóminas · modelo 111 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,20),imp:null,mov:"salida",resp:RESP.fin,prep:"ret",obs:"El importe depende de las nóminas reales del trimestre; el presupuesto no lo separa."});
       add({id:`rev-pres-${y}-${m}`,cat:"pre",t:"Revisión trimestral del presupuesto",con:`Cierre del ${lbl}`,tipo:"Presupuestos",f:habilSig(y,m,15),imp:null,mov:null,resp:RESP.fin,prep:"presu",link:"#simulador"});}
