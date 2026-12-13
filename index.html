@@ -1688,6 +1688,152 @@ body.pf-abierta{overflow:hidden}
 .came-t .lnk{text-align:left;padding:0;font-size:12.5px}
 @media(max-width:800px){.dafo{grid-template-columns:1fr}}
 
+
+/* ========== Registro de inmuebles, CRM y diálogos ========== */
+.im-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.im-fil{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;font-size:13px}
+.im-fil input[type=search]{min-width:min(320px,100%);font:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:var(--surface)}
+.im-fil label{display:flex;gap:6px;align-items:center}
+.im-lista{display:grid;gap:8px}
+.im-f{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;background:var(--surface)}
+.im-f:hover,.im-f:focus-visible{border-color:var(--sage-l,#C9D2CA);background:var(--beige-2,#F8F5EE);outline:none}
+.im-th{position:relative;width:112px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--soft-2);display:grid;place-items:center;padding:0;border:0}
+.im-hf{position:relative}
+.im-th img{width:100%;height:100%;object-fit:cover;display:block}
+.im-th.es-collage img,.im-hf.es-collage img,.im-fotos .es-collage img,.cmp-f.es-collage img{object-fit:contain;background:#F3EFE7}
+.im-th.sm{width:84px;cursor:pointer}
+.im-b{min-width:0;display:grid;gap:6px}
+.im-l1{display:flex;flex-direction:column;gap:2px}
+.im-l1 b{font-size:14px}
+.im-l2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.im-fl{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft-2);color:var(--brand)}
+.im-fl.q{background:#E8EEF6;color:#2D4E7A}.im-fl.d{background:var(--sand-bg);color:#7A6340}
+.im-p{text-align:right;display:grid;gap:2px}
+.im-p b{font-size:16px;white-space:nowrap}.im-p small{font-size:12px;font-weight:500;color:var(--muted)}
+.pill-c{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:#E8EEF6;color:#2D4E7A}
+.pill-c.ok{background:var(--ok-bg,#E6F1EB);color:var(--ok)}.pill-c.warn{background:var(--warn-bg,#FAF0DC);color:#94661A}.pill-c.neu{background:var(--neu-bg,#EEEFEC);color:#69726D}
+.im-head{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start;margin:8px 0 14px}
+.im-hf{margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft-2);display:grid;place-items:center}
+.im-hf img{width:100%;height:100%;object-fit:cover}
+.im-head h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:4px 0 6px;line-height:1.15}
+.im-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.im-cols aside{display:grid;gap:12px;align-content:start}
+.im-s h3{font-size:13px;font-weight:650;margin:16px 0 8px;color:var(--brand)}
+.im-s.panel h3{margin-top:0}
+.im-s.panel{padding:14px 16px}
+.pf-dl.one{grid-template-columns:1fr}
+.im-row{display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.im-chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0;cursor:pointer}
+.im-chk input{margin-top:3px}
+.im-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.im-fotos figure{margin:0;display:grid;gap:4px}
+.im-fotos .pt-bimg{aspect-ratio:4/3;border-radius:8px;overflow:hidden;display:block;width:100%}
+.im-fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.im-fotos figcaption{font-size:11.5px;color:var(--muted)}
+.im-fb{display:flex;gap:8px;margin-top:2px}
+.im-docs,.im-q,.im-h{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px;font-size:13px}
+.im-docs li,.im-q li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.im-h li s{color:var(--faint)}
+.im-docf{display:flex;gap:6px;flex-wrap:wrap}
+.im-docf input,.im-docf select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-width:0}
+.im-docf input{flex:1 1 220px}
+/* diálogo genérico */
+.gm{position:fixed;inset:0;z-index:2600;background:rgba(19,38,30,.42);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.gm.on{display:flex}
+.gm-in{background:var(--surface);border-radius:14px;padding:18px 20px 16px;width:100%;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.gm-in .dp-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+.gm-in h2{font-size:19px;font-weight:650;margin:0}
+.fm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 14px}
+.fm-c{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fm-c.full,.fm-h.full{grid-column:1/-1}
+.fm-h{font-size:13px;margin:6px 0 0;color:var(--brand)}
+.fm-c>label{font-size:12.5px;font-weight:600;color:var(--text)}
+.fm-c input,.fm-c select,.fm-c textarea,.fm-2 input,.fm-2 select{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;min-width:0;width:100%}
+.fm-c textarea{resize:vertical}
+.fm-c [aria-invalid=true]{border-color:var(--crit);background:#FFF8F6}
+.fm-c small{font-size:11.5px;color:var(--muted)}
+.fm-err{font-size:12px;color:var(--crit);min-height:0}
+.fm-err:empty{display:none}
+.fm-2{display:grid;grid-template-columns:150px 1fr;gap:8px}
+.fm-chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.fm-chk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.fm-pie{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-2)}
+/* CRM */
+.q-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:16px;margin-bottom:16px;align-items:start}
+.q-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.q-bar input{flex:1 1 180px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+.q-l{display:grid;gap:6px;max-height:620px;overflow:auto;padding-right:2px}
+.q-i{all:unset;display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;font-size:13px}
+.q-i:hover{background:var(--beige-2,#F8F5EE)}.q-i.on{border-color:var(--brand);box-shadow:inset 3px 0 0 var(--brand)}
+.q-i:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.q-i1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.q-e{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#E8EEF6;color:#2D4E7A;white-space:nowrap}
+.q-e.q-cerrada{background:var(--ok-bg,#E6F1EB);color:var(--ok)}.q-e.q-perdida{background:var(--neu-bg,#EEEFEC);color:#69726D}.q-e.q-visita,.q-e.q-visitado{background:var(--sand-bg);color:#7A6340}.q-e.q-negociacion{background:var(--warn-bg,#FAF0DC);color:#94661A}
+.q-dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.q-dh h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:2px 0 8px}
+.q-inm{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:12px}
+.q-acc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.q-sec h3{font-size:13px;font-weight:650;margin:14px 0 8px;color:var(--brand)}
+.q-vis{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;background:var(--sand-bg);border-radius:8px;font-size:13px;margin-bottom:6px}
+.q-rec.venc span{color:var(--crit)}
+.q-tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:10px;font-size:13px}
+.q-tl li{position:relative;display:grid;gap:2px}
+.q-tl li::before{content:"";position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.q-tl p{margin:0;color:var(--muted)}
+.q-ag{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}
+.q-ag li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 10px;border-radius:8px;background:var(--soft-2)}
+.q-ag li.hoy{background:var(--sand-bg)}.q-ag li.venc{background:var(--crit-bg,#F8E7E3)}
+.q-agf{display:grid}.q-agf span{color:var(--muted);font-size:12px}
+/* portal: destacados, comparador y filtros extra */
+.pt-dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.pt-dest:empty{display:none}
+.pt-dh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:-4px}
+.pt-dh b{font-size:14px}
+.pt-dc{all:unset;cursor:pointer;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+.pt-dc:hover{border-color:var(--sand)}.pt-dc:focus-visible{outline:2px solid var(--brand)}
+.pt-dc .im-th{width:96px}
+.pt-dc b{display:block;font-size:15px}.pt-dc span{font-size:12px;color:var(--muted)}
+.pt-tag.dest{background:var(--sand);color:#fff;left:auto;right:52px}
+.pt-demo.propio{background:var(--brand);color:#fff}
+.pt-cmpb.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pt-cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:1500;background:var(--ink,#13261E);color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);max-width:calc(100vw - 24px);font-size:13px}
+.pt-cmpbar[hidden]{display:none}
+.pt-cmpbar .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.pt-cmpbar .btn.pri{background:#fff;color:var(--ink,#13261E);border-color:#fff}
+.pt-cmpbar .btn[disabled]{opacity:.5;cursor:not-allowed}
+.cmp-t{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:1px 4px 1px 8px;border-radius:999px;background:rgba(255,255,255,.14)}
+.cmp-t button{all:unset;cursor:pointer;padding:0 4px}
+.cmp-f{width:100%;max-width:220px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--soft-2);margin-bottom:6px}
+.cmp-f img{width:100%;height:100%;object-fit:cover}
+.cmp-t th{vertical-align:bottom;min-width:180px}
+.pt-car{position:relative}
+.pt-car summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:13px;background:var(--surface)}
+.pt-car summary::-webkit-details-marker{display:none}
+.pt-car[open] .pt-carl{display:grid}
+.pt-carl{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;gap:6px;min-width:220px;box-shadow:0 12px 30px -10px rgba(0,0,0,.25)}
+/* biblioteca */
+.bib-fil{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px;margin:8px 0 12px}
+.bib-fil label{display:flex;gap:6px;align-items:center}
+.bib-tags{display:flex;gap:4px;flex-wrap:wrap}
+.bib-tags span{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--soft-2);color:var(--brand)}
+.bib-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px}
+.bib-acc select{font:inherit;font-size:12px;max-width:120px}
+.pt-bg figure.es-collage img{object-fit:contain;background:#F3EFE7}
+/* mercado: comparar zonas */
+.cz-sel{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.cz-sel label{display:flex;gap:6px;align-items:center}
+.cz-t td:first-child{min-width:200px}
+.chip.neu{background:var(--neu-bg,#EEEFEC);color:#69726D;border-color:#DFE1DD}
+.inf-tipo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+@media (max-width:900px){
+  .q-g,.im-cols,.im-head{grid-template-columns:1fr}
+  .im-f{grid-template-columns:84px minmax(0,1fr)}
+  .im-th{width:84px}
+  .im-p{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}
+  .fm-2{grid-template-columns:1fr}
+  .q-ag li{grid-template-columns:76px 1fr}
+}
+@media print{.pt-cmpbar,.gm{display:none!important}}
 </style>
 </head>
 <body>
@@ -1749,8 +1895,10 @@ body.pf-abierta{overflow:hidden}
     <a class="nav" href="#decisiones" data-v="decisiones"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="lbl">Decisiones de gestión</span><span class="cnt" id="navCnt"></span></a>
     <div class="sb-grp">MERCADO Y NEGOCIO</div>
     <a class="nav" href="#mercado" data-v="mercado"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="lbl">Inteligencia Zaragoza</span></a>
+    <a class="nav" href="#inmuebles" data-v="inmuebles"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span class="lbl">Inmuebles</span></a>
     <a class="nav" href="#cartera" data-v="cartera"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg><span class="lbl">Cartera y rentabilidad</span></a>
     <a class="nav" href="#portal" data-v="portal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span class="lbl">Portal inmobiliario</span></a>
+    <a class="nav" href="#crm" data-v="crm"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="lbl">Consultas y visitas</span></a>
     <a class="nav" href="#comercial" data-v="comercial"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span class="lbl">Comercial y jóvenes</span></a>
     <div class="sb-grp">INFORMACIÓN</div>
     <a class="nav" href="#informes" data-v="informes"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lbl">Informes</span></a>
@@ -1920,6 +2068,7 @@ body.pf-abierta{overflow:hidden}
           <details class="mk-rankd"><summary class="lnk">Ver el ranking de todas las zonas</summary><div id="mkRank"></div></details>
           <p class="nota" id="mkNota"></p></div>
         <div class="panel mb" id="mkFicha"></div>
+        <div class="panel mb"><div class="panel-h"><div><h2>Comparar zonas</h2><p>Hasta tres códigos postales, con el origen de cada dato: oficial, portal, estimación o simulado</p></div></div><div id="czBody"></div></div>
         <div class="panel mb"><div class="panel-h"><div><h2>Precios por distrito: anuncios y tasaciones</h2><p>Lo que piden los anunciantes en Idealista y Fotocasa, frente al precio de las compraventas inscritas y al valor de tasación</p></div><div class="seg" id="mdOp" data-seg="mdOp" role="group" aria-label="Operación"><button type="button" data-v="venta">Venta</button><button type="button" data-v="alq">Alquiler</button></div></div>
           <div class="md-cmp" id="mdCmp"></div>
           <div class="tw"><table class="md-t md-dist" id="mdDist"></table></div>
@@ -1933,7 +2082,7 @@ body.pf-abierta{overflow:hidden}
       </section>
 
       <section class="vista" id="v-cartera">
-        <div class="ph"><div><h2 class="ph-t">Cada inmueble, su precio y lo que deja</h2><p>Muestra de 12 inmuebles simulados, comparados con los datos públicos de su zona.</p><div class="chips" data-chips="cartera"></div></div></div>
+        <div class="ph"><div><h2 class="ph-t">Cada inmueble, su precio y lo que deja</h2><p>Inmuebles en cartera comparados con los datos públicos de su zona. Los 12 de la muestra son simulados; los que se incorporan desde el registro aparecen al final.</p><div class="chips" data-chips="cartera"></div></div></div>
         <div class="kstrip" id="crK"></div>
         <div class="panel mb"><div class="panel-h"><div><h2>Comparativa de la cartera</h2><p>Pulsa un inmueble para ver su ficha</p></div>
           <div class="mk-ctrl" style="margin:0"><div class="seg" data-seg="crOp"><button data-v="todas" class="on">Todos</button><button data-v="alq">Alquiler</button><button data-v="venta">Venta</button></div>
@@ -1952,18 +2101,25 @@ body.pf-abierta{overflow:hidden}
       </section>
 
       <section class="vista" id="v-portal">
-        <div class="ph"><div><h2 class="ph-t">Portal inmobiliario</h2><p>Anuncios de demostración para enseñar cómo buscará, comparará y presentará pisos Cierzo Hogar. Ninguno es un inmueble real disponible.</p><div class="chips"><span class="chip simulado" style="cursor:default">Demo · anuncios simulados</span></div></div></div>
+        <div class="ph"><div><h2 class="ph-t">Portal inmobiliario</h2><p>Inmuebles de Cierzo Hogar publicados desde el registro. Los marcados DEMO son simulados: ninguno es un inmueble real disponible. Los anuncios de terceros nunca se publican aquí.</p><div class="chips"><span class="chip simulado" style="cursor:default">DEMO · anuncios simulados</span><span class="chip definitivo" style="cursor:default">Cierzo Hogar · altas propias</span></div></div></div>
         <div class="panel mb pt-bus" role="search" aria-label="Filtros de búsqueda">
           <div class="seg" data-seg="ptOp" aria-label="Operación"><button data-v="todas" class="on">Todas</button><button data-v="alquiler">Alquiler</button><button data-v="venta">Venta</button></div>
+          <label>Zona <select id="ptZona"></select></label>
           <label>Barrio <select id="ptBarrio"></select></label>
+          <label>Tipo <select id="ptTipo"></select></label>
           <label>Precio máximo <select id="ptPmax"></select></label>
           <label>Habitaciones <select id="ptHab"><option value="0">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select></label>
           <label>Superficie <select id="ptM2"><option value="0">Cualquiera</option><option value="40">Desde 40 m²</option><option value="60">Desde 60 m²</option><option value="80">Desde 80 m²</option><option value="100">Desde 100 m²</option></select></label>
+          <label>Baños <select id="ptBanos"><option value="0">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option></select></label>
+          <details class="pt-car" id="ptCarD"><summary id="ptCarS">Características</summary><div class="pt-carl" id="ptCar"></div></details>
+          <label class="of-jov"><input type="checkbox" id="ptDestF"> Destacados</label>
+          <label class="of-jov"><input type="checkbox" id="ptNuevF"> Nuevas incorporaciones</label>
           <label class="of-jov"><input type="checkbox" id="ptFavF"> Solo favoritos</label>
           <button class="btn" type="button" id="ptLimpiar">Quitar filtros</button>
         </div>
+        <div class="pt-dest" id="ptDestB"></div>
         <div class="pt-rh"><div><b id="ptN"></b><span class="k-s" id="ptNs"></span></div>
-          <div class="pt-rc"><label>Ordenar <select id="ptOrden"><option value="nuevas">Más recientes</option><option value="baratos">Más baratos</option><option value="caros">Más caros</option><option value="m2">Más grandes</option><option value="pm2">Menor precio por m²</option></select></label>
+          <div class="pt-rc"><label>Ordenar <select id="ptOrden"><option value="destacados">Destacados primero</option><option value="nuevas">Más recientes</option><option value="baratos">Más baratos</option><option value="caros">Más caros</option><option value="m2">Más grandes</option><option value="pm2">Menor precio por m²</option></select></label>
           <div class="seg" data-seg="ptVista" aria-label="Vista de resultados"><button data-v="lista" class="on">Lista</button><button data-v="cuadricula">Cuadrícula</button></div>
           <button class="btn" type="button" id="ptMapaBtn" aria-pressed="true">Ocultar mapa</button></div></div>
         <div class="pt-mapa" id="ptMapa" role="region" aria-label="Mapa de los anuncios"></div>
@@ -1971,7 +2127,30 @@ body.pf-abierta{overflow:hidden}
         <details class="panel pt-bib" id="ptBibD"><summary><span><b>Biblioteca de imágenes</b><span class="k-s" id="ptBibN"></span></span><span class="lnk">Abrir</span></summary><div id="ptBib"></div></details>
       </section>
       <div class="pf" id="ptFicha" aria-hidden="true"><div class="pf-ov" data-pfcerrar></div><div class="pf-in" role="dialog" aria-modal="true" aria-labelledby="pfT" id="pfIn"></div></div>
+      <div class="pf" id="imFicha" aria-hidden="true"><div class="pf-ov" data-imcerrar></div><div class="pf-in" role="dialog" aria-modal="true" aria-labelledby="imT" id="imIn"></div></div>
+      <div class="gm" id="gm" aria-hidden="true"><div class="gm-in" id="gmIn" role="dialog" aria-modal="true"></div></div>
+      <div class="pt-cmpbar" id="ptCmpBar" hidden role="region" aria-label="Comparador"></div>
       <div class="plb" id="ptLb" aria-hidden="true" role="dialog" aria-label="Imagen en tamaño original"><button class="plb-x" type="button" data-lbcerrar aria-label="Cerrar">×</button><div class="plb-c" id="ptLbC"></div></div>
+      <section class="vista" id="v-inmuebles">
+        <div class="ph"><div><h2 class="ph-t">Registro de inmuebles</h2><p>Una ficha por inmueble. El portal, la cartera, las consultas y los informes leen de aquí, así que cada dato se escribe una sola vez.</p><div class="chips" data-chips="inmuebles"></div></div>
+          <div class="im-acc"><button class="btn pri" type="button" id="imAlta">Dar de alta un inmueble</button><button class="btn" type="button" id="imExp">Descargar copia de seguridad</button><label class="btn">Restaurar copia<input type="file" id="imImp" accept="application/json,.json" hidden></label></div></div>
+        <div class="kstrip" id="imK" style="--n:5"></div>
+        <div class="panel mb"><div class="panel-h"><div class="seg" data-seg="imTab" aria-label="Qué ver"><button data-v="inm" class="on">Inmuebles</button><button data-v="prop">Propietarios</button><button data-v="hist">Historial de cambios</button></div>
+          <div class="im-fil" id="imFil"></div></div>
+          <div id="imBody"></div></div>
+      </section>
+
+      <section class="vista" id="v-crm">
+        <div class="ph"><div><h2 class="ph-t">Consultas, visitas y seguimiento</h2><p>Cada consulta queda unida a un cliente, un inmueble, una fecha y un canal. De la consulta se pasa a la visita y de la visita a la operación sin volver a escribir los datos.</p><div class="chips" data-chips="crm"></div></div>
+          <div class="im-acc"><button class="btn pri" type="button" id="qNueva">Nueva consulta</button></div></div>
+        <div class="kstrip" id="qK" style="--n:5"></div>
+        <div class="q-g"><div class="panel"><div class="q-bar"><div class="seg" data-seg="qFil" aria-label="Filtrar consultas"><button data-v="abiertas" class="on">Abiertas</button><button data-v="cerrada">Cerradas</button><button data-v="perdida">Perdidas</button><button data-v="todas">Todas</button></div>
+            <input type="search" id="qBus" placeholder="Buscar cliente, inmueble o necesidad" aria-label="Buscar consultas"></div><div class="q-l" id="qLista"></div></div>
+          <div class="panel" id="qDet" aria-live="polite"></div></div>
+        <div class="g2e"><div class="panel"><div class="panel-h"><div><h2>Agenda</h2><p>Visitas programadas y recordatorios pendientes, por fecha</p></div></div><div id="qAgenda"></div></div>
+          <div class="panel"><div class="panel-h"><div><h2>Embudo de oportunidades</h2><p>Hasta qué etapa ha llegado cada consulta</p></div></div><div id="qEmb"></div></div></div>
+      </section>
+
       <section class="vista" id="v-comercial">
         <div class="ph"><div><h2 class="ph-t">De cada contacto a la firma</h2><p>Embudo comercial, canales y captación de propietarios con datos simulados, y un simulador de alquiler para los clientes jóvenes.</p><div class="chips" data-chips="comercial"></div></div></div>
         <div class="kstrip" id="cmK"></div>
@@ -1987,7 +2166,7 @@ body.pf-abierta{overflow:hidden}
       </section>
 
       <section class="vista" id="v-informes">
-        <div class="ph"><div><h2 class="ph-t">Informe mensual de gestión</h2><p>Informe mensual de gestión para la dirección, generado con los datos del periodo seleccionado.</p><div class="chips" data-chips="informes"></div></div>
+        <div class="ph"><div><h2 class="ph-t">Informe mensual de gestión</h2><p>Informe mensual de gestión para la dirección e informe de actividad comercial con los datos del registro y del CRM.</p><div class="chips" data-chips="informes"></div><div class="inf-tipo"><div class="seg" data-seg="infTipo" aria-label="Tipo de informe"><button data-v="gestion" class="on">Gestión mensual</button><button data-v="comercial">Actividad comercial</button></div><label class="of-jov" id="infSim" hidden><input type="checkbox" id="infSimC" checked> Incluir datos simulados</label></div></div>
           <div class="inf-bar"><button class="btn pri" id="infImprimir" type="button"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Imprimir o guardar PDF</button><button class="btn" id="infCopiar" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copiar texto</button></div></div>
         <p id="infMsg"></p>
         <div class="hoja" id="infHoja"></div>
@@ -2062,13 +2241,14 @@ const FUENTES={
   responsables:{nivel:"B",n:"Puestos y responsables",estado:"provisional",apartado:"2. Organigrama",uso:"Fichas, alertas y recomendaciones",pendiente:"El apartado 3 (organigrama) está vacío en el documento final. Hasta que Manuela lo añada, los responsables de cada objetivo son los que puso Lara en el apartado 7."},
   calendario:{nivel:"A",n:"Calendario de vencimientos",estado:"provisional",apartado:"Propuesta de la app (calendario fiscal y laboral general de una S.L. y presupuesto de tesorería)",uso:"Radar de vencimientos, avisos y tesorería",pendiente:"Confirmar con la gestoría las obligaciones reales de la empresa y los días de pago con proveedores. Los importes de IVA salen del presupuesto de tesorería."},
   mercado:{nivel:"B",n:"Datos públicos de mercado",estado:"definitivo",apartado:"AEAT (2024), Colegio de Registradores e Idealista vía Cátedra Unizar (2T 2026), padrón",uso:"Inteligencia Zaragoza, cartera, oportunidades",pendiente:"Copia fija del 29 de noviembre de 2026. La actualización automática necesita alojar la app en GitHub."},
+  registro:{nivel:"A",n:"Registro de inmuebles y consultas",estado:"simulado",apartado:"Inmuebles y consultas de demostración, más las altas hechas en este navegador",uso:"Inmuebles, portal, cartera, consultas e informe comercial",pendiente:"Los inmuebles y consultas de demostración están marcados. Lo que se dé de alta se guarda en este navegador hasta que haya un servidor."},
   cartera:{nivel:"A",n:"Cartera de inmuebles",estado:"simulado",apartado:"Muestra simulada para la demostración",uso:"Cartera y rentabilidad, simulador de alquiler",pendiente:"Sustituir por los inmuebles reales cuando la empresa los tenga."},
   comercial:{nivel:"A",n:"Actividad comercial",estado:"simulado",apartado:"Contactos simulados, coherentes con las operaciones del presupuesto",uso:"Embudo, canales y captación",pendiente:"Registrar los contactos reales en el CRM."},
   supuestos:{nivel:"B",n:"Supuestos del simulador",estado:"simulado",apartado:"Propuesta de la app",uso:"Simulador de decisiones",pendiente:"Efecto del marketing y de las contrataciones; revisar con el grupo si se mantienen."}
 };
 const chip=k=>`<button type="button" class="chip ${FUENTES[k].estado}" data-fuente="${k}" title="Nivel ${FUENTES[k].nivel} (${NIVELES[FUENTES[k].nivel].n.toLowerCase()}). ${FUENTES[k].n}: ${ESTADOS[FUENTES[k].estado].d}"><span class="nv nv-${FUENTES[k].nivel}">${FUENTES[k].nivel}</span>${FUENTES[k].n.split(",")[0].split(" y ")[0]} · ${ESTADOS[FUENTES[k].estado].n.toLowerCase()}</button>`;
 const todoDefinitivo=ks=>ks.every(k=>FUENTES[k].estado==="definitivo");
-const CHIPS_VISTA={dafo:["dafo"],modelo:["indicadores","mapa"],mercado:["mercado"],cartera:["cartera","mercado"],comercial:["comercial","presupuesto"],radar:["calendario","presupuesto"],dashboard:["presupuesto","real","indicadores"],presupuesto:["presupuesto","real"],tesoreria:["presupuesto","real"],simulador:["presupuesto","supuestos"],cmi:["indicadores","real","responsables"],mapa:["mapa","indicadores"],decisiones:["indicadores","real","responsables"],informes:["presupuesto","real","indicadores"]};
+const CHIPS_VISTA={inmuebles:["registro"],crm:["registro"],dafo:["dafo"],modelo:["indicadores","mapa"],mercado:["mercado"],cartera:["cartera","mercado"],comercial:["comercial","presupuesto"],radar:["calendario","presupuesto"],dashboard:["presupuesto","real","indicadores"],presupuesto:["presupuesto","real"],tesoreria:["presupuesto","real"],simulador:["presupuesto","supuestos"],cmi:["indicadores","real","responsables"],mapa:["mapa","indicadores"],decisiones:["indicadores","real","responsables"],informes:["presupuesto","real","indicadores"]};
 
 const SOCIOS=7;
 const LIN=[{k:"alq",n:"Alquiler",u:"operaciones"},{k:"comp",n:"Compraventa",u:"operaciones"},{k:"gest",n:"Gestión integral",u:"viviendas·mes"},{k:"adic",n:"Servicios adicionales",u:"servicios"}];
@@ -2806,7 +2986,7 @@ function pintarEstado(){
    ${Object.keys(FUENTES).map(k=>{const f=FUENTES[k];return `<tr><td><b>${f.n}</b></td><td><span class="nv nv-${f.nivel}">${f.nivel}</span> ${NIVELES[f.nivel].n}</td><td><span class="chip ${f.estado}" style="cursor:default">${ESTADOS[f.estado].n}</span></td><td>${f.apartado}</td><td>${f.uso}</td><td>${f.pendiente}</td></tr>`}).join("")}</tbody></table></div>
    <h3 style="font-size:14px;margin:18px 0 6px">Qué significa cada estado</h3><ul style="font-size:13.5px;margin:0">${Object.keys(ESTADOS).map(k=>`<li><b>${ESTADOS[k].n}:</b> ${ESTADOS[k].d}</li>`).join("")}</ul>
    <h3 style="font-size:14px;margin:18px 0 6px">Cómo se actualizará</h3><ol style="font-size:13.5px;margin:0"><li>Cuando un apartado esté cerrado, se sustituyen sus datos en la zona de datos del archivo (secciones 0 a 3 del código).</li><li>Se cambia su estado a «provisional» o «definitivo» en FUENTES.</li><li>Todas las pantallas se recalculan solas; las marcas de «orientativo» desaparecen cuando los datos de una pantalla son definitivos.</li></ol>
-   <p class="inf-pie">Los resultados «reales» siempre serán simulados, porque la empresa es ficticia, pero se generarán de forma coherente con el presupuesto definitivo.</p>`;
+   ${arqHTML()}<p class="inf-pie">Los resultados «reales» siempre serán simulados, porque la empresa es ficticia, pero se generarán de forma coherente con el presupuesto definitivo.</p>`;
   $("estX").onclick=()=>$("estado").classList.remove("abierto");
 }
 const abrirEstado=()=>{$("estado").classList.add("abierto");$("estado").scrollTop=0;setTimeout(()=>$("estX")&&$("estX").focus(),30)};
@@ -3778,7 +3958,7 @@ function tarjetaOf(x,src,c,venta){
 }
 function pintarOfertas(){
   segOn("ofOp",OFS.op);
-  const real=(OF.ofertas||[]).length>0,src=real?OF:OFSIM,L=src.ofertas||[],est=OF.estado||"sin_credenciales";
+  const real=(OF.ofertas||[]).length>0,src=real?OF:OFSIM,L=(src.ofertas||[]).filter(o=>real||o.sim),est=OF.estado||"sin_credenciales";
   let F=L.filter(o=>o.op===OFS.op&&(!OFS.jov||o.jovenes||o.tipo==="habitacion"||o.tipo==="studio"||(o.op==="alquiler"&&o.hab!=null&&o.hab<=2))).map(o=>{const r=refDistrito(o),pm=o.tipo==="habitacion"?null:(o.pm2||(o.precio&&o.m2?o.precio/o.m2:null));return {o,r,pm,d:pm&&r.v?(pm/r.v-1)*100:null}});
   const ord={nuevas:(a,b)=>(b.o.visto_desde||"").localeCompare(a.o.visto_desde||""),pm2:(a,b)=>(a.pm??1e9)-(b.pm??1e9),ref:(a,b)=>(a.d??1e9)-(b.d??1e9),precio:(a,b)=>(a.o.precio??1e12)-(b.o.precio??1e12)};
   F.sort(ord[OFS.orden]);
@@ -3822,34 +4002,40 @@ document.querySelector('[data-seg="dfTipo"]').onclick=e=>{const b=e.target.close
    Anuncios simulados con fotos generadas con IA. Cada archivo es una sola imagen:
    los collages se muestran enteros (object-fit: contain), nunca se recortan ni se dividen.
    Biblioteca: imágenes incluidas + las que se suban, guardadas en este navegador. */
-const PT={op:"todas",barrio:"",pmax:0,hab:0,m2:0,jov:false,fav:false,orden:"nuevas",vista:"lista",mapa:true,idx:{},abierta:null,fi:0};
+const PT={op:"todas",zona:"",barrio:"",tipo:"",banos:0,car:[],dest:false,nuev:false,pmax:0,hab:0,m2:0,jov:false,fav:false,orden:"destacados",vista:"lista",mapa:true,idx:{},abierta:null,fi:0};
 const favs=()=>LS.get("ch-portal-fav",[]);
 const esFav=id=>favs().includes(id);
 function togFav(id){const f=favs(),i=f.indexOf(id);if(i<0)f.push(id);else f.splice(i,1);LS.set("ch-portal-fav",f);toast(i<0?"Guardado en favoritos":"Quitado de favoritos");return i<0}
-const anuncios=()=>OFSIM.ofertas||[];
+const anuncios=()=>(OFSIM.ofertas||[]).filter(o=>enPortal(o.id));
 const tituloAn=o=>`${o.tipo==="habitacion"?"Habitación":TIPO_OF[o.tipo]||"Piso"} en ${o.direccion}, ${o.barrio||o.distrito}`;
 const detAn=o=>o.tipo==="habitacion"?`Habitación en piso de ${o.hab} hab. · ${o.m2} m² · ${o.banos} baños`:`${o.hab?o.hab+" hab. · ":""}${o.banos} ${o.banos>1?"baños":"baño"} · ${o.m2} m² · ${o.planta==="Bajo"?"bajo":o.planta+" planta"} ${o.exterior?"exterior":"interior"} ${o.ascensor?"con":"sin"} ascensor`;
 function filtrosPortal(){
-  const L=anuncios(),barrios=[...new Set(L.map(o=>o.barrio))].sort((a,b)=>a.localeCompare(b,"es"));
+  const L=anuncios(),barrios=[...new Set(L.filter(o=>!PT.zona||o.distrito===PT.zona).map(o=>o.barrio))].sort((a,b)=>a.localeCompare(b,"es"));
   $("ptBarrio").innerHTML=`<option value="">Todos</option>`+barrios.map(b=>`<option ${b===PT.barrio?"selected":""}>${escR(b)}</option>`).join("");
   const ops=PT.op==="venta"?[150000,200000,250000,300000,350000]:PT.op==="alquiler"?[400,600,800,1000,1200,1500]:[];
   $("ptPmax").disabled=!ops.length;
   $("ptPmax").innerHTML=ops.length?`<option value="0">Sin límite</option>`+ops.map(v=>`<option value="${v}" ${v==PT.pmax?"selected":""}>${eur(v)}${PT.op==="alquiler"?"/mes":""}</option>`).join(""):`<option value="0">Elige alquiler o venta</option>`;
+  const zonas=[...new Set(L.map(o=>o.distrito).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")),tipos=[...new Set(L.map(o=>o.tipo))];
+  $("ptZona").innerHTML=`<option value="">Todas</option>`+zonas.map(z=>`<option ${z===PT.zona?"selected":""}>${escR(z)}</option>`).join("");
+  $("ptTipo").innerHTML=`<option value="">Todos</option>`+tipos.map(t=>`<option value="${t}" ${t===PT.tipo?"selected":""}>${TIPO_OF[t]||t}</option>`).join("");
+  $("ptBanos").value=PT.banos;$("ptDestF").checked=PT.dest;$("ptNuevF").checked=PT.nuev;
+  $("ptCar").innerHTML=CAR_PT.map(([c])=>`<label class="im-chk"><input type="checkbox" value="${c}" ${PT.car.includes(c)?"checked":""}> ${c}</label>`).join("");
+  $("ptCarS").textContent=PT.car.length?`Características (${PT.car.length})`:"Características";
   $("ptHab").value=PT.hab;$("ptM2").value=PT.m2;$("ptFavF").checked=PT.fav;$("ptOrden").value=PT.orden;
   segOn("ptOp",PT.op);segOn("ptVista",PT.vista);
 }
 function resultadosPortal(){
   const F=favs();
-  let R=anuncios().filter(o=>(PT.op==="todas"||o.op===PT.op)&&(!PT.barrio||o.barrio===PT.barrio)&&(!PT.pmax||o.precio<=PT.pmax)&&(!PT.hab||(o.tipo!=="habitacion"&&o.hab>=PT.hab))&&(!PT.m2||o.m2>=PT.m2)&&(!PT.fav||F.includes(o.id)));
-  const ord={nuevas:(a,b)=>b.visto_desde.localeCompare(a.visto_desde),baratos:(a,b)=>a.precio-b.precio,caros:(a,b)=>b.precio-a.precio,m2:(a,b)=>b.m2-a.m2,pm2:(a,b)=>(a.pm2??1e9)-(b.pm2??1e9)};
+  let R=anuncios().filter(o=>(PT.op==="todas"||o.op===PT.op)&&(!PT.zona||o.distrito===PT.zona)&&(!PT.barrio||o.barrio===PT.barrio)&&(!PT.tipo||o.tipo===PT.tipo)&&(!PT.banos||o.banos>=PT.banos)&&PT.car.every(c=>tieneCar(o,c))&&(!PT.dest||esDest(o))&&(!PT.nuev||esNueva(o))&&(!PT.pmax||o.precio<=PT.pmax)&&(!PT.hab||(o.tipo!=="habitacion"&&o.hab>=PT.hab))&&(!PT.m2||o.m2>=PT.m2)&&(!PT.fav||F.includes(o.id)));
+  const ord={destacados:(a,b)=>(esDest(b)-esDest(a))||b.visto_desde.localeCompare(a.visto_desde),nuevas:(a,b)=>b.visto_desde.localeCompare(a.visto_desde),baratos:(a,b)=>a.precio-b.precio,caros:(a,b)=>b.precio-a.precio,m2:(a,b)=>b.m2-a.m2,pm2:(a,b)=>(a.pm2??1e9)-(b.pm2??1e9)};
   return R.sort(ord[PT.orden]);
 }
 function galeriaCard(o){
   const fs=fotosDe(o),i=Math.min(PT.idx[o.id]||0,Math.max(fs.length-1,0)),f=bib()[fs[i]];
   return `<div class="pt-g ${f&&f.tipo==="collage"?"es-collage":""}">${fs.length?imgTag(fs[i],'loading="lazy"'):`<span class="pt-sinf">Sin fotos</span>`}
     ${fs.length>1?`<button class="pt-ar ant" type="button" data-gal="-1" data-id="${o.id}" aria-label="Foto anterior">‹</button><button class="pt-ar sig" type="button" data-gal="1" data-id="${o.id}" aria-label="Foto siguiente">›</button>`:""}
-    <span class="pt-cnt">${fs.length?i+1:0}/${fs.length}</span><span class="pt-demo">DEMO</span>
-    ${o.visto_desde===OFSIM.consultado?`<span class="pt-tag">Nuevo</span>`:o.precioAnt?`<span class="pt-tag baja">Ha bajado ${Math.round((1-o.precio/o.precioAnt)*100)} %</span>`:""}
+    <span class="pt-cnt">${fs.length?i+1:0}/${fs.length}</span>${o.sim?`<span class="pt-demo">DEMO</span>`:`<span class="pt-demo propio">Cierzo Hogar</span>`}
+    ${esDest(o)?`<span class="pt-tag dest">Destacado</span>`:""}${(()=>{const r=inmId(o.id);return r&&val(r,"estadoCom")==="Reservado"?`<span class="pt-tag baja" style="top:auto;bottom:38px">Reservado</span>`:""})()}${esNueva(o)?`<span class="pt-tag">Nuevo</span>`:o.precioAnt?`<span class="pt-tag baja">Ha bajado ${Math.round((1-o.precio/o.precioAnt)*100)} %</span>`:""}
     <button class="pt-fav ${esFav(o.id)?"on":""}" type="button" data-fav="${o.id}" aria-pressed="${esFav(o.id)}" aria-label="${esFav(o.id)?"Quitar de favoritos":"Guardar en favoritos"}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>`;
 }
 function tarjetaPt(o){
@@ -3860,14 +4046,15 @@ function tarjetaPt(o){
     <div class="pt-d">${detAn(o)}</div>
     <p class="pt-x">${escR(o.desc)}</p>
     <div class="pt-ch">${o.caract.slice(0,3).map(c=>`<span>${escR(c)}</span>`).join("")}</div>
-    <div class="pt-pie"><span class="k-s">${d==null?"":Math.abs(d)<2?"En línea con la media de anuncios del distrito · ":`${d<0?"Por debajo de":"Por encima de"} la media de anuncios del distrito (${d>=0?"+":""}${num(d,0)} %) · `}publicado ${hace(o.visto_desde,OFSIM.consultado)}</span><button class="btn" type="button" data-ficha="${o.id}">Ver ficha</button></div></div></article>`;
+    <div class="pt-pie"><span class="k-s">${d==null?"":Math.abs(d)<2?"En línea con la media de anuncios del distrito · ":`${d<0?"Por debajo de":"Por encima de"} la media de anuncios del distrito (${d>=0?"+":""}${num(d,0)} %) · `}publicado ${hace(o.visto_desde,hoyISO())}</span><span class="im-acc"><button class="btn pt-cmpb ${CMPP.includes(o.id)?"on":""}" type="button" data-cmp="${o.id}" aria-pressed="${CMPP.includes(o.id)}">Comparar</button><button class="btn" type="button" data-ficha="${o.id}">Ver ficha</button></span></div></div></article>`;
 }
 let PTMAP=null,PTCAPA=null;
 function pintarPortal(){
   filtrosPortal();
   const R=resultadosPortal(),L=anuncios();
   $("ptN").textContent=`${R.length} ${R.length===1?"anuncio":"anuncios"}`;
-  $("ptNs").textContent=` de ${L.length} · ${PT.op==="todas"?"alquiler y venta":PT.op}${PT.barrio?" · "+PT.barrio:""} · datos de demostración`;
+  $("ptNs").textContent=` de ${L.length} · ${PT.op==="todas"?"alquiler y venta":PT.op}${PT.barrio?" · "+PT.barrio:""} · ${L.filter(o=>o.sim).length} de demostración`;
+  pintarDestacados();barraCmp();
   $("ptLista").className="pt-lista "+PT.vista;
   $("ptLista").innerHTML=R.length?R.map(tarjetaPt).join(""):`<div class="panel pt-vacio"><b>Ningún anuncio con estos filtros.</b><p class="k-s">Quita alguno para ver más resultados.</p><button class="btn" type="button" id="ptLimpiar2">Quitar filtros</button></div>`;
   const l2=$("ptLimpiar2");if(l2)l2.onclick=limpiarPortal;
@@ -3879,7 +4066,20 @@ function pintarPortal(){
   }
   pintarBiblioteca();
 }
-function limpiarPortal(){Object.assign(PT,{op:"todas",barrio:"",pmax:0,hab:0,m2:0,jov:false,fav:false});pintarPortal()}
+function limpiarPortal(){Object.assign(PT,{op:"todas",zona:"",barrio:"",tipo:"",banos:0,car:[],dest:false,nuev:false,pmax:0,hab:0,m2:0,jov:false,fav:false});pintarPortal()}
+const CAR_PT=[["Ascensor"],["Exterior"],["Terraza o balcón"],["Garaje"],["Amueblado"],["Aire acondicionado"],["Trastero"]];
+function tieneCar(o,c){const t=(o.caract||[]).join(" ").toLowerCase();return c==="Ascensor"?!!o.ascensor:c==="Exterior"?!!o.exterior:c==="Amueblado"?(!!o.amueblado||t.includes("amueblado")):c==="Terraza o balcón"?/terraza|balc/.test(t):c==="Garaje"?/garaje/.test(t):t.includes(c.toLowerCase())}
+const esDest=o=>{const r=inmId(o.id);return !!(r&&val(r,"destacado"))};
+const esNueva=o=>o.visto_desde&&(new Date(hoyISO()+"T12:00")-new Date(o.visto_desde+"T12:00"))/DIA<=14;
+function pintarDestacados(){const D=anuncios().filter(esDest).slice(0,4),fil=PT.zona||PT.barrio||PT.tipo||PT.dest||PT.nuev||PT.fav||PT.car.length;
+  $("ptDestB").innerHTML=!D.length||fil?"":`<div class="pt-dh"><b>Destacados</b><span class="k-s">Elegidos desde la ficha de cada inmueble</span></div>`+D.map(o=>{const f=fotosDe(o)[0],B=bib();return `<button type="button" class="pt-dc" data-ficha="${o.id}"><span class="im-th ${f&&B[f].tipo==="collage"?"es-collage":""}">${f?imgTag(f,'loading="lazy"'):""}</span><span><b>${eur(o.precio)}${o.op==="venta"?"":"<small>/mes</small>"}</b><span>${escR(tituloAn(o))}</span></span></button>`}).join("")}
+$("ptZona").onchange=e=>{PT.zona=e.target.value;PT.barrio="";pintarPortal()};
+$("ptTipo").onchange=e=>{PT.tipo=e.target.value;pintarPortal()};
+$("ptBanos").onchange=e=>{PT.banos=+e.target.value;pintarPortal()};
+$("ptDestF").onchange=e=>{PT.dest=e.target.checked;pintarPortal()};
+$("ptNuevF").onchange=e=>{PT.nuev=e.target.checked;pintarPortal()};
+$("ptCar").addEventListener("change",e=>{PT.car=[...$("ptCar").querySelectorAll("input:checked")].map(x=>x.value);pintarPortal();$("ptCarD").open=true});
+document.addEventListener("click",e=>{const d=$("ptCarD");if(d&&d.open&&!e.target.closest("#ptCarD"))d.open=false});
 document.querySelector('[data-seg="ptOp"]').onclick=e=>{const b=e.target.closest("button");if(b){PT.op=b.dataset.v;PT.pmax=0;pintarPortal()}};
 document.querySelector('[data-seg="ptVista"]').onclick=e=>{const b=e.target.closest("button");if(b){PT.vista=b.dataset.v;pintarPortal()}};
 $("ptBarrio").onchange=e=>{PT.barrio=e.target.value;pintarPortal()};
@@ -3898,7 +4098,7 @@ document.addEventListener("click",e=>{
   const fv=e.target.closest("[data-fav]");
   if(fv){e.preventDefault();const on=togFav(fv.dataset.fav);document.querySelectorAll(`[data-fav="${fv.dataset.fav}"]`).forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});if(PT.fav&&vista==="portal")pintarPortal();return}
   const fi=e.target.closest("[data-ficha],[data-abrirficha]");
-  if(fi){e.preventDefault();const id=fi.dataset.ficha||fi.dataset.abrirficha;if(vista!=="portal"){location.hash="#portal";setTimeout(()=>abrirFichaPt(id),120)}else abrirFichaPt(id);return}
+  if(fi){e.preventDefault();const id=fi.dataset.ficha||fi.dataset.abrirficha;if(IM.abierta)cerrarInm();if(vista!=="portal"){location.hash="#portal";setTimeout(()=>abrirFichaPt(id),120)}else abrirFichaPt(id);return}
   if(e.target.closest("[data-pfcerrar]"))cerrarFichaPt();
   if(e.target.closest("[data-lbcerrar]")||e.target.id==="ptLb")cerrarLb();
 });
@@ -3908,15 +4108,15 @@ function abrirFichaPt(id){
   if(PT.abierta!==id)PT.fi=0;PT.abierta=id;
   const venta=o.op==="venta",r=refDistrito(o),d=o.pm2&&r.v?(o.pm2/r.v-1)*100:null,fs=fotosDe(o),i=Math.min(PT.fi,Math.max(fs.length-1,0)),B=bib(),f=B[fs[i]];
   const dl=[["Superficie",`${o.m2} m²`],["Habitaciones",o.tipo==="habitacion"?`1 (piso de ${o.hab})`:o.hab||"Estudio"],["Baños",o.banos],["Planta",o.planta],["Ascensor",o.ascensor?"Sí":"No"],["Exterior",o.exterior?"Sí":"No, interior"],["Estado",o.estado],["Orientación",o.orientacion],["Año de construcción",o.anio],["Certificado energético",o.cee+" (simulado)"],venta?["Gastos de comunidad",o.gastosCom?eur(o.gastosCom)+"/mes":"—"]:["Fianza",(o.fianza||1)+(o.fianza>1?" mensualidades":" mensualidad")],venta?null:["Amueblado",o.amueblado?"Sí":"No"]].filter(Boolean);
-  $("pfIn").innerHTML=`<div class="pf-top"><button class="btn" type="button" data-pfcerrar>← Volver a los resultados</button><div><button class="pt-fav big ${esFav(o.id)?"on":""}" type="button" data-fav="${o.id}" aria-pressed="${esFav(o.id)}" aria-label="Favorito"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="x" type="button" data-pfcerrar aria-label="Cerrar">×</button></div></div>
+  $("pfIn").innerHTML=`<div class="pf-top"><button class="btn" type="button" data-pfcerrar>← Volver a los resultados</button><div><button class="btn" type="button" data-qnueva="${o.id}">Registrar consulta</button><button class="btn" type="button" data-inm="${o.id}">Ficha del inmueble</button><button class="btn pt-cmpb ${CMPP.includes(o.id)?"on":""}" type="button" data-cmp="${o.id}" aria-pressed="${CMPP.includes(o.id)}">Comparar</button><button class="pt-fav big ${esFav(o.id)?"on":""}" type="button" data-fav="${o.id}" aria-pressed="${esFav(o.id)}" aria-label="Favorito"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="x" type="button" data-pfcerrar aria-label="Cerrar">×</button></div></div>
    <div class="pf-gal"><figure class="pf-main">${fs.length?imgTag(fs[i]):`<span class="pt-sinf">Sin fotos</span>`}
      ${fs.length>1?`<button class="pt-ar ant" type="button" id="pfAnt" aria-label="Foto anterior">‹</button><button class="pt-ar sig" type="button" id="pfSig" aria-label="Foto siguiente">›</button>`:""}
-     <span class="pt-cnt">${fs.length?i+1:0}/${fs.length}</span><span class="pt-demo">DEMO · imagen generada con IA</span>
+     <span class="pt-cnt">${fs.length?i+1:0}/${fs.length}</span>${o.sim?`<span class="pt-demo">DEMO · imagen generada con IA</span>`:""}
      ${f?`<button class="pf-orig" type="button" id="pfOrig">Ver en formato original</button>`:""}</figure>
      ${f?`<figcaption class="k-s">${escR(f.n||"")}${f.w?` · ${f.w} × ${f.h} px`:""}</figcaption>`:""}
      <div class="pf-thumbs">${fs.map((id,j)=>`<button type="button" class="${j===i?"on":""}" data-pfi="${j}" aria-label="Foto ${j+1}">${imgTag(id)}</button>`).join("")}</div></div>
    <div class="pf-body"><div class="pf-main-c">
-     <span class="k-s">${o.op==="venta"?"Venta":"Alquiler"} · ${escR(o.barrio)} · ${o.id}</span>
+     <span class="k-s">${o.op==="venta"?"Venta":"Alquiler"} · ${escR(o.barrio)} · ${o.id}${esDest(o)?" · destacado":""}</span>
      <h2 id="pfT">${escR(tituloAn(o))}</h2>
      <div class="pt-pr big"><b>${eur(o.precio)}${venta?"":"<small>/mes</small>"}</b>${o.precioAnt?`<s>${eur(o.precioAnt)}</s>`:""}${o.pm2?`<span>${num(o.pm2,venta?0:1)} €/m²</span>`:""}</div>
      <div class="pt-d">${detAn(o)}</div>
@@ -3924,9 +4124,9 @@ function abrirFichaPt(id){
      <h3>Descripción</h3><p>${escR(o.desc)}</p>
      <h3>Características básicas</h3><dl class="pf-dl">${dl.map(([k,v])=>`<div><dt>${k}</dt><dd>${escR(String(v))}</dd></div>`).join("")}</dl>
      <h3>Características adicionales</h3><ul class="pf-ul">${o.caract.map(c=>`<li>${escR(c)}</li>`).join("")}</ul>
-     <h3>Ubicación</h3><p>${escR(o.direccion)}, ${escR(o.barrio)}, ${o.cp} Zaragoza. <span class="k-s">Calle real; el anuncio es simulado y la posición, aproximada.</span></p>
+     <h3>Ubicación</h3><p>${escR(o.direccion)}, ${escR(o.barrio)}, ${o.cp} Zaragoza. <span class="k-s">${o.sim?"Calle real; el anuncio es simulado y la posición, aproximada.":"La posición del mapa es la del centro del código postal, no la del portal."}</span></p>
      <div class="pf-map" id="pfMapa"></div>
-     <p class="k-s">Anuncio de demostración publicado ${hace(o.visto_desde,OFSIM.consultado)}. Las fotos están generadas con IA y no corresponden a esta dirección.</p></div>
+     <p class="k-s">${o.sim?`Anuncio de demostración publicado ${hace(o.visto_desde,hoyISO())}. Las fotos están generadas con IA y no corresponden a esta dirección.`:`Publicado por Cierzo Hogar ${hace(o.visto_desde,hoyISO())}. Referencia ${o.id}.`}</p></div>
    <aside class="pf-side"><div class="panel"><h3>Fotos del anuncio</h3><p class="k-s">Elige la principal, ordénalas, añade o quita. Los cambios se guardan en este navegador.</p>
      <ol class="pf-gest">${fs.map((id,j)=>`<li>${imgTag(id)}<div><span>${escR(B[id].n||id)}${j===0?' <b class="pf-pp">Principal</b>':""}</span>
        <div class="pf-bt">${j?`<button type="button" class="btn" data-fop="pri" data-j="${j}">Principal</button><button type="button" class="btn" data-fop="up" data-j="${j}" aria-label="Subir">↑</button>`:""}${j<fs.length-1?`<button type="button" class="btn" data-fop="down" data-j="${j}" aria-label="Bajar">↓</button>`:""}<button type="button" class="btn" data-fop="del" data-j="${j}">Quitar</button></div></div></li>`).join("")}</ol>
@@ -3950,14 +4150,14 @@ function abrirFichaPt(id){
 }
 function refrescarPortal(){if(vista==="portal")pintarPortal();else if(vista==="cartera"&&window.__of)pintarOfertas()}
 function cerrarFichaPt(){$("ptFicha").classList.remove("on");$("ptFicha").setAttribute("aria-hidden","true");document.body.classList.remove("pf-abierta");PT.abierta=null;if(PFMAP){PFMAP.remove();PFMAP=null}}
-function abrirLb(id){const f=bib()[id];if(!f)return;$("ptLbC").innerHTML=`<img src="${f.src}" alt="${escR(f.n||"")}"><p>${escR(f.n||"")}${f.w?` · ${f.w} × ${f.h} px`:""} · ${f.tipo==="collage"?"collage: un único archivo":"foto"} · imagen generada con IA</p>`;$("ptLb").classList.add("on");$("ptLb").setAttribute("aria-hidden","false")}
+function abrirLb(id){const f=bib()[id];if(!f)return;$("ptLbC").innerHTML=`<img src="${f.src}" alt="${escR(f.n||"")}"><p>${escR(f.n||"")}${f.w?` · ${f.w} × ${f.h} px`:""} · ${f.tipo==="collage"?"collage: un único archivo":"foto"} · ${escR(imgMeta(id).proc)} · ${escR(imgMeta(id).der)}</p>`;$("ptLb").classList.add("on");$("ptLb").setAttribute("aria-hidden","false")}
 function cerrarLb(){$("ptLb").classList.remove("on");$("ptLb").setAttribute("aria-hidden","true")}
 document.addEventListener("keydown",e=>{
   if($("ptLb").classList.contains("on")){if(e.key==="Escape")cerrarLb();return}
   if(!PT.abierta)return;
   if(e.key==="Escape")cerrarFichaPt();
   else if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const b=$(e.key==="ArrowRight"?"pfSig":"pfAnt");if(b)b.click()}});
-function usoImagen(id){const m=LS.get("ch-portal-fotos",{});return anuncios().filter(o=>(m[o.id]||o.fotos).includes(id)).map(o=>o.id)}
+function usoImagen(id){return usoImg(id)}
 function subirFoto(file,cb){
   if(!/^image\//.test(file.type)){toast("Ese archivo no es una imagen");return}
   const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
@@ -3967,7 +4167,8 @@ function subirFoto(file,cb){
     try{localStorage.setItem("ch-portal-subidas",JSON.stringify(sub))}catch(err){toast("No cabe en el almacenamiento del navegador: prueba con una foto más pequeña");return}
     toast("Foto subida a la biblioteca");cb&&cb(id)};im.src=fr.result};fr.readAsDataURL(file);
 }
-function pintarBiblioteca(){
+function pintarBiblioteca(){pintarBibliotecaG()}
+function pintarBibliotecaAnt(){
   const B=bib(),ids=Object.keys(B);$("ptBibN").textContent=` · ${ids.length} imágenes`;
   if(!$("ptBibD").open)return;
   $("ptBib").innerHTML=`<p class="k-s">Cada archivo es una sola imagen, también los collages. Pulsa una para verla en su formato original. Las fotos subidas solo se guardan en este navegador.</p>
@@ -4060,15 +4261,640 @@ $("sjIng").onchange=e=>{SJ.ingreso=Math.max(1,+e.target.value||1);pintarSimJoven
 $("sjCart").onchange=e=>{const c=CART.find(x=>x.id===e.target.value);if(!c)return;SJ.viv[0]={...SJ.viv[0],n:c.id+" "+ZON.find(z=>z.cp===c.cp).n,precio:c.precio,pers:Math.max(1,c.hab)};pintarSimJoven();toast(`${c.id} cargado en la primera columna`)};
 
 /* =========================================================
+   21. GESTIÓN INMOBILIARIA · REGISTRO ÚNICO DE INMUEBLES
+   ---------------------------------------------------------
+   Una sola ficha por inmueble. El portal (OFSIM.ofertas) y la
+   cartera (CART) siguen pintando con sus propios objetos, pero esos
+   objetos son la ficha: los cambios se guardan aquí y se aplican
+   sobre ellos, así que no hay dos copias del mismo dato.
+   - Inmuebles del portal y de la cartera: simulados (demo).
+   - Altas nuevas: propias o anuncios de terceros (referencia).
+   Persistencia: localStorage de este navegador (ver ARQ).
+   ========================================================= */
+const GK={ov:"ch-inm-ov",meta:"ch-inm-meta",altas:"ch-inm-altas",hist:"ch-inm-hist",crm:"ch-crm-v1",img:"ch-img-meta",cmp:"ch-portal-cmp"};
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("No se ha podido guardar: el almacenamiento del navegador está lleno o bloqueado");return false}}
+const ORIGEN={sim:{n:"Simulado",c:"simulado",d:"Inmueble inventado para la demostración. No existe."},propio:{n:"Propio",c:"definitivo",d:"Inmueble captado por Cierzo Hogar."},tercero:{n:"Anuncio de terceros",c:"provisional",d:"Referencia de mercado de otro anunciante. No es de Cierzo Hogar: no se publica ni entra en la cartera."}};
+const ESTCOM=["En captación","Disponible","Publicado","Reservado","Alquilado","Vendido","Retirado"];
+const GESTION=["Alquiler","Alquiler con gestión integral","Venta","Venta en exclusiva"];
+const TIPOS={piso:"Piso",estudio:"Estudio",atico:"Ático",duplex:"Dúplex",chalet:"Chalet",habitacion:"Habitación"};
+const CARACT=["Ascensor","Exterior","Terraza o balcón","Garaje","Trastero","Amueblado","Aire acondicionado","Calefacción","Piscina o zona verde","Admite mascotas"];
+const hoyISO=()=>new Date().toISOString().slice(0,10);
+const zonaCp=cp=>ZON.find(z=>z.cp===cp);
+const cpBarrio=cp=>{const z=zonaCp(cp);return z?z.n:"Zaragoza"};
+const barrioDe=r=>val(r,"barrio")||cpBarrio(val(r,"cp"));
+
+/* Campos de la ficha: nombre, etiqueta, tipo */
+const CAMPOS={tipo:"Tipo",op:"Operación",direccion:"Dirección",cp:"Código postal",barrio:"Barrio",m2:"Superficie",hab:"Habitaciones",banos:"Baños",planta:"Planta",
+  ascensor:"Ascensor",exterior:"Exterior",caract:"Características",precio:"Precio",desc:"Descripción",estado:"Estado de conservación",
+  origen:"Origen",propietario:"Propietario",propContacto:"Contacto del propietario",propConsent:"Consentimiento del propietario",gestion:"Modalidad de gestión",estadoCom:"Estado comercial",
+  alta:"Fecha de incorporación",destacado:"Destacado",publicado:"Publicado en el portal",enCartera:"En cartera",docs:"Documentación",fotos:"Fotografías"};
+const META_K=["origen","propietario","propContacto","propConsent","gestion","estadoCom","alta","destacado","publicado","enCartera","docs","cartera"];
+
+/* Lectura y escritura de los campos nativos según de dónde viene el objeto */
+const NAT={
+  portal:{get:(o,k)=>({tipo:o.tipo,op:o.op,direccion:o.direccion,cp:o.cp,barrio:o.barrio,m2:o.m2,hab:o.hab,banos:o.banos,planta:o.planta,ascensor:o.ascensor,exterior:o.exterior,caract:o.caract,precio:o.precio,desc:o.desc,estado:o.estado})[k],
+    set:(o,k,v)=>{if(k in o||["caract","desc","estado"].includes(k))o[k]=v;if(k==="precio"||k==="m2")o.pm2=o.tipo==="habitacion"?null:Math.round(o.precio/o.m2*10)/10}},
+  cartera:{get:(o,k)=>({tipo:/^Estudio/.test(o.desc)?"estudio":"piso",op:o.op==="Venta"?"venta":"alquiler",direccion:o.calle,cp:o.cp,barrio:cpBarrio(o.cp),m2:o.m2,hab:o.hab,banos:o.banos,planta:null,ascensor:o.ascensor,exterior:null,
+      caract:[o.ascensor?"Ascensor":null,o.terraza?"Terraza o balcón":null].filter(Boolean),precio:o.precio,desc:o.desc,estado:o.estado})[k],
+    set:(o,k,v)=>{const m={direccion:"calle",m2:"m2",hab:"hab",banos:"banos",ascensor:"ascensor",precio:"precio",estado:"estado"};if(m[k])o[m[k]]=v;if(k==="caract")o.terraza=v.includes("Terraza o balcón")}}
+};
+const INM=[]; // registro único: {id, src:"portal"|"cartera"|"alta", o}
+const inmId=id=>INM.find(r=>r.id===id);
+function metaDef(r){
+  if(r.src==="portal"){const o=r.o;return {origen:"sim",propietario:`Propietario simulado ${o.id.slice(2)}`,propContacto:"",propConsent:true,gestion:o.op==="venta"?"Venta en exclusiva":"Alquiler",estadoCom:"Publicado",alta:o.visto_desde,destacado:["P-01","P-05","P-08"].includes(o.id),publicado:true,enCartera:false,docs:[{n:"Nota simple (simulada)",t:"Registro",f:o.visto_desde}]}}
+  if(r.src==="cartera"){const o=r.o,d=new Date(2026,11-Math.max(1,o.meses||1),1);return {origen:"sim",propietario:o.prop+" (simulado)",propContacto:"",propConsent:true,gestion:o.op,estadoCom:o.estadoCom,alta:d.toISOString().slice(0,10),destacado:false,publicado:false,enCartera:true,docs:[{n:o.op==="Venta"?"Encargo de venta (simulado)":"Contrato de gestión (simulado)",t:"Contrato",f:d.toISOString().slice(0,10)}]}}
+  return {};
+}
+const OV=LS.get(GK.ov,{}),MT=LS.get(GK.meta,{});
+function val(r,k){
+  if(r.src==="alta")return r.o[k];
+  if(META_K.includes(k))return (MT[r.id]&&k in MT[r.id])?MT[r.id][k]:metaDef(r)[k];
+  if(OV[r.id]&&k in OV[r.id])return OV[r.id][k];
+  return NAT[r.src].get(r.o,k);
+}
+const esSim=r=>val(r,"origen")==="sim",esTercero=r=>val(r,"origen")==="tercero";
+const tituloInm=r=>`${TIPOS[val(r,"tipo")]||"Vivienda"} en ${val(r,"direccion")||cpBarrio(val(r,"cp"))}`;
+function histAdd(id,campo,antes,despues){
+  const h=LS.get(GK.hist,[]);h.unshift({id,f:new Date().toISOString(),campo,antes,despues});guardar(GK.hist,h.slice(0,800));
+}
+const fmtVal=(k,v)=>v==null||v===""?"—":typeof v==="boolean"?(v?"Sí":"No"):Array.isArray(v)?(k==="docs"?v.map(d=>d.n).join(", "):v.join(", ")):k==="precio"?eur(v):k==="m2"?v+" m²":k==="origen"?ORIGEN[v].n:k==="tipo"?TIPOS[v]||v:String(v);
+/* Cambiar un campo: guarda, deja rastro en el historial y actualiza el objeto que usan portal y cartera */
+function setCampo(r,k,v,silencio){
+  const antes=val(r,k);if(JSON.stringify(antes)===JSON.stringify(v))return false;
+  if(r.src==="alta"){r.o[k]=v;guardarAltas()}
+  else if(META_K.includes(k)){MT[r.id]={...(MT[r.id]||{}),[k]:v};guardar(GK.meta,MT)}
+  else{OV[r.id]={...(OV[r.id]||{}),[k]:v};guardar(GK.ov,OV);NAT[r.src].set(r.o,k,v)}
+  if(r.src==="cartera"&&k==="estadoCom")r.o.estadoCom=v;
+  if(r.src==="cartera"&&k==="gestion")r.o.op=v;
+  if(!silencio)histAdd(r.id,k,fmtVal(k,antes),fmtVal(k,v));
+  return true;
+}
+/* Altas: inmuebles nuevos. Si están publicados o en cartera, se crean los objetos que leen el portal y la cartera
+   a partir de la ficha (derivados: no se guardan dos veces). Lo mismo para un anuncio del portal que se incorpora a la cartera. */
+let ALTAS=LS.get(GK.altas,[]);
+function guardarAltas(){guardar(GK.altas,ALTAS)}
+const tituloCorto=r=>`${TIPOS[val(r,"tipo")]||"Vivienda"}${val(r,"hab")?` de ${val(r,"hab")} ${val(r,"hab")===1?"dormitorio":"dormitorios"}`:""}`;
+function objPortal(r){const v=k=>val(r,k),z=zonaCp(v("cp"))||{lat:41.6488,lon:-0.8891,dist:"Zaragoza"},tipo=v("tipo");
+  return {id:r.id,sim:false,deriv:true,op:v("op"),tipo,url:"",fotos:r.o.fotos||[],precio:v("precio"),precioAnt:null,m2:v("m2"),pm2:tipo==="habitacion"?null:Math.round(v("precio")/v("m2")*10)/10,hab:v("hab"),banos:v("banos"),planta:v("planta")||"—",ascensor:!!v("ascensor"),exterior:!!v("exterior"),
+    estado:v("estado")||"—",distrito:z.dist,barrio:cpBarrio(v("cp")),direccion:v("direccion"),cp:v("cp"),lat:z.lat,lon:z.lon,aprox:true,anunciante:"Cierzo Hogar",jovenes:false,amueblado:(v("caract")||[]).includes("Amueblado"),anio:"—",orientacion:"—",cee:"—",gastosCom:null,fianza:v("op")==="alquiler"?1:null,
+    caract:v("caract")||[],desc:v("desc")||"",visto_desde:v("alta")}}
+function objCartera(r){const v=k=>val(r,k),z=zonaCp(v("cp"))||{lat:41.6488,lon:-0.8891},c=v("cartera")||{};
+  return {id:r.id,deriv:true,sim:esSim(r),cp:v("cp"),desc:tituloCorto(r),op:v("gestion"),prop:v("propietario"),m2:v("m2"),hab:v("hab"),banos:v("banos"),estado:v("estado")||"—",ascensor:!!v("ascensor"),terraza:(v("caract")||[]).includes("Terraza o balcón")||(v("caract")||[]).includes("Terraza")||(v("caract")||[]).includes("Balcón"),cee:"—",precio:v("precio"),
+    estadoCom:["Publicado","En captación"].includes(v("estadoCom"))?"Disponible":v("estadoCom"),dias:0,meses:c.meses||0,firmado:!!c.firmado,gastos:c.gastos||{mant:0,rep:0,otros:0},prev:c.prev||{mant:0,rep:0,otros:0},incid:c.incid||"",calle:v("direccion"),lat:r.o.lat||z.lat,lon:r.o.lon||z.lon}}
+function sincronizarAltas(){
+  OFSIM.ofertas=OFSIM.ofertas.filter(o=>!o.deriv);for(let i=CART.length-1;i>=0;i--)if(CART[i].deriv)CART.splice(i,1);
+  for(let i=INM.length-1;i>=0;i--)if(INM[i].src==="alta")INM.splice(i,1);
+  ALTAS.forEach(a=>INM.push({id:a.id,src:"alta",o:a}));
+  INM.forEach(r=>{if(esTercero(r))return;
+    if(r.src==="alta"&&val(r,"publicado"))OFSIM.ofertas.push(objPortal(r));
+    if(r.src!=="cartera"&&val(r,"enCartera"))CART.push(objCartera(r));});
+}
+(function iniciarRegistro(){
+  OFSIM.ofertas.forEach(o=>INM.push({id:o.id,src:"portal",o}));
+  CART.forEach(c=>INM.push({id:c.id,src:"cartera",o:c}));
+  INM.forEach(r=>{const ov=OV[r.id];if(ov)for(const k in ov)NAT[r.src].set(r.o,k,ov[k]);
+    if(r.src==="cartera"){const m=MT[r.id]||{};if(m.estadoCom)r.o.estadoCom=m.estadoCom;if(m.gestion)r.o.op=m.gestion}});
+  sincronizarAltas();
+})();
+function nuevoIdInm(){let n=1;while(inmId("IN-"+String(n).padStart(3,"0")))n++;return "IN-"+String(n).padStart(3,"0")}
+/* ¿Se ve en el portal? Solo inmuebles no ajenos, publicados y no retirados */
+const FUERA_PORTAL=["Retirado","En captación","Alquilado","Vendido"];
+function enPortal(id){const r=inmId(id);if(!r||esTercero(r)||r.src==="cartera")return false;return !!val(r,"publicado")&&!FUERA_PORTAL.includes(val(r,"estadoCom"))}
+
+/* ===== Metadatos de imágenes: estancia, procedencia y derechos ===== */
+const ESTANCIAS=["Salón","Cocina","Dormitorio","Baño","Terraza","Fachada","Zonas comunes","Collage","Otra"];
+const DERECHOS=["Generada con IA para la demo","Propia del grupo","Cedida por el propietario","Licencia libre (indicar fuente)","Sin confirmar"];
+function imgMeta(id){
+  const m=LS.get(GK.img,{})[id],f=bib()[id]||{};if(m)return m;
+  const n=(f.n||"").toLowerCase(),est=f.tipo==="collage"?["Collage"]:ESTANCIAS.filter(e=>n.includes(e.toLowerCase().slice(0,5)));
+  return f.subida?{est:est.length?est:["Otra"],proc:"Subida desde este navegador",der:"Sin confirmar"}:{est:est.length?est:["Otra"],proc:"Aportada por el grupo para la demostración",der:"Generada con IA para la demo"};
+}
+function setImgMeta(id,m){const all=LS.get(GK.img,{});all[id]=m;guardar(GK.img,all)}
+/* Fotos de cualquier inmueble del registro (portal, cartera o alta) */
+const fotosInm=r=>fotosDe(r.o);
+
+/* ===== CRM: consultas, contactos, visitas, recordatorios y operaciones ===== */
+const CRM_EST=[["consulta","Consulta recibida"],["contactado","Contactado"],["visita","Visita programada"],["visitado","Visita realizada"],["negociacion","Negociación"],["cerrada","Operación cerrada"],["perdida","Perdida"]];
+const CRM_EN=Object.fromEntries(CRM_EST);
+const CRM_CAN=["Portal de Cierzo Hogar","Portales inmobiliarios","Página web","Redes sociales","Recomendación","Teléfono","Oficina"];
+const CRM_ACC={llamada:"Llamada",mensaje:"Mensaje",email:"Correo",nota:"Nota interna"};
+function semillaCRM(){
+  const C=(id,f,cli,inm,canal,nec,pres,est,acc,vis,rec,op,mot)=>({id,sim:true,f,cli:{n:cli,tel:"",email:"",consent:true},inm,canal,nec,pres,est,acc:acc||[],vis:vis||[],rec:rec||[],op:op||null,motivo:mot||""});
+  return [
+    C("Q-001","2026-11-18","Cliente simulado 01","P-12","Portal de Cierzo Hogar","Habitación cerca del campus para el segundo cuatrimestre",380,"cerrada",[{f:"2026-11-18",t:"llamada",x:"Llamada de primer contacto. Estudiante de Medicina."}],[{f:"2026-11-21",h:"17:30",e:"realizada",r:"Le interesa",x:"Le gusta la luz de la habitación."}],[],{f:"2026-11-26",precio:340,hon:340,tipo:"alquiler"}),
+    C("Q-002","2026-11-25","Cliente simulado 02","P-02","Portales inmobiliarios","Piso de 3 habitaciones para compartir con dos amigos",1000,"negociacion",[{f:"2026-11-25",t:"mensaje",x:"Pide fotos de la cocina."},{f:"2026-12-02",t:"llamada",x:"Pregunta si el propietario acepta aval de los padres."}],[{f:"2026-11-29",h:"12:00",e:"realizada",r:"Le interesa",x:"Pide bajar a 950 €."}],[{f:"2026-12-15",x:"Llamar con la respuesta del propietario",ok:false}]),
+    C("Q-003","2026-12-01","Cliente simulado 03","P-05","Página web","Pareja joven, primer piso en alquiler",900,"visita",[{f:"2026-12-01",t:"email",x:"Enviada la ficha y las condiciones por escrito."}],[{f:"2026-12-16",h:"18:00",e:"programada",r:"",x:""}],[{f:"2026-12-16",x:"Confirmar la visita por la mañana",ok:false}]),
+    C("Q-004","2026-12-03","Cliente simulado 04","P-09","Recomendación","Compra de primera vivienda, hipoteca preaprobada",160000,"visitado",[{f:"2026-12-03",t:"llamada",x:"Viene recomendado por un cliente anterior."}],[{f:"2026-12-09",h:"11:00",e:"realizada",r:"Duda",x:"Le preocupa la reforma del baño."}],[{f:"2026-12-14",x:"Enviar presupuesto orientativo de reforma",ok:false}]),
+    C("Q-005","2026-12-05","Cliente simulado 05","P-11","Redes sociales","Estudio para una persona, trabaja en Plaza",600,"contactado",[{f:"2026-12-05",t:"mensaje",x:"Contesta por Instagram. Prefiere visita por la tarde."}],[],[{f:"2026-12-12",x:"Proponer dos horarios de visita",ok:false}]),
+    C("Q-006","2026-12-08","Cliente simulado 06","P-13","Portal de Cierzo Hogar","Piso amueblado cerca del Ebro",950,"consulta"),
+    C("Q-007","2026-11-20","Cliente simulado 07","P-07","Portales inmobiliarios","Inversor: piso para alquilar",200000,"perdida",[{f:"2026-11-20",t:"llamada",x:"Busca rentabilidad superior al 6 %."}],[{f:"2026-11-24",h:"10:30",e:"realizada",r:"No le interesa",x:""}],[],null,"Precio por encima de su presupuesto"),
+    C("Q-008","2026-12-10","Cliente simulado 08","P-08","Oficina","Traslado por trabajo, necesita entrar en enero",1300,"visita",[{f:"2026-12-10",t:"nota",x:"Pasa por la oficina. Necesita contrato a nombre de la empresa."}],[{f:"2026-12-17",h:"13:00",e:"programada",r:"",x:""}]),
+    C("Q-009","2026-11-12","Cliente simulado 09","P-10","Teléfono","Piso con ascensor para persona mayor y su hija",800,"cerrada",[{f:"2026-11-12",t:"llamada",x:"Necesita ascensor sin escalones en el portal."}],[{f:"2026-11-15",h:"16:00",e:"realizada",r:"Le interesa",x:""}],[],{f:"2026-11-22",precio:790,hon:680,tipo:"alquiler"}),
+    C("Q-010","2026-12-11","Cliente simulado 10","P-03","Página web","Compra con su pareja, quieren terraza",230000,"consulta",[],[],[{f:"2026-12-14",x:"Devolver la llamada",ok:false}])
+  ];
+}
+let CRMQ=LS.get(GK.crm,null);if(!Array.isArray(CRMQ)){CRMQ=semillaCRM();guardar(GK.crm,CRMQ)}
+const guardarCRM=()=>guardar(GK.crm,CRMQ);
+const qInm=q=>inmId(q.inm);
+const qSim=q=>q.sim||(qInm(q)&&esSim(qInm(q)));
+
+/* ===== Diálogos y formularios con validación ===== */
+function abrirDlg(html,ancho){const g=$("gm");$("gmIn").innerHTML=html;$("gmIn").style.maxWidth=(ancho||640)+"px";g.classList.add("on");g.setAttribute("aria-hidden","false");
+  setTimeout(()=>{const f=$("gmIn").querySelector("input:not([type=hidden]):not([type=checkbox]),select,textarea");if(f)f.focus()},30)}
+function cerrarDlg(){$("gm").classList.remove("on");$("gm").setAttribute("aria-hidden","true")}
+$("gm").addEventListener("click",e=>{if(e.target.id==="gm"||e.target.closest("[data-gmcerrar]"))cerrarDlg()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gm").classList.contains("on")){e.stopPropagation();cerrarDlg()}},true);
+const campo=(n,l,html,ayuda,full)=>`<div class="fm-c${full?" full":""}" data-c="${n}"><label for="f-${n}">${l}</label>${html}${ayuda?`<small>${ayuda}</small>`:""}<span class="fm-err" id="e-${n}" role="alert"></span></div>`;
+const inpx=(n,v,attr="")=>`<input id="f-${n}" name="${n}" value="${escR(v??"")}" ${attr}>`;
+const selx=(n,opts,v)=>`<select id="f-${n}" name="${n}">${opts.map(o=>{const[k,t]=Array.isArray(o)?o:[o,o];return `<option value="${escR(k)}" ${String(k)===String(v??"")?"selected":""}>${escR(t)}</option>`}).join("")}</select>`;
+function errores(form,E){form.querySelectorAll(".fm-err").forEach(x=>x.textContent="");form.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+  Object.entries(E).forEach(([k,t])=>{const e=form.querySelector("#e-"+k),i=form.querySelector(`[name="${k}"]`);if(e)e.textContent=t;if(i)i.setAttribute("aria-invalid","true")});
+  const k=Object.keys(E)[0];if(k){const i=form.querySelector(`[name="${k}"]`);if(i)i.focus();toast("Revisa los campos marcados")}return !k}
+const telOk=t=>!t||/^[+\d][\d\s-]{6,16}$/.test(t.trim()),mailOk=t=>!t||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim());
+
+/* ===== Vista: registro de inmuebles ===== */
+const IM={tab:"inm",q:"",origen:"",est:"",gest:"",abierta:null};
+function pintarInmuebles(){
+  const T=INM,n=o=>T.filter(o).length;
+  $("imK").innerHTML=[["Inmuebles en el registro",T.length,`${n(r=>val(r,"origen")==="propio")} propios · ${n(esSim)} simulados · ${n(esTercero)} de terceros`],
+    ["Publicados en el portal",n(r=>!esTercero(r)&&enPortal(r.id)&&(r.src!=="cartera")),"Solo inmuebles propios o de demostración"],
+    ["En cartera",CART.length,`${n(r=>r.src!=="cartera"&&val(r,"enCartera"))} incorporados desde el registro`],
+    ["Con consultas abiertas",new Set(CRMQ.filter(q=>!["cerrada","perdida"].includes(q.est)).map(q=>q.inm)).size,`${CRMQ.length} consultas en total`],
+    ["Cambios registrados",LS.get(GK.hist,[]).length,"Historial guardado en este navegador"]]
+    .map(([l,v,s])=>`<div class="k"><div class="k-l">${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`).join("");
+  segOn("imTab",IM.tab);
+  $("imFil").hidden=IM.tab!=="inm";
+  if(IM.tab==="inm")pintarListaInm();else if(IM.tab==="prop")pintarPropietarios();else pintarHistorial();
+}
+function filtrosInm(){
+  $("imFil").innerHTML=`<input type="search" id="imQ" placeholder="Buscar por dirección, barrio, referencia o propietario" value="${escR(IM.q)}" aria-label="Buscar inmuebles">
+   <label>Origen ${selx("imO",[["","Todos"],...Object.entries(ORIGEN).map(([k,o])=>[k,o.n])],IM.origen)}</label>
+   <label>Estado ${selx("imE",[["","Todos"],...ESTCOM],IM.est)}</label>
+   <label>Gestión ${selx("imG",[["","Todas"],...GESTION],IM.gest)}</label>`;
+  $("imQ").oninput=e=>{IM.q=e.target.value;pintarListaInm()};
+  $("f-imO").onchange=e=>{IM.origen=e.target.value;pintarListaInm()};$("f-imE").onchange=e=>{IM.est=e.target.value;pintarListaInm()};$("f-imG").onchange=e=>{IM.gest=e.target.value;pintarListaInm()};
+}
+function pintarListaInm(){
+  const q=IM.q.trim().toLowerCase();
+  const L=INM.filter(r=>(!IM.origen||val(r,"origen")===IM.origen)&&(!IM.est||val(r,"estadoCom")===IM.est)&&(!IM.gest||val(r,"gestion")===IM.gest)&&
+    (!q||[r.id,val(r,"direccion"),barrioDe(r),val(r,"cp"),val(r,"propietario")].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>String(val(b,"alta")).localeCompare(String(val(a,"alta"))));
+  $("imBody").innerHTML=L.length?`<div class="im-lista">${L.map(filaInm).join("")}</div>`:`<div class="pt-vacio"><b>Ningún inmueble con estos filtros.</b><p class="k-s">Cambia la búsqueda o da de alta uno nuevo.</p></div>`;
+}
+function chipOrigen(r){const o=ORIGEN[val(r,"origen")];return `<span class="chip ${o.c}" style="cursor:default" title="${escR(o.d)}">${o.n}</span>`}
+function pillCom(e){const c={"Alquilado":"ok","Vendido":"ok","Reservado":"warn","Retirado":"neu","En captación":"neu"}[e]||"az";return `<span class="pill-c ${c}">${escR(e)}</span>`}
+function filaInm(r){
+  const fs=fotosInm(r),nq=CRMQ.filter(q=>q.inm===r.id).length,op=val(r,"op");
+  return `<article class="im-f" data-inm="${r.id}" tabindex="0" role="button" aria-label="Abrir la ficha de ${escR(r.id)}">
+   <div class="im-th ${fs[0]&&bib()[fs[0]].tipo==="collage"?"es-collage":""}">${fs[0]?imgTag(fs[0],'loading="lazy"'):`<span class="pt-sinf">Sin fotos</span>`}</div>
+   <div class="im-b"><div class="im-l1"><b>${escR(tituloInm(r))}</b><span class="k-s">${r.id} · ${escR(barrioDe(r))} · ${val(r,"cp")}</span></div>
+    <div class="im-l2">${chipOrigen(r)} ${pillCom(val(r,"estadoCom"))} <span class="k-s">${escR(val(r,"gestion")||"—")}</span>
+     ${!esTercero(r)&&enPortal(r.id)&&r.src!=="cartera"?`<span class="im-fl">Portal</span>`:""}${r.src==="cartera"||val(r,"enCartera")?`<span class="im-fl">Cartera</span>`:""}${nq?`<span class="im-fl q">${nq} ${nq===1?"consulta":"consultas"}</span>`:""}${val(r,"destacado")?`<span class="im-fl d">Destacado</span>`:""}</div></div>
+   <div class="im-p"><b>${eur(val(r,"precio"))}${op==="alquiler"?"<small>/mes</small>":""}</b><span class="k-s">${val(r,"m2")} m² · ${val(r,"hab")||0} hab.</span></div></article>`;
+}
+function pintarPropietarios(){
+  const G={};INM.filter(r=>!esTercero(r)).forEach(r=>{const p=val(r,"propietario")||"Sin propietario";(G[p]=G[p]||[]).push(r)});
+  $("imBody").innerHTML=`<p class="k-s" style="margin-top:0">Los contactos de propietarios son datos personales: solo se guardan si consta su consentimiento. Los de la demostración son ficticios.</p><div class="tw"><table class="md-t"><thead><tr><th>Propietario</th><th>Inmuebles</th><th>Gestión</th><th>Contacto</th><th class="num">Ingresos previstos al año</th></tr></thead><tbody>${Object.entries(G).sort((a,b)=>a[0].localeCompare(b[0],"es")).map(([p,rs])=>{
+    const ing=rs.reduce((t,r)=>{const g=val(r,"gestion");return t+(g==="Alquiler con gestión integral"?PRECIO.gest*12:0)},0),c=rs.map(r=>val(r,"propContacto")).find(Boolean);
+    return `<tr><td><b>${escR(p)}</b>${rs.some(esSim)?` <span class="chip simulado" style="cursor:default">Simulado</span>`:""}</td><td>${rs.map(r=>`<button type="button" class="lnk" data-inm="${r.id}">${r.id}</button>`).join(", ")}</td><td>${[...new Set(rs.map(r=>val(r,"gestion")))].map(escR).join(", ")}</td><td>${c?escR(c):`<span class="k-s">—</span>`}</td><td class="num">${ing?eur(ing):"—"}</td></tr>`}).join("")}</tbody></table></div>`;
+}
+function pintarHistorial(){
+  const H=LS.get(GK.hist,[]);
+  $("imBody").innerHTML=H.length?`<div class="tw"><table class="md-t"><thead><tr><th>Fecha</th><th>Inmueble</th><th>Campo</th><th>Antes</th><th>Después</th></tr></thead><tbody>${H.slice(0,200).map(h=>`<tr><td>${fDia(new Date(h.f))} ${new Date(h.f).toTimeString().slice(0,5)}</td><td><button type="button" class="lnk" data-inm="${h.id}">${h.id}</button></td><td>${escR(CAMPOS[h.campo]||h.campo)}</td><td class="k-s">${escR(h.antes)}</td><td>${escR(h.despues)}</td></tr>`).join("")}</tbody></table></div>`
+    :`<div class="pt-vacio"><b>Todavía no hay cambios.</b><p class="k-s">Cada vez que alguien edita una ficha, el cambio queda aquí con la fecha y el valor anterior.</p></div>`;
+}
+document.querySelector('[data-seg="imTab"]').addEventListener("click",e=>{const b=e.target.closest("button");if(b){IM.tab=b.dataset.v;pintarInmuebles()}});
+
+/* ===== Ficha maestra ===== */
+function abrirInm(id){
+  const r=inmId(id);if(!r)return;IM.abierta=id;
+  const v=k=>val(r,k),fs=fotosInm(r),B=bib(),op=v("op"),z=zonaCp(v("cp")),ter=esTercero(r),vis=!ter&&enPortal(r.id)&&r.src!=="cartera";
+  const QI=CRMQ.filter(q=>q.inm===id),H=LS.get(GK.hist,[]).filter(h=>h.id===id);
+  const dl=[["Referencia",r.id],["Tipo",TIPOS[v("tipo")]||"—"],["Operación",op==="venta"?"Venta":"Alquiler"],["Dirección",v("direccion")],["Barrio y código postal",`${barrioDe(r)} · ${v("cp")}`],["Superficie",v("m2")+" m²"],["Habitaciones",v("hab")??"—"],["Baños",v("banos")??"—"],["Planta",v("planta")||"—"],["Ascensor",v("ascensor")==null?"—":v("ascensor")?"Sí":"No"],["Exterior",v("exterior")==null?"—":v("exterior")?"Sí":"No"],["Estado",v("estado")||"—"],["Fecha de incorporación",v("alta")?fLarga(new Date(v("alta")+"T12:00")):"—"]];
+  $("imIn").innerHTML=`<div class="pf-top"><button class="btn" type="button" data-imcerrar>← Volver</button><div class="im-acc">
+     <button class="btn" type="button" id="imEd">Editar ficha</button>${vis?`<button class="btn" type="button" data-ficha="${r.id}">Ver en el portal</button>`:""}${r.src==="cartera"||v("enCartera")?`<a class="btn" href="#cartera" data-imcart="${r.id}">Ver en la cartera</a>`:""}
+     <button class="x" type="button" data-imcerrar aria-label="Cerrar">×</button></div></div>
+   <div class="im-head"><figure class="im-hf ${fs[0]&&B[fs[0]].tipo==="collage"?"es-collage":""}">${fs[0]?imgTag(fs[0]):`<span class="pt-sinf">Sin fotos</span>`}</figure>
+    <div><span class="k-s">${r.id} · ${escR(barrioDe(r))}</span><h2 id="imT">${escR(tituloInm(r))}</h2>
+     <div class="pt-pr big"><b>${eur(v("precio"))}${op==="alquiler"?"<small>/mes</small>":""}</b>${v("m2")&&v("tipo")!=="habitacion"?`<span>${num(v("precio")/v("m2"),op==="venta"?0:1)} €/m²</span>`:""}</div>
+     <div class="im-l2">${chipOrigen(r)} ${pillCom(v("estadoCom"))} ${vis?`<span class="im-fl">En el portal</span>`:""}${r.src==="cartera"||v("enCartera")?`<span class="im-fl">En cartera</span>`:""}${v("destacado")?`<span class="im-fl d">Destacado</span>`:""}</div>
+     <p class="k-s">${escR(ORIGEN[v("origen")].d)}${z?` Zona de referencia: ${escR(z.n)}, alquiler medio declarado ${eur(z.alq)}/mes (AEAT 2024).`:""}</p></div></div>
+   <div class="im-cols"><div>
+    <section class="im-s"><h3>Datos del inmueble</h3><dl class="pf-dl">${dl.map(([k,x])=>`<div><dt>${k}</dt><dd>${escR(String(x))}</dd></div>`).join("")}</dl></section>
+    <section class="im-s"><h3>Descripción</h3><p>${escR(v("desc")||"Sin descripción.")}</p><h3>Características y equipamiento</h3>${(v("caract")||[]).length?`<ul class="pf-ul">${v("caract").map(c=>`<li>${escR(c)}</li>`).join("")}</ul>`:`<p class="k-s">Sin características anotadas.</p>`}</section>
+    <section class="im-s"><h3>Fotografías <span class="k-s">${fs.length}</span></h3>${ter?`<p class="k-s">Los anuncios de terceros no llevan fotos en el registro: se consultan en su web de origen.</p>`:`<div class="im-fotos">${fs.map((fid,j)=>`<figure class="${B[fid].tipo==="collage"?"es-collage":""}"><button type="button" class="pt-bimg" data-lb="${fid}" aria-label="Ver ${escR(B[fid].n||fid)}">${imgTag(fid,'loading="lazy"')}</button><figcaption>${j===0?"<b>Principal</b> · ":""}${escR(imgMeta(fid).est.join(", "))}
+       <span class="im-fb">${j?`<button type="button" class="lnk" data-imf="pri" data-j="${j}">Principal</button>`:""}<button type="button" class="lnk" data-imf="del" data-j="${j}">Quitar</button></span></figcaption></figure>`).join("")||`<p class="k-s">Todavía no tiene fotos.</p>`}</div>
+     <div class="im-acc" style="margin-top:8px"><label class="pf-add">Añadir desde la biblioteca <select id="imFAdd"><option value="">Elige una imagen…</option>${Object.entries(B).filter(([fid])=>!fs.includes(fid)).map(([fid,x])=>`<option value="${fid}">${escR(x.n||fid)} · ${escR(imgMeta(fid).est.join(", "))}</option>`).join("")}</select></label><label class="btn pf-up">Subir una foto<input type="file" accept="image/*" id="imFUp" hidden></label></div>`}</section>
+    <section class="im-s"><h3>Documentación</h3>${(v("docs")||[]).length?`<ul class="im-docs">${v("docs").map((d,j)=>`<li><b>${escR(d.n)}</b><span class="k-s">${escR(d.t||"")} · ${d.f?fDia(new Date(d.f+"T12:00")):""}</span><button type="button" class="lnk" data-imdoc="${j}">Quitar</button></li>`).join("")}</ul>`:`<p class="k-s">Sin documentos anotados.</p>`}
+     <form class="im-docf" id="imDocF" novalidate><input name="n" placeholder="Nombre del documento (por ejemplo, nota simple)" maxlength="80" aria-label="Nombre del documento"><select name="t" aria-label="Tipo de documento"><option>Contrato</option><option>Registro</option><option>Certificado energético</option><option>Cédula de habitabilidad</option><option>Inventario</option><option>Otro</option></select><button class="btn" type="submit">Anotar</button></form>
+     <p class="k-s">La app solo guarda el nombre y la fecha del documento. Guardar los archivos necesita un servidor con almacenamiento privado.</p></section>
+   </div><aside>
+    <section class="im-s panel"><h3>Comercialización</h3><dl class="pf-dl one"><div><dt>Modalidad de gestión</dt><dd>${escR(v("gestion")||"—")}</dd></div></dl>
+     <label class="im-row">Estado comercial ${selx("imEst",ESTCOM,v("estadoCom"))}</label>
+     ${ter?`<p class="k-s">Al ser un anuncio de terceros no se puede publicar, destacar ni incorporar a la cartera.</p>`:`
+     ${r.src==="cartera"?"":`<label class="im-chk"><input type="checkbox" id="imPub" ${v("publicado")?"checked":""}> Publicado en el portal</label><label class="im-chk"><input type="checkbox" id="imDest" ${v("destacado")?"checked":""}> Destacado en el portal</label>`}
+     ${r.src==="cartera"||v("enCartera")?`<p class="k-s">Forma parte de la cartera${r.src==="cartera"?" de demostración":""}.</p>`:`<button class="btn" type="button" id="imCart">Incorporar a la cartera</button><p class="k-s">Pasa a la cartera con ingresos y gastos a cero, listo para registrar contratos e incidencias.</p>`}`}</section>
+    <section class="im-s panel"><h3>Propietario</h3><p><b>${escR(v("propietario")||"Sin propietario")}</b></p><p class="k-s">${v("propContacto")?escR(v("propContacto"))+(v("propConsent")?" · consentimiento registrado":""):"Sin datos de contacto guardados."}</p></section>
+    <section class="im-s panel"><h3>Consultas <span class="k-s">${QI.length}</span></h3>${QI.length?`<ul class="im-q">${QI.map(q=>`<li><button type="button" class="lnk" data-qir="${q.id}">${q.id} · ${escR(q.cli.n)}</button><span class="k-s">${CRM_EN[q.est]} · ${fDia(new Date(q.f+"T12:00"))}</span></li>`).join("")}</ul>`:`<p class="k-s">Sin consultas.</p>`}
+     ${ter?"":`<button class="btn" type="button" data-qnueva="${r.id}">Registrar consulta</button>`}</section>
+    <section class="im-s panel"><h3>Historial de cambios</h3>${H.length?`<ul class="im-h">${H.slice(0,8).map(h=>`<li><span class="k-s">${fDia(new Date(h.f))}</span> ${escR(CAMPOS[h.campo]||h.campo)}: <s>${escR(h.antes)}</s> → ${escR(h.despues)}</li>`).join("")}</ul>`:`<p class="k-s">Sin cambios desde que se creó.</p>`}</section>
+   </aside></div>`;
+  $("imFicha").classList.add("on");$("imFicha").setAttribute("aria-hidden","false");document.body.classList.add("pf-abierta");
+  const re=()=>{abrirInm(id);refrescarModulos()};
+  $("imEd").onclick=()=>formInm(r);
+  $("f-imEst").onchange=e=>{setCampo(r,"estadoCom",e.target.value);sincronizarAltas();re();toast("Estado comercial actualizado")};
+  if($("imPub"))$("imPub").onchange=e=>{setCampo(r,"publicado",e.target.checked);sincronizarAltas();re();toast(e.target.checked?"Publicado en el portal":"Retirado del portal")};
+  if($("imDest"))$("imDest").onchange=e=>{setCampo(r,"destacado",e.target.checked);re()};
+  if($("imCart"))$("imCart").onclick=()=>{setCampo(r,"enCartera",true);setCampo(r,"cartera",{meses:0,firmado:["Alquilado","Vendido"].includes(v("estadoCom")),gastos:{mant:0,rep:0,otros:0},prev:{mant:0,rep:0,otros:0},incid:""},true);sincronizarAltas();re();toast(`${r.id} incorporado a la cartera`)};
+  $("imIn").querySelectorAll("[data-imf]").forEach(b=>b.onclick=()=>{const l=[...fs],j=+b.dataset.j;if(b.dataset.imf==="pri")l.unshift(l.splice(j,1)[0]);else l.splice(j,1);fijarFotos(r.id,l);histAdd(r.id,"fotos",fs.length+" fotos",l.length+" fotos");re()});
+  if($("imFAdd"))$("imFAdd").onchange=e=>{if(!e.target.value)return;fijarFotos(r.id,[...fs,e.target.value]);histAdd(r.id,"fotos",fs.length+" fotos",(fs.length+1)+" fotos");re();toast("Foto añadida")};
+  if($("imFUp"))$("imFUp").onchange=e=>{const f=e.target.files[0];if(f)subirFoto(f,nid=>{fijarFotos(r.id,[...fotosInm(r),nid]);histAdd(r.id,"fotos",fs.length+" fotos",(fs.length+1)+" fotos");re()})};
+  $("imIn").querySelectorAll("[data-imdoc]").forEach(b=>b.onclick=()=>{const d=[...(v("docs")||[])];d.splice(+b.dataset.imdoc,1);setCampo(r,"docs",d);re()});
+  $("imDocF").onsubmit=e=>{e.preventDefault();const n=e.target.n.value.trim();if(n.length<3){toast("Escribe el nombre del documento");e.target.n.focus();return}
+    setCampo(r,"docs",[...(v("docs")||[]),{n,t:e.target.t.value,f:hoyISO()}]);re();toast("Documento anotado")};
+  setTimeout(()=>$("imIn").querySelector("[data-imcerrar]").focus(),30);
+}
+function cerrarInm(){$("imFicha").classList.remove("on");$("imFicha").setAttribute("aria-hidden","true");if(!$("ptFicha").classList.contains("on"))document.body.classList.remove("pf-abierta");IM.abierta=null}
+function refrescarModulos(){if(vista==="inmuebles")pintarInmuebles();else if(vista==="portal")pintarPortal();else if(vista==="cartera")pintarCartera();else if(vista==="crm")pintarCRM();else if(vista==="informes")pintarInformes()}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-inm]");if(a&&!e.target.closest("[data-imf],[data-imdoc]")){e.preventDefault();if($("ptFicha").classList.contains("on"))cerrarFichaPt();abrirInm(a.dataset.inm);return}
+  if(e.target.closest("[data-imcerrar]")){cerrarInm();return}
+  const c=e.target.closest("[data-imcart]");if(c){cerrarInm();CR.sel=c.dataset.imcart;return}
+  const n=e.target.closest("[data-qnueva]");if(n){e.preventDefault();formConsulta(null,n.dataset.qnueva);return}
+  const qi=e.target.closest("[data-qir]");if(qi){e.preventDefault();cerrarInm();if($("ptFicha").classList.contains("on"))cerrarFichaPt();QS.sel=qi.dataset.qir;if(vista!=="crm")location.hash="#crm";else pintarCRM();return}
+});
+document.addEventListener("keydown",e=>{const f=e.target.closest&&e.target.closest(".im-f[data-inm]");if(f&&e.key==="Enter")abrirInm(f.dataset.inm);if(e.key==="Escape"&&IM.abierta&&!$("gm").classList.contains("on"))cerrarInm()});
+
+/* Alta y edición con validación */
+function formInm(r){
+  const nuevo=!r,v=k=>nuevo?null:val(r,k),car=v("caract")||[];
+  const zonas=ZON.slice().sort((a,b)=>a.cp.localeCompare(b.cp)).map(z=>[z.cp,`${z.cp} · ${z.n}`]);
+  abrirDlg(`<form id="fmInm" novalidate><div class="dp-h"><div><h2>${nuevo?"Dar de alta un inmueble":"Editar "+r.id}</h2><p class="k-s">${nuevo?"Se crea una ficha única que luego usan el portal, la cartera y el CRM.":"Cada cambio queda en el historial del inmueble."}</p></div><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div>
+   <div class="fm-g">
+    ${nuevo?campo("origen","Origen",selx("origen",[["propio","Propio: captado por Cierzo Hogar"],["tercero","Anuncio de terceros (solo como referencia)"]],"propio"),"Los anuncios de terceros no se publican ni entran en la cartera.",true):`<div class="fm-c full"><label>Origen</label><p style="margin:2px 0">${chipOrigen(r)} <span class="k-s">No se puede cambiar.</span></p></div>`}
+    ${campo("tipo","Tipo",selx("tipo",Object.entries(TIPOS),v("tipo")||"piso"))}
+    ${campo("op","Operación",selx("op",[["alquiler","Alquiler"],["venta","Venta"]],v("op")||"alquiler"))}
+    ${campo("direccion","Dirección",inpx("direccion",v("direccion"),'maxlength="120" autocomplete="off" placeholder="Calle y número"'),"Calle real; el número es opcional.",true)}
+    ${campo("cp","Código postal y barrio",selx("cp",[["","Elige…"],...zonas],v("cp")),"Zonas con datos públicos en la app")}
+    ${campo("planta","Planta",inpx("planta",v("planta"),'maxlength="12" placeholder="3.ª, bajo…"'))}
+    ${campo("m2","Superficie (m²)",inpx("m2",v("m2"),'type="number" min="10" max="1000" inputmode="numeric"'))}
+    ${campo("hab","Habitaciones",inpx("hab",v("hab")??"",'type="number" min="0" max="12"'))}
+    ${campo("banos","Baños",inpx("banos",v("banos")??"",'type="number" min="0" max="6"'))}
+    ${campo("precio","Precio (€)",inpx("precio",v("precio"),'type="number" min="1" step="1" inputmode="numeric"'),"Al mes si es alquiler")}
+    ${campo("estado","Estado de conservación",selx("estado",["Buen estado","Reformado","A reformar","Obra nueva","—"],v("estado")||"Buen estado"))}
+    <div class="fm-c full"><label>Características y equipamiento</label><div class="fm-chk">${[["ascensor","Ascensor",v("ascensor")],["exterior","Exterior",v("exterior")]].map(([k,t,on])=>`<label><input type="checkbox" name="${k}" ${on?"checked":""}> ${t}</label>`).join("")}${CARACT.filter(c=>!["Ascensor","Exterior"].includes(c)).map(c=>`<label><input type="checkbox" name="car" value="${escR(c)}" ${car.includes(c)?"checked":""}> ${escR(c)}</label>`).join("")}</div></div>
+    ${campo("desc","Descripción",`<textarea id="f-desc" name="desc" rows="3" maxlength="900">${escR(v("desc")||"")}</textarea>`,"",true)}
+    <h3 class="fm-h full">Propietario y gestión</h3>
+    ${campo("propietario","Propietario",inpx("propietario",v("propietario"),'maxlength="80" autocomplete="off"'),"Nombre o referencia interna")}
+    ${campo("propContacto","Teléfono o correo",inpx("propContacto",v("propContacto"),'maxlength="80" autocomplete="off"'),"Opcional")}
+    <div class="fm-c full"><label class="im-chk"><input type="checkbox" name="propConsent" ${v("propConsent")?"checked":""}> Consta el consentimiento del propietario para guardar sus datos de contacto (RGPD)</label><span class="fm-err" id="e-propConsent" role="alert"></span></div>
+    ${campo("gestion","Modalidad de gestión",selx("gestion",GESTION,v("gestion")||"Alquiler"))}
+    ${campo("estadoCom","Estado comercial",selx("estadoCom",ESTCOM,v("estadoCom")||"En captación"))}
+    ${campo("alta","Fecha de incorporación",inpx("alta",v("alta")||hoyISO(),'type="date" max="'+hoyISO()+'"'))}
+    ${nuevo||r.src==="alta"?`<div class="fm-c"><label>&nbsp;</label><label class="im-chk"><input type="checkbox" name="publicado" ${v("publicado")?"checked":""}> Publicar en el portal</label></div>`:""}
+   </div><div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">${nuevo?"Dar de alta":"Guardar cambios"}</button></div></form>`,760);
+  const f=$("fmInm");
+  const syncG=()=>{const op=f.op.value,g=f.gestion;[...g.options].forEach(o=>o.disabled=op==="venta"?!o.value.startsWith("Venta"):o.value.startsWith("Venta"));if(g.selectedOptions[0].disabled)g.value=op==="venta"?"Venta en exclusiva":"Alquiler"};
+  f.op.onchange=syncG;syncG();
+  if(f.origen)f.origen.onchange=()=>{const t=f.origen.value==="tercero";if(f.publicado){f.publicado.checked=f.publicado.checked&&!t;f.publicado.disabled=t}};
+  f.onsubmit=e=>{e.preventDefault();
+    const d={tipo:f.tipo.value,op:f.op.value,direccion:f.direccion.value.trim(),cp:f.cp.value,planta:f.planta.value.trim(),m2:+f.m2.value,hab:f.hab.value===""?null:+f.hab.value,banos:f.banos.value===""?null:+f.banos.value,precio:+f.precio.value,estado:f.estado.value,
+      ascensor:f.ascensor.checked,exterior:f.exterior.checked,caract:[...(f.ascensor.checked?["Ascensor"]:[]),...(f.exterior.checked?["Exterior"]:[]),...[...f.querySelectorAll('[name=car]:checked')].map(x=>x.value)],desc:f.desc.value.trim(),
+      propietario:f.propietario.value.trim(),propContacto:f.propContacto.value.trim(),propConsent:f.propConsent.checked,gestion:f.gestion.value,estadoCom:f.estadoCom.value,alta:f.alta.value};
+    const origen=nuevo?f.origen.value:val(r,"origen"),E={};
+    if(d.direccion.length<5)E.direccion="Escribe la calle (mínimo 5 caracteres).";
+    if(!zonaCp(d.cp))E.cp="Elige el código postal.";
+    if(!(d.m2>=10&&d.m2<=1000))E.m2="Entre 10 y 1.000 m².";
+    if(d.hab!=null&&!(d.hab>=0&&d.hab<=12&&Number.isInteger(d.hab)))E.hab="Número entero entre 0 y 12.";
+    if(d.banos!=null&&!(d.banos>=0&&d.banos<=6&&Number.isInteger(d.banos)))E.banos="Número entero entre 0 y 6.";
+    if(d.op==="alquiler"&&!(d.precio>=100&&d.precio<=10000))E.precio="Un alquiler entre 100 y 10.000 € al mes.";
+    if(d.op==="venta"&&!(d.precio>=10000&&d.precio<=5000000))E.precio="Una venta entre 10.000 y 5.000.000 €.";
+    if(!d.alta||d.alta>hoyISO())E.alta="La fecha no puede ser futura.";
+    if(origen!=="tercero"&&d.propietario.length<2)E.propietario="Indica el propietario o una referencia.";
+    if(d.propContacto&&!(telOk(d.propContacto)||mailOk(d.propContacto)))E.propContacto="Escribe un teléfono o un correo válidos.";
+    if(d.propContacto&&!d.propConsent)E.propConsent="Sin consentimiento no se pueden guardar sus datos de contacto.";
+    if(origen==="tercero"&&["Alquilado","Vendido"].includes(d.estadoCom)&&false)E.estadoCom="";
+    if(!errores(f,E))return;
+    if(nuevo){const id=nuevoIdInm(),pub=origen!=="tercero"&&f.publicado&&f.publicado.checked;
+      ALTAS.push({id,origen,...d,publicado:pub,destacado:false,enCartera:false,docs:[],fotos:[]});guardarAltas();sincronizarAltas();histAdd(id,"origen","—","Alta: "+ORIGEN[origen].n);
+      cerrarDlg();refrescarModulos();abrirInm(id);toast(`${id} dado de alta${pub?" y publicado en el portal":""}`);return}
+    let n=0;for(const k in d)if(setCampo(r,k,d[k]))n++;
+    if(f.publicado&&setCampo(r,"publicado",origen!=="tercero"&&f.publicado.checked))n++;
+    sincronizarAltas();cerrarDlg();refrescarModulos();abrirInm(r.id);toast(n?`${n} ${n===1?"cambio guardado":"cambios guardados"}`:"Sin cambios")};
+}
+$("imAlta").onclick=()=>formInm(null);
+
+/* Copia de seguridad: exporta e importa todo lo que la app guarda en este navegador */
+$("imExp").onclick=()=>{const d={app:"Cierzo Hogar",version:VERSION.n,fecha:new Date().toISOString(),datos:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("ch-"))d.datos[k]=localStorage.getItem(k)}
+  const b=new Blob([JSON.stringify(d,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`cierzo-hogar-copia-${hoyISO()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast(`Copia descargada: ${Object.keys(d.datos).length} bloques de datos`)};
+$("imImp").onchange=e=>{const file=e.target.files[0];if(!file)return;const fr=new FileReader();fr.onload=()=>{
+  let d;try{d=JSON.parse(fr.result)}catch(err){toast("El archivo no es una copia válida");return}
+  if(!d||d.app!=="Cierzo Hogar"||typeof d.datos!=="object"){toast("El archivo no es una copia de Cierzo Hogar");return}
+  const ks=Object.keys(d.datos).filter(k=>k.startsWith("ch-"));
+  abrirDlg(`<div class="dp-h"><div><h2>Restaurar la copia</h2><p class="k-s">Copia del ${fLarga(new Date(d.fecha))} · ${ks.length} bloques de datos</p></div><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div>
+    <p>Se sustituirán los datos guardados en este navegador (inmuebles, consultas, fotos subidas y preferencias) por los de la copia. La app se recargará.</p>
+    <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="button" id="impOk">Restaurar</button></div>`,520);
+  $("impOk").onclick=()=>{try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k.startsWith("ch-"))localStorage.removeItem(k)}ks.forEach(k=>localStorage.setItem(k,d.datos[k]));location.reload()}catch(err){toast("No se ha podido restaurar: falta espacio en el navegador")}}};
+  fr.readAsText(file);e.target.value=""};
+
+/* ===== Vista: consultas, visitas y seguimiento (CRM) ===== */
+const QS={sel:null,fil:"abiertas",txt:""};
+const ORD_EST={consulta:0,contactado:1,visita:2,visitado:3,negociacion:4,cerrada:5};
+const alcanceQ=q=>q.est!=="perdida"?ORD_EST[q.est]:(q.vis.some(v=>v.e==="realizada")?3:q.vis.length?2:q.acc.length?1:0);
+const dHoy=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const fD=s=>new Date(s+"T12:00");
+const diasHasta=s=>Math.round((fD(s)-dHoy())/DIA-.5);
+function agendaQ(){
+  const out=[];CRMQ.forEach(q=>{q.vis.forEach(v=>{if(v.e==="programada")out.push({q,tipo:"visita",f:v.f,h:v.h,x:`Visita a ${q.inm}`})});q.rec.forEach((r,j)=>{if(!r.ok)out.push({q,tipo:"rec",f:r.f,x:r.x,j})})});
+  return out.sort((a,b)=>(a.f+(a.h||"")).localeCompare(b.f+(b.h||"")));
+}
+function pintarCRM(){
+  const ab=CRMQ.filter(q=>!["cerrada","perdida"].includes(q.est)),ag=agendaQ(),venc=ag.filter(a=>diasHasta(a.f)<0),sem=ag.filter(a=>a.tipo==="visita"&&diasHasta(a.f)>=0&&diasHasta(a.f)<=7);
+  const cer=CRMQ.filter(q=>q.est==="cerrada"),cerP=cer.filter(q=>!qSim(q));
+  $("qK").innerHTML=[["Consultas abiertas",ab.length,`${CRMQ.length} registradas · ${CRMQ.filter(qSim).length} de demostración`],["Visitas en 7 días",sem.length,sem[0]?`La próxima: ${fDia(fD(sem[0].f))} a las ${sem[0].h}`:"Ninguna programada"],
+    ["Recordatorios pendientes",ag.filter(a=>a.tipo==="rec").length,venc.length?`<span class="down">${venc.length} ${venc.length===1?"vencido":"vencidos"}</span>`:"Ninguno vencido"],
+    ["Operaciones cerradas",cer.length,`${cerP.length} propias · ${cer.length-cerP.length} simuladas`],["Conversión",CRMQ.length?num(cer.length/CRMQ.length*100,0)+" %":"—","De consulta a operación cerrada"]]
+    .map(([l,v,s])=>`<div class="k"><div class="k-l">${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`).join("");
+  segOn("qFil",QS.fil);
+  const t=QS.txt.trim().toLowerCase();
+  const L=CRMQ.filter(q=>(QS.fil==="todas"||(QS.fil==="abiertas"?!["cerrada","perdida"].includes(q.est):q.est===QS.fil))&&(!t||[q.id,q.cli.n,q.inm,q.nec,q.canal].join(" ").toLowerCase().includes(t))).sort((a,b)=>b.f.localeCompare(a.f));
+  if(!QS.sel||!CRMQ.some(q=>q.id===QS.sel))QS.sel=(L[0]||CRMQ[0]||{}).id||null;
+  $("qLista").innerHTML=L.length?L.map(q=>{const r=qInm(q);return `<button type="button" class="q-i ${q.id===QS.sel?"on":""}" data-qsel="${q.id}"><span class="q-i1"><b>${escR(q.cli.n)}</b><span class="q-e q-${q.est}">${CRM_EN[q.est]}</span></span>
+     <span class="k-s">${q.id} · ${r?escR(tituloInm(r)):"Inmueble eliminado"} · ${fDia(fD(q.f))}</span><span class="k-s">${escR(q.canal)}${qSim(q)?" · demo":""}</span></button>`}).join(""):`<p class="k-s" style="padding:10px">Ninguna consulta con este filtro.</p>`;
+  pintarDetQ();
+  $("qAgenda").innerHTML=ag.length?`<ul class="q-ag">${ag.slice(0,12).map(a=>{const d=diasHasta(a.f);return `<li class="${d<0?"venc":d===0?"hoy":""}"><span class="q-agf"><b>${d===0?"Hoy":d===1?"Mañana":d<0?`Hace ${-d} d`:fDia(fD(a.f)).slice(0,-5)}</b>${a.h?`<span>${a.h}</span>`:""}</span><span><b>${a.tipo==="visita"?"Visita":"Recordatorio"}</b> · ${escR(a.x)}<br><button type="button" class="lnk" data-qsel="${a.q.id}">${a.q.id} · ${escR(a.q.cli.n)}</button></span></li>`}).join("")}</ul>`:`<p class="k-s">Nada pendiente.</p>`;
+  const reach=[0,1,2,3,4,5].map(i=>CRMQ.filter(q=>alcanceQ(q)>=i).length),N=CRMQ.length||1,et=["Consulta recibida","Contactado","Visita programada","Visita realizada","Negociación","Operación cerrada"];
+  $("qEmb").innerHTML=et.map((e,i)=>`<div class="emb-r"><span class="emb-n">${e}</span><span class="emb-b"><i style="width:${reach[i]/N*100}%"></i></span><b>${reach[i]}</b><span class="emb-p">${i&&reach[i-1]?num(reach[i]/reach[i-1]*100,0)+" % pasa":""}</span></div>`).join("")+
+    `<p class="k-s" style="margin-top:8px">${CRMQ.filter(q=>q.est==="perdida").length} perdidas. Incluye las consultas de demostración; el informe comercial permite separarlas.</p>`;
+}
+function pintarDetQ(){
+  const q=CRMQ.find(x=>x.id===QS.sel),el=$("qDet");
+  if(!q){el.innerHTML=`<div class="pt-vacio"><b>Sin consultas.</b><p class="k-s">Registra la primera desde aquí o desde la ficha de un inmueble del portal.</p></div>`;return}
+  const r=qInm(q),fs=r?fotosInm(r):[],cerr=["cerrada","perdida"].includes(q.est);
+  const tl=[...q.acc.map(a=>({f:a.f,t:CRM_ACC[a.t],x:a.x})),...q.vis.map(v=>({f:v.f,t:v.e==="programada"?"Visita programada":v.e==="realizada"?"Visita realizada":"Visita "+v.e,x:[v.h?`a las ${v.h}`:"",v.r,v.x].filter(Boolean).join(" · ")})),...(q.op?[{f:q.op.f,t:"Operación cerrada",x:`${q.op.tipo==="venta"?"Venta":"Alquiler"} por ${eur(q.op.precio)}${q.op.tipo==="alquiler"?"/mes":""} · honorarios ${eur(q.op.hon)}`}]:[]),...(q.est==="perdida"?[{f:q.fp||q.f,t:"Perdida",x:q.motivo}]:[])].sort((a,b)=>b.f.localeCompare(a.f));
+  el.innerHTML=`<div class="q-dh"><div><span class="k-s">${q.id} · alta ${fDia(fD(q.f))}${qSim(q)?" · <span class=\"chip simulado\" style=\"cursor:default\">Demo</span>":""}</span><h2>${escR(q.cli.n)}</h2></div>
+    <label class="im-row">Estado ${selx("qEst",CRM_EST.map(([k,t])=>[k,t]),q.est)}</label></div>
+   <div class="q-inm">${r?`<button type="button" class="im-th sm ${fs[0]&&bib()[fs[0]].tipo==="collage"?"es-collage":""}" data-inm="${r.id}" aria-label="Abrir ficha de ${r.id}">${fs[0]?imgTag(fs[0]):""}</button><div><button type="button" class="lnk" data-inm="${r.id}"><b>${escR(tituloInm(r))}</b></button><div class="k-s">${r.id} · ${escR(barrioDe(r))} · ${eur(val(r,"precio"))}${val(r,"op")==="alquiler"?"/mes":""} · ${escR(val(r,"estadoCom"))}</div></div>`:`<p class="k-s">El inmueble ya no está en el registro.</p>`}</div>
+   <dl class="pf-dl"><div><dt>Canal</dt><dd>${escR(q.canal)}</dd></div><div><dt>Presupuesto</dt><dd>${q.pres?eur(q.pres)+(r&&val(r,"op")==="alquiler"?"/mes":""):"—"}</dd></div><div><dt>Contacto</dt><dd>${[q.cli.tel,q.cli.email].filter(Boolean).map(escR).join(" · ")||"Sin datos de contacto"}</dd></div><div><dt>Necesidad</dt><dd>${escR(q.nec||"—")}</dd></div></dl>
+   <div class="q-acc">${cerr?"":`<button class="btn" type="button" data-qa="contacto">Registrar contacto</button><button class="btn" type="button" data-qa="visita">Programar visita</button><button class="btn" type="button" data-qa="rec">Recordatorio</button><button class="btn pri" type="button" data-qa="op">Convertir en operación</button><button class="btn" type="button" data-qa="perdida">Marcar como perdida</button>`}<button class="btn" type="button" data-qa="editar">Editar</button><button class="btn" type="button" data-qa="anon">Borrar datos personales</button></div>
+   ${q.vis.some(v=>v.e==="programada")?`<div class="q-sec"><h3>Visitas pendientes</h3>${q.vis.map((v,j)=>v.e!=="programada"?"":`<div class="q-vis"><span><b>${fDia(fD(v.f))}</b> a las ${v.h}</span><button class="btn" type="button" data-qres="${j}">Registrar resultado</button></div>`).join("")}</div>`:""}
+   ${q.rec.length?`<div class="q-sec"><h3>Recordatorios</h3>${q.rec.map((x,j)=>`<label class="im-chk q-rec ${!x.ok&&diasHasta(x.f)<0?"venc":""}"><input type="checkbox" data-qrec="${j}" ${x.ok?"checked":""}> <span>${fDia(fD(x.f))} · ${escR(x.x)}</span></label>`).join("")}</div>`:""}
+   <div class="q-sec"><h3>Historial de contactos</h3>${tl.length?`<ol class="q-tl">${tl.map(x=>`<li><span class="k-s">${fDia(fD(x.f))}</span><b>${x.t}</b>${x.x?`<p>${escR(x.x)}</p>`:""}</li>`).join("")}</ol>`:`<p class="k-s">Sin actuaciones todavía.</p>`}</div>`;
+  $("f-qEst").onchange=e=>{cambiarEstQ(q,e.target.value)};
+  el.querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>({contacto:formContacto,visita:formVisita,rec:formRec,op:formOperacion,perdida:formPerdida,editar:x=>formConsulta(x),anon:anonimizar})[b.dataset.qa](q));
+  el.querySelectorAll("[data-qres]").forEach(b=>b.onclick=()=>formResultado(q,+b.dataset.qres));
+  el.querySelectorAll("[data-qrec]").forEach(c=>c.onchange=()=>{q.rec[+c.dataset.qrec].ok=c.checked;guardarCRM();pintarCRM()});
+}
+function cambiarEstQ(q,e){if(e==="cerrada"&&!q.op){formOperacion(q);pintarDetQ();return}if(e==="perdida"&&q.est!=="perdida"){formPerdida(q);pintarDetQ();return}q.est=e;guardarCRM();pintarCRM();toast("Estado actualizado")}
+const avanza=(q,e)=>{if(q.est!=="perdida"&&q.est!=="cerrada"&&ORD_EST[e]>ORD_EST[q.est])q.est=e};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-qsel]");if(b){QS.sel=b.dataset.qsel;pintarCRM();if(innerWidth<900)$("qDet").scrollIntoView({behavior:"smooth"})}});
+document.querySelector('[data-seg="qFil"]').addEventListener("click",e=>{const b=e.target.closest("button");if(b){QS.fil=b.dataset.v;QS.sel=null;pintarCRM()}});
+$("qBus").oninput=e=>{QS.txt=e.target.value;pintarCRM()};
+$("qNueva").onclick=()=>formConsulta(null);
+
+function formConsulta(q,inmPre){
+  const nuevo=!q,opts=INM.filter(r=>!esTercero(r)).map(r=>[r.id,`${r.id} · ${tituloInm(r)} · ${eur(val(r,"precio"))}`]);
+  abrirDlg(`<form id="fmQ" novalidate><div class="dp-h"><div><h2>${nuevo?"Nueva consulta":"Editar "+q.id}</h2><p class="k-s">Cliente, inmueble, canal y necesidad quedan unidos. Luego no hay que volver a escribirlos.</p></div><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div><div class="fm-g">
+    ${campo("cli","Nombre del cliente",inpx("cli",q?q.cli.n:"",'maxlength="60" autocomplete="off"'),"",true)}
+    ${campo("tel","Teléfono",inpx("tel",q?q.cli.tel:"",'type="tel" maxlength="20" autocomplete="off"'))}
+    ${campo("email","Correo",inpx("email",q?q.cli.email:"",'type="email" maxlength="80" autocomplete="off"'))}
+    <div class="fm-c full"><label class="im-chk"><input type="checkbox" name="consent" ${!q||q.cli.consent?"checked":""}> El cliente ha aceptado que guardemos sus datos para gestionar su consulta</label><span class="fm-err" id="e-consent" role="alert"></span></div>
+    ${campo("inm","Inmueble",selx("inm",[["","Elige…"],...opts],q?q.inm:inmPre),"",true)}
+    ${campo("canal","Canal de captación",selx("canal",CRM_CAN,q?q.canal:(inmPre?"Portal de Cierzo Hogar":CRM_CAN[0])))}
+    ${campo("f","Fecha",inpx("f",q?q.f:hoyISO(),'type="date" max="'+hoyISO()+'"'))}
+    ${campo("pres","Presupuesto del cliente (€)",inpx("pres",q?q.pres:"",'type="number" min="0" step="10"'),"Al mes si busca alquiler")}
+    ${campo("nec","Qué necesita",`<textarea id="f-nec" name="nec" rows="2" maxlength="300">${escR(q?q.nec:"")}</textarea>`,"",true)}
+    ${nuevo?campo("acc","Primera actuación (opcional)",`<div class="fm-2">${selx("accT",Object.entries(CRM_ACC),"llamada")}<input name="accX" maxlength="200" placeholder="Qué se habló"></div>`,"",true):""}
+   </div><div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">${nuevo?"Registrar consulta":"Guardar"}</button></div></form>`,700);
+  const f=$("fmQ");
+  f.onsubmit=e=>{e.preventDefault();const d={n:f.cli.value.trim(),tel:f.tel.value.trim(),email:f.email.value.trim(),consent:f.consent.checked,inm:f.inm.value,canal:f.canal.value,f:f.f.value,pres:f.pres.value===""?null:+f.pres.value,nec:f.nec.value.trim()},E={};
+    if(d.n.length<2)E.cli="Escribe el nombre o una referencia del cliente.";
+    if(!telOk(d.tel))E.tel="Teléfono no válido.";if(!mailOk(d.email))E.email="Correo no válido.";
+    if(!d.consent)E.consent="Sin su consentimiento no podemos guardar la consulta con sus datos.";
+    if(!inmId(d.inm))E.inm="Elige el inmueble.";if(!d.f||d.f>hoyISO())E.f="La fecha no puede ser futura.";
+    if(d.pres!=null&&!(d.pres>=0&&d.pres<=5000000))E.pres="Importe no válido.";
+    if(!errores(f,E))return;
+    if(nuevo){let n=1;while(CRMQ.some(x=>x.id==="Q-"+String(n).padStart(3,"0")))n++;
+      const nq={id:"Q-"+String(n).padStart(3,"0"),sim:false,f:d.f,cli:{n:d.n,tel:d.tel,email:d.email,consent:true},inm:d.inm,canal:d.canal,nec:d.nec,pres:d.pres,est:"consulta",acc:[],vis:[],rec:[],op:null,motivo:""};
+      if(f.accX.value.trim()){nq.acc.push({f:d.f,t:f.accT.value,x:f.accX.value.trim()});nq.est="contactado"}
+      CRMQ.push(nq);QS.sel=nq.id;QS.fil="abiertas"}
+    else{Object.assign(q,{f:d.f,inm:d.inm,canal:d.canal,nec:d.nec,pres:d.pres});Object.assign(q.cli,{n:d.n,tel:d.tel,email:d.email,consent:true})}
+    guardarCRM();cerrarDlg();toast(nuevo?"Consulta registrada":"Consulta actualizada");
+    if(vista!=="crm"){cerrarInm();if($("ptFicha").classList.contains("on"))cerrarFichaPt();location.hash="#crm"}else pintarCRM()};
+}
+function formContacto(q){
+  abrirDlg(`<form id="fmC" novalidate><div class="dp-h"><h2>Registrar contacto · ${escR(q.cli.n)}</h2><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div><div class="fm-g">
+   ${campo("t","Tipo",selx("t",Object.entries(CRM_ACC),"llamada"))}${campo("f","Fecha",inpx("f",hoyISO(),'type="date" max="'+hoyISO()+'"'))}
+   ${campo("x","Resumen",`<textarea id="f-x" name="x" rows="3" maxlength="300"></textarea>`,"",true)}</div>
+   <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`,560);
+  $("fmC").onsubmit=e=>{e.preventDefault();const f=e.target,E={};if(f.x.value.trim().length<3)E.x="Resume qué se habló.";if(!f.f.value||f.f.value<q.f)E.f="No puede ser anterior a la consulta.";if(!errores(f,E))return;
+    q.acc.push({f:f.f.value,t:f.t.value,x:f.x.value.trim()});avanza(q,"contactado");guardarCRM();cerrarDlg();pintarCRM();toast("Contacto registrado")};
+}
+function formVisita(q){
+  abrirDlg(`<form id="fmV" novalidate><div class="dp-h"><h2>Programar visita · ${escR(q.inm)}</h2><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div><div class="fm-g">
+   ${campo("f","Día",inpx("f","",'type="date" min="'+hoyISO()+'"'))}${campo("h","Hora",inpx("h","18:00",'type="time" min="08:00" max="21:00"'))}
+   <div class="fm-c full"><label class="im-chk"><input type="checkbox" name="rec" checked> Crear un recordatorio para confirmar la visita el día anterior</label></div></div>
+   <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Programar</button></div></form>`,520);
+  $("fmV").onsubmit=e=>{e.preventDefault();const f=e.target,E={};if(!f.f.value||f.f.value<hoyISO())E.f="Elige un día a partir de hoy.";if(!/^\d\d:\d\d$/.test(f.h.value)||f.h.value<"08:00"||f.h.value>"21:00")E.h="Entre las 8:00 y las 21:00.";
+    const choque=CRMQ.some(x=>x.vis.some(v=>v.e==="programada"&&v.f===f.f.value&&v.h===f.h.value));if(choque)E.h="Ya hay otra visita a esa hora.";if(!errores(f,E))return;
+    q.vis.push({f:f.f.value,h:f.h.value,e:"programada",r:"",x:""});
+    if(f.rec.checked){const d=fD(f.f.value);d.setDate(d.getDate()-1);const s=d.toISOString().slice(0,10);q.rec.push({f:s<hoyISO()?hoyISO():s,x:`Confirmar la visita del ${fDia(fD(f.f.value))} a las ${f.h.value}`,ok:false})}
+    avanza(q,"visita");guardarCRM();cerrarDlg();pintarCRM();toast("Visita programada")};
+}
+function formResultado(q,j){
+  const v=q.vis[j];
+  abrirDlg(`<form id="fmR" novalidate><div class="dp-h"><h2>Resultado de la visita del ${fDia(fD(v.f))}</h2><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div><div class="fm-g">
+   ${campo("e","Qué pasó",selx("e",[["realizada","Se hizo la visita"],["cancelada","Se canceló"],["no acudió","El cliente no acudió"]],"realizada"))}
+   ${campo("r","Valoración del cliente",selx("r",["Le interesa","Duda","No le interesa"],"Le interesa"))}
+   ${campo("x","Notas",`<textarea id="f-x" name="x" rows="3" maxlength="300"></textarea>`,"",true)}</div>
+   <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Guardar resultado</button></div></form>`,560);
+  $("fmR").onsubmit=e=>{e.preventDefault();const f=e.target;Object.assign(v,{e:f.e.value,r:f.e.value==="realizada"?f.r.value:"",x:f.x.value.trim()});
+    if(f.e.value==="realizada"){avanza(q,"visitado");if(f.r.value==="Le interesa")avanza(q,"negociacion")}guardarCRM();cerrarDlg();pintarCRM();toast("Resultado guardado")};
+}
+function formRec(q){
+  abrirDlg(`<form id="fmRc" novalidate><div class="dp-h"><h2>Nuevo recordatorio</h2><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div><div class="fm-g">
+   ${campo("f","Día",inpx("f",hoyISO(),'type="date" min="'+hoyISO()+'"'))}${campo("x","Qué hay que hacer",inpx("x","",'maxlength="120"'),"",true)}</div>
+   <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`,520);
+  $("fmRc").onsubmit=e=>{e.preventDefault();const f=e.target,E={};if(!f.f.value||f.f.value<hoyISO())E.f="Elige hoy o un día posterior.";if(f.x.value.trim().length<3)E.x="Escribe la tarea.";if(!errores(f,E))return;
+    q.rec.push({f:f.f.value,x:f.x.value.trim(),ok:false});guardarCRM();cerrarDlg();pintarCRM();toast("Recordatorio creado")};
+}
+function formOperacion(q){
+  const r=qInm(q);if(!r){toast("El inmueble ya no está en el registro");return}
+  const op=val(r,"op"),pre=val(r,"precio"),hon=op==="venta"?Math.round(pre*.03):pre;
+  abrirDlg(`<form id="fmO" novalidate><div class="dp-h"><div><h2>Convertir en operación</h2><p class="k-s">${escR(q.cli.n)} · ${r.id} ${escR(tituloInm(r))}. Los datos del cliente y del inmueble ya están: solo faltan las cifras finales.</p></div><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div><div class="fm-g">
+   ${campo("f","Fecha de firma",inpx("f",hoyISO(),'type="date" max="'+hoyISO()+'"'))}
+   ${campo("precio",op==="venta"?"Precio de venta (€)":"Renta mensual firmada (€)",inpx("precio",pre,'type="number" min="1"'))}
+   ${campo("hon","Honorarios de Cierzo Hogar (€)",inpx("hon",hon,'type="number" min="0"'),op==="venta"?"Por defecto, el 3 % del precio":"Por defecto, una mensualidad. En vivienda habitual los paga el propietario (Ley 12/2023).")}
+   ${esSim(r)||qSim(q)?`<p class="fm-c full k-s">El inmueble o la consulta son de demostración: la operación se guarda como simulada y no se suma a las operaciones propias.</p>`:""}
+   </div><div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Cerrar la operación</button></div></form>`,600);
+  $("fmO").onsubmit=e=>{e.preventDefault();const f=e.target,E={};if(!f.f.value||f.f.value<q.f||f.f.value>hoyISO())E.f="Entre la fecha de la consulta y hoy.";if(!(+f.precio.value>0))E.precio="Indica el importe.";if(!(+f.hon.value>=0))E.hon="Indica los honorarios (0 si no hay).";if(!errores(f,E))return;
+    q.op={f:f.f.value,precio:+f.precio.value,hon:+f.hon.value,tipo:op};q.est="cerrada";
+    q.rec.forEach(x=>x.ok=true);guardarCRM();
+    setCampo(r,"estadoCom",op==="venta"?"Vendido":"Alquilado");if(r.src==="cartera"&&op==="alquiler"){r.o.firmado=true}
+    sincronizarAltas();cerrarDlg();pintarCRM();
+    const gi=val(r,"gestion")==="Alquiler con gestión integral"&&r.src!=="cartera"&&!val(r,"enCartera");
+    toast(gi?`Operación cerrada. ${r.id} tiene gestión integral: incorpóralo a la cartera desde su ficha`:"Operación cerrada y estado del inmueble actualizado")};
+}
+function formPerdida(q){
+  abrirDlg(`<form id="fmP" novalidate><div class="dp-h"><h2>Marcar como perdida</h2><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div><div class="fm-g">
+   ${campo("m","Motivo",selx("m",MOTIVOS,MOTIVOS[0]),"",true)}</div>
+   <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`,480);
+  $("fmP").onsubmit=e=>{e.preventDefault();q.est="perdida";q.motivo=e.target.m.value;q.fp=hoyISO();q.rec.forEach(x=>x.ok=true);guardarCRM();cerrarDlg();pintarCRM();toast("Consulta marcada como perdida")};
+}
+function anonimizar(q){
+  abrirDlg(`<div class="dp-h"><h2>Borrar datos personales</h2><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div>
+   <p>Se borran el nombre, el teléfono y el correo de <b>${escR(q.cli.n)}</b>. La consulta se queda como «Cliente anónimo» para no perder las estadísticas. No se puede deshacer.</p>
+   <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="button" id="anOk">Borrar sus datos</button></div>`,480);
+  $("anOk").onclick=()=>{q.cli={n:"Cliente anónimo "+q.id.slice(2),tel:"",email:"",consent:false};q.acc.forEach(a=>a.x="[Texto borrado al anonimizar]");guardarCRM();cerrarDlg();pintarCRM();toast("Datos personales borrados")};
+}
+
+/* ===== Informe de actividad comercial e inmuebles =====
+   Indicadores preparados para el CMI: se calculan, pero NO sustituyen ni aprueban
+   ningún objetivo del apartado 7. */
+const ICOM={sim:true};
+function datosComerciales(conSim){
+  const R=INM.filter(r=>!esTercero(r)&&(conSim||!esSim(r))),Qs=CRMQ.filter(q=>conSim||!qSim(q));
+  const vis=Qs.flatMap(q=>q.vis.filter(v=>v.e==="realizada").map(v=>({...v,q}))),ops=Qs.filter(q=>q.est==="cerrada"&&q.op);
+  const tCom=ops.map(q=>{const r=qInm(q);return r&&val(r,"alta")?Math.max(0,Math.round((fD(q.op.f)-fD(val(r,"alta")))/DIA)):null}).filter(x=>x!=null);
+  return {R,Qs,vis,ops,tCom};
+}
+function pintarInfComercial(){
+  const D=datosComerciales(ICOM.sim),{R,Qs,vis,ops,tCom}=D,hon=ops.reduce((t,q)=>t+q.op.hon,0);
+  const meses=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d.toISOString().slice(0,7)});
+  const porMes=k=>meses.map(m=>k(m));
+  const capt=porMes(m=>R.filter(r=>String(val(r,"alta")).startsWith(m)).length),cons=porMes(m=>Qs.filter(q=>q.f.startsWith(m)).length),visM=porMes(m=>vis.filter(v=>v.f.startsWith(m)).length),opsM=porMes(m=>ops.filter(q=>q.op.f.startsWith(m)).length);
+  const barrios={};R.forEach(r=>{const b=barrioDe(r);(barrios[b]=barrios[b]||{inm:0,alq:[],ven:[],q:0,v:0,o:0}).inm++;(val(r,"op")==="venta"?barrios[b].ven:barrios[b].alq).push(val(r,"precio"))});
+  Qs.forEach(q=>{const r=qInm(q);if(!r||!barrios[barrioDe(r)])return;const b=barrios[barrioDe(r)];b.q++;b.v+=q.vis.filter(v=>v.e==="realizada").length;if(q.est==="cerrada")b.o++});
+  const med=a=>a.length?a.reduce((t,v)=>t+v,0)/a.length:null;
+  const KPI=[["Inmuebles captados",R.filter(r=>val(r,"origen")!=="sim"||ICOM.sim).length,"Nº de fichas propias en el registro","P1 Captar inmuebles en exclusiva"],
+    ["Consultas recibidas",Qs.length,"Nº de consultas registradas en el CRM","C4 Reconocimiento de marca (sin ficha)"],
+    ["Ratio visita / consulta",Qs.length?num(Qs.filter(q=>q.vis.some(v=>v.e==="realizada")).length/Qs.length*100,0)+" %":"—","Consultas con al menos una visita ÷ consultas","P5 Calidad de la comercialización (sin ficha)"],
+    ["Conversión comercial",Qs.length?num(ops.length/Qs.length*100,0)+" %":"—","Operaciones cerradas ÷ consultas","F1 Ingresos por comisiones"],
+    ["Tiempo medio de comercialización",tCom.length?num(med(tCom),0)+" días":"—","Días desde la incorporación del inmueble hasta la firma","P2 Reducir el tiempo de cierre"],
+    ["Honorarios de las operaciones",eur(hon),"Suma de honorarios de las operaciones cerradas","F1 Ingresos por comisiones"]];
+  const chs=CRM_CAN.map(c=>{const a=Qs.filter(q=>q.canal===c);return {c,n:a.length,v:a.filter(q=>q.vis.some(v=>v.e==="realizada")).length,o:a.filter(q=>q.est==="cerrada").length}}).filter(x=>x.n);
+  const nS=CRMQ.filter(qSim).length,nP=CRMQ.length-nS;
+  $("infHoja").innerHTML=`<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h1>Informe de actividad comercial</h1><p class="inf-meta">Cierzo Hogar · inmuebles, consultas, visitas y operaciones · generado el ${fLarga(new Date())}</p></div></div>
+   <p class="inf-borrador"><b>${ICOM.sim?"Incluye datos de demostración.":"Solo datos propios."}</b> ${nP} consultas propias y ${nS} de demostración en este navegador. ${ICOM.sim?"Desmarca «Incluir datos simulados» para ver solo la actividad real.":""}</p>
+   <h2>1. Resumen</h2><div class="tw"><table><tbody>${[["Inmuebles en el registro (sin terceros)",R.length],["Consultas recibidas",Qs.length],["Visitas realizadas",vis.length],["Operaciones cerradas",ops.length],["Conversión de consulta a operación",Qs.length?num(ops.length/Qs.length*100,1)+" %":"—"],["Honorarios generados",eur(hon)]].map(([k,v])=>`<tr><td>${k}</td><td><b>${v}</b></td></tr>`).join("")}</tbody></table></div>
+   <h2>2. Evolución de los últimos seis meses</h2><div class="tw"><table><thead><tr><th></th>${meses.map(m=>`<th>${MESC[+m.slice(5)-1]} ${m.slice(2,4)}</th>`).join("")}</tr></thead><tbody>${[["Inmuebles captados",capt],["Consultas",cons],["Visitas realizadas",visM],["Operaciones cerradas",opsM]].map(([k,a])=>`<tr><td>${k}</td>${a.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+   <h2>3. Conversión comercial</h2><p>De ${Qs.length} consultas, ${Qs.filter(q=>alcanceQ(q)>=1).length} llegaron a contactarse, ${Qs.filter(q=>alcanceQ(q)>=3).length} visitaron el inmueble y ${ops.length} acabaron en operación. ${(n=>n===1?"1 se perdió":n+" se perdieron")(Qs.filter(q=>q.est==="perdida").length)}${Qs.some(q=>q.est==="perdida")?`; el motivo más repetido es «${Object.entries(Qs.filter(q=>q.est==="perdida").reduce((o,q)=>(o[q.motivo]=(o[q.motivo]||0)+1,o),{})).sort((a,b)=>b[1]-a[1])[0][0].toLowerCase()}»`:""}.</p>
+   <h2>4. Actividad por barrios</h2><div class="tw"><table><thead><tr><th>Barrio</th><th>Inmuebles</th><th>Alquiler medio</th><th>Venta media</th><th>Consultas</th><th>Visitas</th><th>Operaciones</th></tr></thead><tbody>${Object.entries(barrios).sort((a,b)=>b[1].q-a[1].q||b[1].inm-a[1].inm).map(([b,x])=>`<tr><td>${escR(b)}</td><td>${x.inm}</td><td>${x.alq.length?eur(med(x.alq)):"—"}</td><td>${x.ven.length?eur(med(x.ven)):"—"}</td><td>${x.q}</td><td>${x.v}</td><td>${x.o}</td></tr>`).join("")}</tbody></table></div>
+   <h2>5. Tiempo de comercialización</h2><p>${tCom.length?`Las ${tCom.length} operaciones cerradas tardaron de media <b>${num(med(tCom),0)} días</b> desde que el inmueble entró en el registro (mínimo ${Math.min(...tCom)}, máximo ${Math.max(...tCom)}).`:"Todavía no hay operaciones cerradas para medirlo."} Siguen en comercialización ${R.filter(r=>["Publicado","Disponible","Reservado"].includes(val(r,"estadoCom"))).length} inmuebles.</p>
+   <h2>6. Rendimiento de los canales de captación</h2><div class="tw"><table><thead><tr><th>Canal</th><th>Consultas</th><th>Con visita</th><th>Cerradas</th><th>Conversión</th></tr></thead><tbody>${chs.sort((a,b)=>b.n-a.n).map(x=>`<tr><td>${escR(x.c)}</td><td>${x.n}</td><td>${x.v}</td><td>${x.o}</td><td>${num(x.o/x.n*100,0)} %</td></tr>`).join("")||`<tr><td colspan="5">Sin consultas.</td></tr>`}</tbody></table></div>
+   <h2>7. Indicadores preparados para el Cuadro de Mando Integral</h2><p>Se calculan con los datos del registro y del CRM. Todos están propuestos y sin aprobar: no sustituyen a los indicadores del apartado 7 ni se han incorporado al CMI.</p>
+   <div class="tw"><table><thead><tr><th>Indicador</th><th>Valor</th><th>Cálculo</th><th>Objetivo del mapa al que podría servir</th></tr></thead><tbody>${KPI.map(([n,v,c,o])=>`<tr><td><b>${n}</b></td><td>${v}</td><td>${c}</td><td>${o}</td></tr>`).join("")}</tbody></table></div>
+   <p class="inf-pie">Generado por Cierzo Hogar, versión ${VERSION.n}. Los anuncios de terceros no cuentan en ningún dato de este informe. Datos guardados en este navegador.</p>`;
+}
+const INF={tipo:"gestion"};
+function pintarInformes(){segOn("infTipo",INF.tipo);$("infSim").hidden=INF.tipo!=="comercial";$("infSimC").checked=ICOM.sim;if(INF.tipo==="gestion")pintarInforme();else pintarInfComercial()}
+document.querySelector('[data-seg="infTipo"]').addEventListener("click",e=>{const b=e.target.closest("button");if(b){INF.tipo=b.dataset.v;pintarInformes()}});
+$("infSimC").onchange=e=>{ICOM.sim=e.target.checked;pintarInfComercial()};
+
+/* ===== Mercado: comparar zonas, separando el origen de cada dato ===== */
+const CZ={cps:LS.get("ch-cz",["50009","50005","50015"])};
+const TIPO_DATO={of:["Oficial","definitivo"],po:["Portal inmobiliario","provisional"],es:["Estimación","neu"],si:["Simulado","simulado"]};
+function pintarCompZonas(){
+  const el=$("czBody");if(!el)return;
+  const Z=CZ.cps.map(zonaCp).filter(Boolean),dz=z=>MERC.distritos.find(d=>d.n===z.dist)||{};
+  const prop=z=>INM.filter(r=>!esTercero(r)&&val(r,"cp")===z.cp&&(r.src==="cartera"||enPortal(r.id)));
+  const F=[["Alquiler medio declarado","of","aeat",z=>eur(z.alq)+"/mes"],["Alquiler de los contratos nuevos","of","aeatn",z=>eur(z.alqN)+"/mes"],["Alquiler por m²","of","aeat",z=>num(z.m2alq,1)+" €/m²"],["Superficie media alquilada","of","aeat",z=>z.m2+" m²"],["Viviendas alquiladas","of","aeat",z=>num(z.viv)],["Valor de referencia catastral medio","of","aeat",z=>eur(z.vref)],
+    ["Precio de venta en anuncios (distrito)","po","idealistaV",z=>dz(z).iv?num(dz(z).iv)+" €/m²":"—"],["Variación anual venta (anuncios)","po","idealistaV",z=>dz(z).ivA!=null?(dz(z).ivA>0?"+":"")+num(dz(z).ivA,1)+" %":"—"],["Alquiler en anuncios (distrito)","po","idealistaA",z=>dz(z).ia?num(dz(z).ia,1)+" €/m²":"—"],["Variación anual alquiler (anuncios)","po","idealistaA",z=>dz(z).iaA!=null?(dz(z).iaA>0?"+":"")+num(dz(z).iaA,1)+" %":"—"],
+    ["Rentabilidad bruta del alquiler","es","aeat",z=>num(z.rent,1)+" %"],["Diferencia entre anuncio y contrato declarado","es","",z=>dz(z).ia?(()=>{const d=(dz(z).ia/z.m2alq-1)*100;return (d>0?"+":"")+num(d,0)+" %"})():"—"],
+    ["Oferta disponible de Cierzo Hogar","si","",z=>prop(z).length+" inmuebles"],["Superficie media de nuestra oferta","si","",z=>{const p=prop(z);return p.length?num(p.reduce((t,r)=>t+val(r,"m2"),0)/p.length,0)+" m²":"—"}],["Con ascensor","si","",z=>{const p=prop(z);return p.length?num(p.filter(r=>val(r,"ascensor")).length/p.length*100,0)+" %":"—"}]];
+  el.innerHTML=`<div class="cz-sel">${[0,1,2].map(i=>`<label>Zona ${i+1} <select data-cz="${i}"><option value="">—</option>${ZON.slice().sort((a,b)=>a.n.localeCompare(b.n,"es")).map(z=>`<option value="${z.cp}" ${CZ.cps[i]===z.cp?"selected":""}>${escR(z.n)} · ${z.cp}</option>`).join("")}</select></label>`).join("")}</div>
+   <div class="tw"><table class="md-t cz-t"><thead><tr><th>Dato</th><th>Origen</th>${Z.map(z=>`<th class="num">${escR(z.n)}<br><span class="k-s">${z.cp}${z.dist?" · "+escR(z.dist):""}</span></th>`).join("")}</tr></thead><tbody>${F.map(([n,t,s,f])=>`<tr><td>${n}${s&&MERC.fuentes[s]?`<br><span class="k-s">${escR(MERC.fuentes[s].corto)}</span>`:""}</td><td><span class="chip ${TIPO_DATO[t][1]}" style="cursor:default">${TIPO_DATO[t][0]}</span></td>${Z.map(z=>`<td class="num">${f(z)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+   <p class="nota">Oficial: Agencia Tributaria (IRPF 2024) y Catastro. Portal: precio medio de anuncio del distrito según Idealista (los portales no dan datos por código postal). Estimación: cálculo de la app con esos datos. Simulado: inmuebles de demostración del registro. Los portales y el AEAT no publican habitaciones ni tipología por zona, por eso esa comparación solo se hace con nuestra oferta.</p>`;
+  el.querySelectorAll("[data-cz]").forEach(s=>s.onchange=()=>{CZ.cps[+s.dataset.cz]=s.value;LS.set("ch-cz",CZ.cps);pintarCompZonas()});
+}
+
+/* ===== Portal: comparador de inmuebles ===== */
+let CMPP=LS.get(GK.cmp,[]).filter(id=>enPortal(id));
+function togCmp(id){const i=CMPP.indexOf(id);if(i>=0)CMPP.splice(i,1);else{if(CMPP.length>=3){toast("Puedes comparar hasta 3 inmuebles");return}CMPP.push(id)}LS.set(GK.cmp,CMPP);barraCmp();
+  document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{b.classList.toggle("on",CMPP.includes(id));b.setAttribute("aria-pressed",CMPP.includes(id))})}
+function barraCmp(){const b=$("ptCmpBar");if(!b)return;b.hidden=!CMPP.length||vista!=="portal";
+  b.innerHTML=`<span><b>${CMPP.length} ${CMPP.length===1?"inmueble":"inmuebles"} para comparar</b> ${CMPP.map(id=>`<span class="cmp-t">${id}<button type="button" data-cmp="${id}" aria-label="Quitar ${id}">×</button></span>`).join("")}</span><span><button class="btn" type="button" id="cmpVaciar">Vaciar</button><button class="btn pri" type="button" id="cmpVer" ${CMPP.length<2?"disabled":""}>Comparar</button></span>`;
+  $("cmpVaciar").onclick=()=>{CMPP=[];LS.set(GK.cmp,CMPP);barraCmp();if(vista==="portal")pintarPortal()};$("cmpVer").onclick=verCmp}
+function verCmp(){
+  const L=CMPP.map(id=>OFSIM.ofertas.find(o=>o.id===id)).filter(Boolean),minP=Math.min(...L.map(o=>o.pm2||1e9));
+  const filas=[["Precio",o=>eur(o.precio)+(o.op==="venta"?"":"/mes")],["Precio por m²",o=>o.pm2?`${num(o.pm2,o.op==="venta"?0:1)} €/m²${o.pm2===minP&&L.length>1?" · el más bajo":""}`:"—"],["Frente a su distrito",o=>{const r=refDistrito(o),d=o.pm2&&r.v?(o.pm2/r.v-1)*100:null;return d==null?"—":(d>0?"+":"")+num(d,0)+" %"}],
+    ["Superficie",o=>o.m2+" m²"],["Habitaciones",o=>o.hab||"Estudio"],["Baños",o=>o.banos],["Planta",o=>o.planta],["Ascensor",o=>o.ascensor?"Sí":"No"],["Exterior",o=>o.exterior?"Sí":"No"],["Estado",o=>o.estado],["Barrio",o=>o.barrio],["Características",o=>o.caract.join(", ")],["Origen",o=>o.sim?"Demostración":"Cierzo Hogar"]];
+  abrirDlg(`<div class="dp-h"><h2>Comparación de inmuebles</h2><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div>
+   <div class="tw"><table class="md-t cmp-t"><thead><tr><th></th>${L.map(o=>`<th><div class="cmp-f ${bib()[fotosDe(o)[0]]&&bib()[fotosDe(o)[0]].tipo==="collage"?"es-collage":""}">${fotosDe(o)[0]?imgTag(fotosDe(o)[0]):""}</div><button type="button" class="lnk" data-ficha="${o.id}" data-gmcerrar>${escR(tituloAn(o))}</button></th>`).join("")}</tr></thead>
+   <tbody>${filas.map(([n,f])=>`<tr><td><b>${n}</b></td>${L.map(o=>`<td>${escR(String(f(o)))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`,960);
+}
+
+/* ===== Biblioteca: estancias, procedencia, derechos y asignación ===== */
+const BF={est:"",inm:""};
+function usoImg(id){const m=LS.get("ch-portal-fotos",{});return INM.filter(r=>(m[r.id]||r.o.fotos||[]).includes(id)).map(r=>r.id)}
+function pintarBibliotecaG(){
+  const B=bib(),todos=Object.keys(B);$("ptBibN").textContent=` · ${todos.length} imágenes`;
+  if(!$("ptBibD").open)return;
+  const ids=todos.filter(id=>(!BF.est||imgMeta(id).est.includes(BF.est))&&(!BF.inm||(BF.inm==="-"?!usoImg(id).length:usoImg(id).includes(BF.inm))));
+  const destinos=INM.filter(r=>!esTercero(r));
+  $("ptBib").innerHTML=`<p class="k-s">Cada archivo es una sola imagen, también los collages: se enseñan enteros y nunca se recortan ni se dividen. Pulsa una imagen para verla en su formato original. Las fotos subidas solo se guardan en este navegador.</p>
+   <div class="bib-fil"><label>Estancia ${selx("bfE",[["","Todas"],...ESTANCIAS],BF.est)}</label><label>Inmueble ${selx("bfI",[["","Todos"],["-","Sin asignar"],...destinos.map(r=>[r.id,r.id])],BF.inm)}</label><span class="k-s">${ids.length} de ${todos.length}</span></div>
+   <div class="pt-bg">${ids.map(id=>{const f=B[id],u=usoImg(id),m=imgMeta(id);return `<figure class="${f.tipo==="collage"?"es-collage":""}"><button type="button" class="pt-bimg" data-lb="${id}" aria-label="Ver ${escR(f.n||id)} en formato original">${imgTag(id,'loading="lazy"')}</button>
+     <figcaption><b>${escR(f.n||id)}</b><span class="bib-tags">${m.est.map(e=>`<span>${escR(e)}</span>`).join("")}</span>
+     <span class="k-s">${f.tipo==="collage"?"Collage · ":""}${f.w?f.w+"×"+f.h+" px · ":""}${u.length?"En "+u.map(x=>`<a href="#portal" data-inm="${x}">${x}</a>`).join(", "):"Sin asignar"}</span>
+     <span class="k-s">${escR(m.proc)} · ${escR(m.der)}</span>
+     <span class="bib-acc"><button type="button" class="lnk" data-bed="${id}">Etiquetas y derechos</button>
+      <select data-basig="${id}" aria-label="Asignar a un inmueble"><option value="">Asignar a…</option>${destinos.filter(r=>!u.includes(r.id)).map(r=>`<option value="${r.id}">${r.id}</option>`).join("")}</select>
+      <label class="lnk">Sustituir<input type="file" accept="image/*" data-bsus="${id}" hidden></label>${LS.get("ch-portal-subidas",{})[id]&&BIB0[id]?`<button type="button" class="lnk" data-brest="${id}">Restaurar original</button>`:""}
+      ${f.subida&&!BIB0[id]?`<button type="button" class="lnk" data-borrar="${id}">Borrar</button>`:""}</span></figcaption></figure>`}).join("")}</div>
+   <label class="btn pf-up">Subir una foto a la biblioteca<input type="file" accept="image/*" id="ptBibUp" hidden></label>`;
+  const P=$("ptBib");
+  $("f-bfE").onchange=e=>{BF.est=e.target.value;pintarBibliotecaG()};$("f-bfI").onchange=e=>{BF.inm=e.target.value;pintarBibliotecaG()};
+  P.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>abrirLb(b.dataset.lb));
+  P.querySelectorAll("[data-basig]").forEach(s=>s.onchange=()=>{const r=inmId(s.value);if(!r)return;const l=fotosInm(r);fijarFotos(r.id,[...l,s.dataset.basig]);histAdd(r.id,"fotos",l.length+" fotos",(l.length+1)+" fotos");toast(`Imagen asignada a ${r.id}`);pintarBibliotecaG();refrescarPortal()});
+  P.querySelectorAll("[data-bed]").forEach(b=>b.onclick=()=>editarImg(b.dataset.bed));
+  P.querySelectorAll("[data-bsus]").forEach(i=>i.onchange=()=>{const file=i.files[0];if(!file)return;subirFoto(file,nid=>{const sub=LS.get("ch-portal-subidas",{}),x=sub[nid];delete sub[nid];x.n=(B[i.dataset.bsus].n||"Imagen")+" (sustituida)";sub[i.dataset.bsus]=x;
+    if(!guardar("ch-portal-subidas",sub))return;const m=imgMeta(i.dataset.bsus);setImgMeta(i.dataset.bsus,{...m,proc:"Subida desde este navegador",der:"Sin confirmar"});toast("Imagen sustituida en todos los inmuebles que la usan");pintarBibliotecaG();refrescarPortal()})});
+  P.querySelectorAll("[data-brest]").forEach(b=>b.onclick=()=>{const sub=LS.get("ch-portal-subidas",{});delete sub[b.dataset.brest];guardar("ch-portal-subidas",sub);const all=LS.get(GK.img,{});delete all[b.dataset.brest];guardar(GK.img,all);toast("Imagen original restaurada");pintarBibliotecaG();refrescarPortal()});
+  P.querySelectorAll("[data-borrar]").forEach(b=>b.onclick=()=>{const id=b.dataset.borrar,u=usoImg(id);const m=LS.get("ch-portal-fotos",{});u.forEach(x=>{const r=inmId(x);fijarFotos(x,fotosInm(r).filter(y=>y!==id))});
+    const sub=LS.get("ch-portal-subidas",{});delete sub[id];guardar("ch-portal-subidas",sub);toast(u.length?`Foto borrada y quitada de ${u.join(", ")}`:"Foto borrada");pintarBibliotecaG();refrescarPortal()});
+  $("ptBibUp").onchange=e=>{const f=e.target.files[0];if(f)subirFoto(f,()=>pintarBibliotecaG())};
+}
+function editarImg(id){
+  const m=imgMeta(id),f=bib()[id];
+  abrirDlg(`<form id="fmImg" novalidate><div class="dp-h"><div><h2>Etiquetas y derechos</h2><p class="k-s">${escR(f.n||id)}</p></div><button class="x" type="button" data-gmcerrar aria-label="Cerrar">×</button></div>
+   <div class="fm-g"><div class="fm-c full"><label>Estancias que aparecen</label><div class="fm-chk">${ESTANCIAS.map(e=>`<label><input type="checkbox" name="est" value="${e}" ${m.est.includes(e)?"checked":""}> ${e}</label>`).join("")}</div><span class="fm-err" id="e-est" role="alert"></span></div>
+   ${campo("proc","Procedencia",inpx("proc",m.proc,'maxlength="120"'),"Quién hizo la foto o de dónde sale",true)}
+   ${campo("der","Derechos de uso",selx("der",DERECHOS,m.der),"Antes de publicar fuera de la demo, todas deben tener derechos confirmados.",true)}</div>
+   <div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`,560);
+  $("fmImg").onsubmit=e=>{e.preventDefault();const F=e.target,est=[...F.querySelectorAll("[name=est]:checked")].map(x=>x.value),E={};if(!est.length)E.est="Marca al menos una.";if(F.proc.value.trim().length<3)E.proc="Indica la procedencia.";if(!errores(F,E))return;
+    setImgMeta(id,{est,proc:F.proc.value.trim(),der:F.der.value});cerrarDlg();pintarBibliotecaG();toast("Etiquetas guardadas")};
+}
+
+/* ===== Arquitectura: lo que falta para un uso real (se muestra en «Estado de los datos») ===== */
+function arqHTML(){
+  const usado=(()=>{let t=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("ch-"))t+=(localStorage.getItem(k)||"").length}}catch(e){}return t})();
+  return `<h3 style="font-size:14px;margin:18px 0 6px">Dónde se guardan los datos ahora</h3><p style="font-size:13.5px;margin:0">Inmuebles, consultas, fotos subidas, etiquetas e historial se guardan en el almacenamiento de este navegador (${num(usado/1024,0)} KB usados de unos 5.000 KB). Otra persona u otro ordenador no los ve. Desde «Inmuebles» se puede descargar una copia de seguridad y restaurarla.</p>
+   <h3 style="font-size:14px;margin:18px 0 6px">Qué hace falta para usarla de verdad</h3><p style="font-size:13.5px;margin:0 0 6px">Nada de esto está conectado. Son los requisitos para el paso siguiente:</p>
+   <div class="tw"><table class="est-t"><thead><tr><th>Necesidad</th><th>Qué hace falta</th><th>Estado</th></tr></thead><tbody>${[
+    ["Datos compartidos por todo el equipo","Base de datos en un servidor (por ejemplo PostgreSQL) con tablas de inmuebles, propietarios, clientes, consultas, visitas, operaciones e historial, y una API propia","No conectado"],
+    ["Fotos y documentos","Almacenamiento de archivos privado (por ejemplo, un bucket S3 o similar) con copias de seguridad","No conectado"],
+    ["Usuarios y permisos","Inicio de sesión y roles: dirección, comercial, administración. Cada cambio del historial firmado por su autor","No conectado"],
+    ["Copias de seguridad","Copia automática diaria del servidor. Ahora solo existe la copia manual en un archivo","Manual"],
+    ["Protección de datos","Registro de actividades de tratamiento, cláusula informativa para clientes y propietarios, plazo de conservación y borrado. La app ya pide consentimiento y permite borrar los datos de un cliente","Parcial"],
+    ["Anuncios reales de Idealista","Credenciales de la API oficial guardadas como secretos del servidor (IDEALISTA_API_KEY y IDEALISTA_API_SECRET), nunca en el código","Sin credenciales"],
+    ["Avisos fuera de la app","Servicio de correo o notificaciones para recordatorios y visitas","No conectado"]].map(([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+document.addEventListener("click",e=>{const c=e.target.closest("[data-cmp]");if(c){e.preventDefault();togCmp(c.dataset.cmp)}});
+
+/* =========================================================
    16. NAVEGACIÓN, SIDEBAR Y SEGMENTOS
    ========================================================= */
-const VISTAS={dashboard:"Dashboard ejecutivo",presupuesto:"Control presupuestario",tesoreria:"Tesorería",radar:"Radar de vencimientos",simulador:"Simulador",mercado:"Inteligencia Zaragoza",cartera:"Cartera y rentabilidad",portal:"Portal inmobiliario",comercial:"Comercial y jóvenes",dafo:"DAFO y CAME",cmi:"Cuadro de mando integral",mapa:"Mapa estratégico",decisiones:"Decisiones de gestión",informes:"Informes"};
-const GRUPO={dashboard:"General",presupuesto:"General",tesoreria:"General",radar:"General",simulador:"General",modelo:"Estrategia",mercado:"Mercado y negocio",cartera:"Mercado y negocio",portal:"Mercado y negocio",comercial:"Mercado y negocio",dafo:"Estrategia",cmi:"Estrategia",mapa:"Estrategia",decisiones:"Estrategia",informes:"Información"};
+const VISTAS={inmuebles:"Inmuebles",crm:"Consultas y visitas",dashboard:"Dashboard ejecutivo",presupuesto:"Control presupuestario",tesoreria:"Tesorería",radar:"Radar de vencimientos",simulador:"Simulador",mercado:"Inteligencia Zaragoza",cartera:"Cartera y rentabilidad",portal:"Portal inmobiliario",comercial:"Comercial y jóvenes",dafo:"DAFO y CAME",cmi:"Cuadro de mando integral",mapa:"Mapa estratégico",decisiones:"Decisiones de gestión",informes:"Informes"};
+const GRUPO={inmuebles:"Mercado y negocio",crm:"Mercado y negocio",dashboard:"General",presupuesto:"General",tesoreria:"General",radar:"General",simulador:"General",modelo:"Estrategia",mercado:"Mercado y negocio",cartera:"Mercado y negocio",portal:"Mercado y negocio",comercial:"Mercado y negocio",dafo:"Estrategia",cmi:"Estrategia",mapa:"Estrategia",decisiones:"Estrategia",informes:"Información"};
 function segOn(name,v){document.querySelectorAll(`[data-seg="${name}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 document.querySelectorAll("[data-seg]").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
   const n=sg.dataset.seg;UI[n]=b.dataset.v;segOn(n,b.dataset.v);
   if(n==="dbSerie")pintarDashboard();else if(n.startsWith("pb"))pintarPresupuesto();else if(n==="cmiEst")pintarCMI();else if(n==="decNiv")pintarDecisiones();else if(n==="mdTab"){MOD.tab=b.dataset.v;pintarModelo()}else if(n==="mkOp"){MK.op=b.dataset.v;MK.met=MK.op==="comp"?"vref":"alq";pintarMercado()}else if(n==="cmServ"){KBS.serv=b.dataset.v;pintarKanban()}else if(n==="crOp"){CR.op=b.dataset.v;pintarCartera()}else if(n==="rdFuente"){RD.fuente=b.dataset.v;RD.off=0;RD.sim={est:{},chk:{}};RD.sel=null;RD.modo="lista";RD.cats=new Set(RD_CK);pintarRadar()}}));
-function pintarVista(v){({dashboard:pintarDashboard,presupuesto:pintarPresupuesto,tesoreria:()=>{pintarTesoreria();pintarTesRadar()},radar:pintarRadar,modelo:pintarModelo,mercado:pintarMercado,cartera:pintarCartera,portal:()=>pintarPortal(),comercial:pintarComercial,simulador:()=>pintarSim(false),dafo:()=>pintarDafo(),cmi:pintarCMI,mapa:()=>pintarMapa(),decisiones:pintarDecisiones,informes:pintarInforme})[v]()}
+function pintarVista(v){({dashboard:pintarDashboard,presupuesto:pintarPresupuesto,tesoreria:()=>{pintarTesoreria();pintarTesRadar()},radar:pintarRadar,modelo:pintarModelo,inmuebles:()=>{filtrosInm();pintarInmuebles()},crm:pintarCRM,mercado:()=>{pintarMercado();pintarCompZonas()},cartera:pintarCartera,portal:()=>pintarPortal(),comercial:pintarComercial,simulador:()=>pintarSim(false),dafo:()=>pintarDafo(),cmi:pintarCMI,mapa:()=>pintarMapa(),decisiones:pintarDecisiones,informes:pintarInformes})[v]();barraCmp()}
 function pintarTodo(){pintarDecisiones();rdAvisos();bannerModelo();pintarVista(vista)}
 function ir(){
   const h=(location.hash||"#dashboard").slice(1);
