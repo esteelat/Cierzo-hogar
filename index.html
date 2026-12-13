@@ -2154,7 +2154,7 @@ body.pf-abierta{overflow:hidden}
       <section class="vista" id="v-comercial">
         <div class="ph"><div><h2 class="ph-t">De cada contacto a la firma</h2><p>Embudo comercial, canales y captación de propietarios con datos simulados, y un simulador de alquiler para los clientes jóvenes.</p><div class="chips" data-chips="comercial"></div></div></div>
         <div class="kstrip" id="cmK"></div>
-        <div class="panel mb"><div class="panel-h"><div><h2>Pipeline comercial</h2><p>Operaciones abiertas por etapa. Contactos simulados y anónimos.</p></div><div class="seg" data-seg="cmServ"><button data-v="todos" class="on">Todos</button><button data-v="Alquiler">Alquiler</button><button data-v="Compraventa">Compraventa</button></div></div><div class="kb" id="cmKb"></div></div>
+        <div class="panel mb"><div class="panel-h"><div><h2>Pipeline comercial</h2><p>Histórico simulado y anónimo hasta el mes elegido. El seguimiento de cada consulta está en <a href="#crm">Consultas y visitas</a>.</p></div><div class="seg" data-seg="cmServ"><button data-v="todos" class="on">Todos</button><button data-v="Alquiler">Alquiler</button><button data-v="Compraventa">Compraventa</button></div></div><div class="kb" id="cmKb"></div></div>
         <div class="g2"><div class="panel"><div class="panel-h"><div><h2>Embudo comercial</h2><p>Cuántos contactos llegan a cada etapa</p></div></div><div id="cmEmb"></div></div>
           <div class="panel"><div class="panel-h"><div><h2>Motivos de pérdida</h2><p>Operaciones que no siguieron adelante</p></div></div><div id="cmMot"></div></div></div>
         <div class="panel mb"><div class="panel-h"><div><h2>Canales de captación</h2><p>Qué canal trae más contactos, visitas y operaciones cerradas</p></div></div><div class="tw" id="cmCan"></div></div>
@@ -2243,7 +2243,7 @@ const FUENTES={
   mercado:{nivel:"B",n:"Datos públicos de mercado",estado:"definitivo",apartado:"AEAT (2024), Colegio de Registradores e Idealista vía Cátedra Unizar (2T 2026), padrón",uso:"Inteligencia Zaragoza, cartera, oportunidades",pendiente:"Copia fija del 29 de noviembre de 2026. La actualización automática necesita alojar la app en GitHub."},
   registro:{nivel:"A",n:"Registro de inmuebles y consultas",estado:"simulado",apartado:"Inmuebles y consultas de demostración, más las altas hechas en este navegador",uso:"Inmuebles, portal, cartera, consultas e informe comercial",pendiente:"Los inmuebles y consultas de demostración están marcados. Lo que se dé de alta se guarda en este navegador hasta que haya un servidor."},
   cartera:{nivel:"A",n:"Cartera de inmuebles",estado:"simulado",apartado:"Muestra simulada para la demostración",uso:"Cartera y rentabilidad, simulador de alquiler",pendiente:"Sustituir por los inmuebles reales cuando la empresa los tenga."},
-  comercial:{nivel:"A",n:"Actividad comercial",estado:"simulado",apartado:"Contactos simulados, coherentes con las operaciones del presupuesto",uso:"Embudo, canales y captación",pendiente:"Registrar los contactos reales en el CRM."},
+  comercial:{nivel:"A",n:"Actividad comercial",estado:"simulado",apartado:"Contactos simulados: las operaciones cerradas coinciden mes a mes con los resultados simulados",uso:"Embudo, canales y captación",pendiente:"Registrar los contactos reales en el CRM."},
   supuestos:{nivel:"B",n:"Supuestos del simulador",estado:"simulado",apartado:"Propuesta de la app",uso:"Simulador de decisiones",pendiente:"Efecto del marketing y de las contrataciones; revisar con el grupo si se mantienen."}
 };
 const chip=k=>`<button type="button" class="chip ${FUENTES[k].estado}" data-fuente="${k}" title="Nivel ${FUENTES[k].nivel} (${NIVELES[FUENTES[k].nivel].n.toLowerCase()}). ${FUENTES[k].n}: ${ESTADOS[FUENTES[k].estado].d}"><span class="nv nv-${FUENTES[k].nivel}">${FUENTES[k].nivel}</span>${FUENTES[k].n.split(",")[0].split(" y ")[0]} · ${ESTADOS[FUENTES[k].estado].n.toLowerCase()}</button>`;
@@ -3721,7 +3721,7 @@ function senales(){
   const pa=MERC.ciudad.filter(c=>c.ind==="Precio ofertado en alquiler").slice(-1)[0];
   s.push({t:"El alquiler anunciado sube más rápido que el registrado",d:`Los anuncios piden ${num(pa.valor,1)} €/m² (${pa.periodo}, +${num(pa.varAnual,1)} % en un año), frente a ${num(MUN.m2alq,1)} €/m² de media en los contratos declarados de 2024. Son datos de fechas y fuentes distintas: la comparación es orientativa.`,src:pa.fuente,fecha:f,imp:"Medio",conf:"Media: compara anuncios con contratos",acc:"Usar el simulador de alquiler para jóvenes para explicar a los clientes qué renta pueden asumir.",tipo:"Cambio de mercado"});
   const cv=MERC.ciudad.filter(c=>c.ind==="Compraventas de vivienda en el trimestre").slice(-1)[0],pr=MERC.ciudad.filter(c=>c.ind==="Precio registral de la vivienda").slice(-1)[0];
-  s.push({t:"Menos compraventas pero precios más altos",d:`En el ${cv.periodo} se inscribieron ${num(cv.valor)} compraventas en Zaragoza (${num(cv.varAnual,1)} % en un año) mientras el precio registral subió un ${num(pr.varAnual,1)} %, hasta ${num(pr.valor)} €/m².`,src:cv.fuente,fecha:f,imp:"Medio",conf:"Alta: Colegio de Registradores",acc:"Revisar la previsión de 13 compraventas del presupuesto y reforzar la línea de alquiler.",tipo:"Cambio de mercado"});
+  s.push({t:"Menos compraventas pero precios más altos",d:`En el ${cv.periodo} se inscribieron ${num(cv.valor)} compraventas en Zaragoza (${num(cv.varAnual,1)} % en un año) mientras el precio registral subió un ${num(pr.varAnual,1)} %, hasta ${num(pr.valor)} €/m².`,src:cv.fuente,fecha:f,imp:"Medio",conf:"Alta: Colegio de Registradores",acc:"Revisar la previsión de 12 compraventas del presupuesto y reforzar la línea de alquiler.",tipo:"Cambio de mercado"});
   if(typeof CART!=="undefined"){const caros=CART.filter(c=>c.op!=="Venta"&&c.estadoCom==="Disponible").map(c=>{const z=ZON.find(x=>x.cp===c.cp);return {c,z,d:(c.precio/c.m2/(z.alqN/z.m2N)-1)*100}}).filter(x=>x.d>=20).sort((a,b)=>b.c.dias-a.c.dias);
     if(caros.length)s.push({t:"Pisos disponibles por encima de los contratos nuevos de su zona",d:caros.map(x=>`${x.c.id} en ${x.z.n}: +${num(x.d,0)} % por m², ${x.c.dias} días publicado`).join("; ")+".",src:"aeatn",fecha:f,imp:caros.some(x=>x.c.dias>45)?"Alto":"Medio",conf:"Baja: los inmuebles son simulados",acc:"Revisar el precio con cada propietario o reforzar la difusión, empezando por el que más tiempo lleva publicado.",tipo:"Cartera"})}
   return s;
@@ -3785,7 +3785,7 @@ const CART=JSON.parse($("datos-cartera").textContent).inmuebles;
 const IMG=JSON.parse($("datos-img").textContent); // imágenes generadas con IA (Canva), no son los pisos reales
 const fotoDe=c=>IMG[["salon","dormitorio","cocina"][CART.indexOf(c)%3]];
 const PREC_REG=MERC.ciudad.filter(c=>c.ind==="Precio registral de la vivienda").slice(-1)[0].valor; // €/m², toda la ciudad
-const CUOTA_GI=PRECIO.gest; // 75 €/mes, presupuesto de tesorería
+const CUOTA_GI=PRECIO.gest; // 80 €/mes, presupuesto de tesorería
 const IDX_F={ubic:"Ubicación",precio:"Competitividad del precio",estado:"Estado",caract:"Características",demanda:"Demanda de la zona",joven:"Adecuación a jóvenes",rent:"Rentabilidad potencial"};
 const IDX_DEF={ubic:15,precio:20,estado:15,caract:10,demanda:15,joven:15,rent:10};
 const CR={sel:CART[0].id,orden:"indice",op:"todas",pesos:{...IDX_DEF,...LS.get("ch-indice-pesos",{})},comp:LS.get("ch-comparables",[])};
@@ -4188,9 +4188,9 @@ $("crForm").url.oninput=e=>{const f=$("crForm").fuente;if(/idealista\.com/i.test
 /* =========================================================
    20. FASE 3 (parcial) · GESTIÓN COMERCIAL Y SIMULADOR PARA JÓVENES
    ---------------------------------------------------------
-   Contactos SIMULADOS, generados con una semilla fija para que
-   cuadren con las 98 operaciones de alquiler y 13 de compraventa
-   del presupuesto anual. El simulador de alquiler usa solo lo que
+   Contactos SIMULADOS, generados con una semilla fija para que las
+   operaciones cerradas coincidan mes a mes con los resultados simulados
+   (96 alquileres y 12 compraventas en el año). El simulador de alquiler usa solo lo que
    introduce el usuario.
    ========================================================= */
 const ETAPAS=["Nuevo contacto","Contacto realizado","Cliente interesado","Visita programada","Visita realizada","Negociación","Documentación","Reserva o acuerdo","Contrato firmado","Operación cerrada"];
@@ -4198,40 +4198,48 @@ const CANALES=["Portales inmobiliarios","Página web","Redes sociales","Recomend
 const MOTIVOS=["Precio por encima de su presupuesto","Eligió otra vivienda","No respondió","Requisitos de solvencia","Cambió de planes"];
 function semilla(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
 const CRM=(()=>{
-  const r=semilla(20261129),out=[];
-  /* tasa de paso por etapa y peso de cada canal (simulados) */
-  const pesoC=[.42,.16,.18,.12,.08,.04],avance={0:.9,1:.75,2:.8,3:.9,4:.72,5:.85,6:.9,7:.95,8:.97};
-  const convC=[.85,1.05,.8,1.45,1.25,.9];
-  for(let i=0;i<430;i++){
-    let x=r(),c=0;for(;c<pesoC.length-1&&x>pesoC[c];c++)x-=pesoC[c];
-    const serv=r()<.88?"Alquiler":"Compraventa",mesAlta=Math.floor(r()*11);
-    let et=0;while(et<9&&r()<Math.min(.98,avance[et]*(et>=4?convC[c]**.5:1)))et++;
-    const cerr=et===9,dias=cerr?Math.round(18+r()*(serv==="Alquiler"?30:75)):null;
-    out.push({id:i+1,canal:CANALES[c],serv,mes:mesAlta,etapa:et,cerrada:cerr,perdida:!cerr&&r()<.8,motivo:MOTIVOS[Math.floor(r()*MOTIVOS.length)],dias});
+  /* Cada operación cerrada corresponde a una de los resultados simulados (REALD): mismos meses y mismas
+     cantidades de alquileres y compraventas. Alrededor de cada una se generan los contactos que no llegaron a firmar. */
+  const r=semilla(20261213),out=[],pesoC=[.42,.16,.18,.12,.08,.04],convC=[.85,1.05,.8,1.45,1.25,.9];
+  const canal=()=>{let x=r(),c=0;for(;c<pesoC.length-1&&x>pesoC[c];c++)x-=pesoC[c];return c};
+  const canalCerr=()=>{let x=r()*pesoC.reduce((t,p,i)=>t+p*convC[i],0),c=0;for(;c<pesoC.length-1&&x>pesoC[c]*convC[c];c++)x-=pesoC[c]*convC[c];return c};
+  let id=1;
+  for(let m=0;m<12;m++){
+    [["Alquiler",REALD.alq.u[m],[18,48]],["Compraventa",REALD.comp.u[m],[35,110]]].forEach(([serv,n,[d0,d1]])=>{
+      for(let k=0;k<n;k++)out.push({id:id++,canal:CANALES[canalCerr()],serv,mes:m,etapa:9,cerrada:true,perdida:false,motivo:"",dias:Math.round(d0+r()*(d1-d0))});
+      const otros=Math.round(n*(serv==="Alquiler"?2.9:3.6)+r()*3);
+      for(let k=0;k<otros;k++){
+        let et=0;while(et<7&&r()<[.88,.72,.7,.75,.62,.6,.65][et])et++;
+        out.push({id:id++,canal:CANALES[canal()],serv,mes:m,etapa:et,cerrada:false,perdida:false,pAb:r(),motivo:MOTIVOS[Math.floor(r()*MOTIVOS.length)],dias:null});
+      }
+    });
   }
   return out;
 })();
+/* Contactos hasta el mes elegido: los de los dos últimos meses pueden seguir abiertos; los anteriores ya se perdieron */
+const crmHasta=m=>CRM.filter(c=>c.mes<=m).map(c=>c.cerrada?c:{...c,perdida:c.mes<m-1||c.pAb<.55});
 const CAPT=JSON.parse($("datos-captacion").textContent).oportunidades;
 const SJ={viv:[{n:"Vivienda 1",precio:750,pers:2,gastos:90,fianza:1,garantia:0,otros:150},{n:"Vivienda 2",precio:950,pers:3,gastos:120,fianza:1,garantia:1,otros:150},{n:"Vivienda 3",precio:620,pers:1,gastos:70,fianza:1,garantia:0,otros:100}],ingreso:1300};
 function pintarComercial(){
-  const n=CRM.length,cerr=CRM.filter(c=>c.cerrada),perd=CRM.filter(c=>c.perdida);
-  const alcanz=ETAPAS.map((_,i)=>CRM.filter(c=>c.etapa>=i).length);
-  const vis=CRM.filter(c=>c.etapa>=4).length,ing=cerr.reduce((t,c)=>t+(c.serv==="Alquiler"?PRECIO.alq:PRECIO.comp),0);
+  const CRMp=crmHasta(mes);
+  const n=CRMp.length,cerr=CRMp.filter(c=>c.cerrada),perd=CRMp.filter(c=>c.perdida);
+  const alcanz=ETAPAS.map((_,i)=>CRMp.filter(c=>c.etapa>=i).length);
+  const vis=CRMp.filter(c=>c.etapa>=4).length,ing=cerr.reduce((t,c)=>t+(c.serv==="Alquiler"?PRECIO.alq:PRECIO.comp),0);
   const tMedio=cerr.reduce((t,c)=>t+c.dias,0)/(cerr.length||1);
-  $("cmK").innerHTML=[["Contactos recibidos",num(n),"enero a noviembre · simulados"],["Visitas realizadas",num(vis),`${num(vis/n*100,0)} % de los contactos`],["Operaciones cerradas",num(cerr.length),`${num(cerr.length/n*100,1)} % de conversión · ${num(perd.length)} perdidas`],["Tiempo medio de cierre",num(tMedio,0)+" días",`honorarios generados: ${eur(ing)}`]]
+  $("cmK").innerHTML=[["Contactos recibidos",num(n),`enero a ${MESL[mes]} · simulados`],["Visitas realizadas",num(vis),`${num(vis/n*100,0)} % de los contactos`],["Operaciones cerradas",num(cerr.length),`${num(cerr.length/n*100,1)} % de conversión · ${num(perd.length)} perdidas`],["Tiempo medio de cierre",num(tMedio,0)+" días",`honorarios generados: ${eur(ing)}`]]
     .map(([l,v,s])=>`<div class="k"><div class="k-l">${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`).join("");
   pintarKanban();
   $("cmEmb").innerHTML=ETAPAS.map((e,i)=>{const v=alcanz[i],p=i?v/alcanz[i-1]*100:100;return `<div class="emb-r"><span class="emb-n">${i+1}. ${e}</span><span class="emb-b"><i style="width:${v/n*100}%"></i></span><b>${num(v)}</b><span class="emb-p">${i?num(p,0)+" % pasa":""}</span></div>`}).join("");
   const mot={};perd.forEach(c=>mot[c.motivo]=(mot[c.motivo]||0)+1);
   $("cmMot").innerHTML=Object.entries(mot).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="emb-r sm"><span class="emb-n">${m}</span><span class="emb-b"><i style="width:${v/perd.length*100}%;background:var(--crit)"></i></span><b>${v}</b><span class="emb-p">${num(v/perd.length*100,0)} %</span></div>`).join("");
-  $("cmCan").innerHTML=`<table class="md-t"><thead><tr><th>Canal</th><th class="num">Contactos</th><th class="num">Visitas</th><th class="num">Cerradas</th><th class="num">Conversión</th><th class="num">Coste de captación</th></tr></thead><tbody>${CANALES.map(ca=>{const a=CRM.filter(c=>c.canal===ca),v=a.filter(c=>c.etapa>=4).length,ce=a.filter(c=>c.cerrada).length;return {ca,a:a.length,v,ce,conv:a.length?ce/a.length*100:0}}).sort((x,y)=>y.ce-x.ce).map(x=>`<tr><td>${x.ca}</td><td class="num">${x.a}</td><td class="num">${x.v}</td><td class="num">${x.ce}</td><td class="num"><b>${num(x.conv,1)} %</b></td><td class="num k-s">sin dato</td></tr>`).join("")}</tbody></table><p class="nota">El coste por canal aparecerá cuando se registre el gasto de marketing separado por canal; el presupuesto solo tiene el total mensual.</p>`;
+  $("cmCan").innerHTML=`<table class="md-t"><thead><tr><th>Canal</th><th class="num">Contactos</th><th class="num">Visitas</th><th class="num">Cerradas</th><th class="num">Conversión</th><th class="num">Coste de captación</th></tr></thead><tbody>${CANALES.map(ca=>{const a=CRMp.filter(c=>c.canal===ca),v=a.filter(c=>c.etapa>=4).length,ce=a.filter(c=>c.cerrada).length;return {ca,a:a.length,v,ce,conv:a.length?ce/a.length*100:0}}).sort((x,y)=>y.ce-x.ce).map(x=>`<tr><td>${x.ca}</td><td class="num">${x.a}</td><td class="num">${x.v}</td><td class="num">${x.ce}</td><td class="num"><b>${num(x.conv,1)} %</b></td><td class="num k-s">sin dato</td></tr>`).join("")}</tbody></table><p class="nota">El coste por canal aparecerá cuando se registre el gasto de marketing separado por canal; el presupuesto solo tiene el total mensual.</p>`;
   $("cmCapt").innerHTML=`<table class="md-t"><thead><tr><th>Propietario e inmueble</th><th>Servicio</th><th>Contacto</th><th>Estado</th><th>Próxima acción</th><th>Responsable</th><th class="num">Ingreso posible</th></tr></thead><tbody>${CAPT.map(o=>{const z=ZON.find(q=>q.cp===o.cp);return `<tr><td><b>${o.prop}</b><div class="k-s">${o.inm} · ${z?z.n:o.cp}</div></td><td>${o.serv}</td><td>${o.fecha}</td><td>${o.estado}</td><td>${o.accion}</td><td>${o.resp}</td><td class="num">${eur(o.serv==="Gestión integral"?PRECIO.gest*12:o.serv==="Venta"?PRECIO.comp:PRECIO.alq)}${o.serv==="Gestión integral"?"<div class='k-s'>al año</div>":""}</td></tr>`}).join("")}</tbody></table>`;
   pintarSimJoven();
 }
 const KB_COL=[{n:"Nuevos contactos",e:[0,1]},{n:"Interesados",e:[2]},{n:"Visitas",e:[3,4]},{n:"Negociación y documentación",e:[5,6,7]},{n:"Firmados",e:[8,9]}];
 const KBS={serv:"todos"};
 function pintarKanban(){
-  const base=CRM.filter(c=>KBS.serv==="todos"||c.serv===KBS.serv);
+  const base=crmHasta(mes).filter(c=>KBS.serv==="todos"||c.serv===KBS.serv);
   const col=k=>base.filter(c=>k.e.includes(c.etapa)&&(c.cerrada||!c.perdida)).sort((a,b)=>b.mes-a.mes||b.id-a.id);
   const cols=KB_COL.map(k=>({...k,items:col(k)}));
   $("cmKb").innerHTML=cols.map((k,i)=>{const hon=k.items.reduce((t,c)=>t+(c.serv==="Alquiler"?PRECIO.alq:PRECIO.comp),0);
@@ -4302,7 +4310,7 @@ const INM=[]; // registro único: {id, src:"portal"|"cartera"|"alta", o}
 const inmId=id=>INM.find(r=>r.id===id);
 function metaDef(r){
   if(r.src==="portal"){const o=r.o;return {origen:"sim",propietario:`Propietario simulado ${o.id.slice(2)}`,propContacto:"",propConsent:true,gestion:o.op==="venta"?"Venta en exclusiva":"Alquiler",estadoCom:"Publicado",alta:o.visto_desde,destacado:["P-01","P-05","P-08"].includes(o.id),publicado:true,enCartera:false,docs:[{n:"Nota simple (simulada)",t:"Registro",f:o.visto_desde}]}}
-  if(r.src==="cartera"){const o=r.o,d=new Date(2026,11-Math.max(1,o.meses||1),1);return {origen:"sim",propietario:o.prop+" (simulado)",propContacto:"",propConsent:true,gestion:o.op,estadoCom:o.estadoCom,alta:d.toISOString().slice(0,10),destacado:false,publicado:false,enCartera:true,docs:[{n:o.op==="Venta"?"Encargo de venta (simulado)":"Contrato de gestión (simulado)",t:"Contrato",f:d.toISOString().slice(0,10)}]}}
+  if(r.src==="cartera"){const o=r.o,d=new Date(2026,Math.max(0,10-(o.meses||0)),1,12);return {origen:"sim",propietario:o.prop+" (simulado)",propContacto:"",propConsent:true,gestion:o.op,estadoCom:o.estadoCom,alta:d.toISOString().slice(0,10),destacado:false,publicado:false,enCartera:true,docs:[{n:o.op==="Venta"?"Encargo de venta (simulado)":"Contrato de gestión (simulado)",t:"Contrato",f:d.toISOString().slice(0,10)}]}}
   return {};
 }
 const OV=LS.get(GK.ov,{}),MT=LS.get(GK.meta,{});
@@ -4381,7 +4389,7 @@ const CRM_ACC={llamada:"Llamada",mensaje:"Mensaje",email:"Correo",nota:"Nota int
 function semillaCRM(){
   const C=(id,f,cli,inm,canal,nec,pres,est,acc,vis,rec,op,mot)=>({id,sim:true,f,cli:{n:cli,tel:"",email:"",consent:true},inm,canal,nec,pres,est,acc:acc||[],vis:vis||[],rec:rec||[],op:op||null,motivo:mot||""});
   return [
-    C("Q-001","2026-11-18","Cliente simulado 01","P-12","Portal de Cierzo Hogar","Habitación cerca del campus para el segundo cuatrimestre",380,"cerrada",[{f:"2026-11-18",t:"llamada",x:"Llamada de primer contacto. Estudiante de Medicina."}],[{f:"2026-11-21",h:"17:30",e:"realizada",r:"Le interesa",x:"Le gusta la luz de la habitación."}],[],{f:"2026-11-26",precio:340,hon:340,tipo:"alquiler"}),
+    C("Q-001","2026-04-14","Cliente simulado 01","CH-11","Portal de Cierzo Hogar","Pareja joven, primer piso con terraza en el Rabal",600,"cerrada",[{f:"2026-04-14",t:"llamada",x:"Primer contacto. Trabajan los dos en Plaza."}],[{f:"2026-04-18",h:"17:30",e:"realizada",r:"Le interesa",x:"Les gusta la terraza."}],[],{f:"2026-04-28",precio:580,hon:580,tipo:"alquiler"}),
     C("Q-002","2026-11-25","Cliente simulado 02","P-02","Portales inmobiliarios","Piso de 3 habitaciones para compartir con dos amigos",1000,"negociacion",[{f:"2026-11-25",t:"mensaje",x:"Pide fotos de la cocina."},{f:"2026-12-02",t:"llamada",x:"Pregunta si el propietario acepta aval de los padres."}],[{f:"2026-11-29",h:"12:00",e:"realizada",r:"Le interesa",x:"Pide bajar a 950 €."}],[{f:"2026-12-15",x:"Llamar con la respuesta del propietario",ok:false}]),
     C("Q-003","2026-12-01","Cliente simulado 03","P-05","Página web","Pareja joven, primer piso en alquiler",900,"visita",[{f:"2026-12-01",t:"email",x:"Enviada la ficha y las condiciones por escrito."}],[{f:"2026-12-16",h:"18:00",e:"programada",r:"",x:""}],[{f:"2026-12-16",x:"Confirmar la visita por la mañana",ok:false}]),
     C("Q-004","2026-12-03","Cliente simulado 04","P-09","Recomendación","Compra de primera vivienda, hipoteca preaprobada",160000,"visitado",[{f:"2026-12-03",t:"llamada",x:"Viene recomendado por un cliente anterior."}],[{f:"2026-12-09",h:"11:00",e:"realizada",r:"Duda",x:"Le preocupa la reforma del baño."}],[{f:"2026-12-14",x:"Enviar presupuesto orientativo de reforma",ok:false}]),
@@ -4389,11 +4397,15 @@ function semillaCRM(){
     C("Q-006","2026-12-08","Cliente simulado 06","P-13","Portal de Cierzo Hogar","Piso amueblado cerca del Ebro",950,"consulta"),
     C("Q-007","2026-11-20","Cliente simulado 07","P-07","Portales inmobiliarios","Inversor: piso para alquilar",200000,"perdida",[{f:"2026-11-20",t:"llamada",x:"Busca rentabilidad superior al 6 %."}],[{f:"2026-11-24",h:"10:30",e:"realizada",r:"No le interesa",x:""}],[],null,"Precio por encima de su presupuesto"),
     C("Q-008","2026-12-10","Cliente simulado 08","P-08","Oficina","Traslado por trabajo, necesita entrar en enero",1300,"visita",[{f:"2026-12-10",t:"nota",x:"Pasa por la oficina. Necesita contrato a nombre de la empresa."}],[{f:"2026-12-17",h:"13:00",e:"programada",r:"",x:""}]),
-    C("Q-009","2026-11-12","Cliente simulado 09","P-10","Teléfono","Piso con ascensor para persona mayor y su hija",800,"cerrada",[{f:"2026-11-12",t:"llamada",x:"Necesita ascensor sin escalones en el portal."}],[{f:"2026-11-15",h:"16:00",e:"realizada",r:"Le interesa",x:""}],[],{f:"2026-11-22",precio:790,hon:680,tipo:"alquiler"}),
+    C("Q-009","2026-02-09","Cliente simulado 09","CH-04","Teléfono","Piso de 3 habitaciones con terraza para compartir",700,"cerrada",[{f:"2026-02-09",t:"llamada",x:"Tres estudiantes de Ingeniería. Piden contrato a nombre de los tres."}],[{f:"2026-02-12",h:"16:00",e:"realizada",r:"Le interesa",x:""}],[],{f:"2026-02-23",precio:690,hon:690,tipo:"alquiler"}),
+    C("Q-011","2026-11-27","Cliente simulado 11","CH-05","Página web","Estudio en el centro para una persona",580,"negociacion",[{f:"2026-11-27",t:"email",x:"Condiciones enviadas por escrito."}],[{f:"2026-12-01",h:"13:30",e:"realizada",r:"Le interesa",x:"Ha pagado la reserva; falta revisar el aval."}],[{f:"2026-12-15",x:"Recibir el aval bancario y preparar el contrato",ok:false}]),
+    C("Q-012","2026-11-25","Cliente simulado 12","CH-10","Recomendación","Familia que vende su piso y compra uno más grande",370000,"negociacion",[{f:"2026-12-04",t:"llamada",x:"Ofrecen 355.000 €. El propietario acepta reservar."}],[{f:"2026-11-30",h:"11:00",e:"realizada",r:"Le interesa",x:""}],[{f:"2026-12-18",x:"Cita en notaría para las arras",ok:false}]),
+    C("Q-013","2026-12-09","Cliente simulado 13","CH-12","Portales inmobiliarios","Tres amigos que empiezan a trabajar en enero",1000,"visita",[{f:"2026-12-09",t:"mensaje",x:"Preguntan si se admiten mascotas."}],[{f:"2026-12-18",h:"19:00",e:"programada",r:"",x:""}]),
     C("Q-010","2026-12-11","Cliente simulado 10","P-03","Página web","Compra con su pareja, quieren terraza",230000,"consulta",[],[],[{f:"2026-12-14",x:"Devolver la llamada",ok:false}])
   ];
 }
-let CRMQ=LS.get(GK.crm,null);if(!Array.isArray(CRMQ)){CRMQ=semillaCRM();guardar(GK.crm,CRMQ)}
+const SEMILLA_V="2";
+let CRMQ=LS.get(GK.crm,null);if(!Array.isArray(CRMQ)||LS.get("ch-crm-semilla","")!==SEMILLA_V){CRMQ=[...semillaCRM(),...(Array.isArray(CRMQ)?CRMQ.filter(q=>!q.sim):[])];guardar(GK.crm,CRMQ);LS.set("ch-crm-semilla",SEMILLA_V)}
 const guardarCRM=()=>guardar(GK.crm,CRMQ);
 const qInm=q=>inmId(q.inm);
 const qSim=q=>q.sim||(qInm(q)&&esSim(qInm(q)));
