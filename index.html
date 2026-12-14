@@ -1857,6 +1857,10 @@ body.pf-abierta{overflow:hidden}
   .im-head h2{font-size:24px}
   .q-acc .btn{flex:1 1 auto}
 }
+
+.btn-entrar{display:inline-block;margin:6px 0 22px;padding:11px 18px;border-radius:999px;background:var(--arena);color:var(--pino);font-weight:600;font-size:14.5px;text-decoration:none;opacity:0;animation:aparece .8s ease-out 2.2s forwards}
+.btn-entrar:hover{filter:brightness(1.06)}.btn-entrar:focus-visible{outline:2px solid var(--lino);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.btn-entrar{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -1873,14 +1877,15 @@ body.pf-abierta{overflow:hidden}
 </svg></div>
       <h1 class="nombre-marca" aria-label="Cierzo Hogar"><span style="animation-delay:.9s">C</span><span style="animation-delay:.96s">I</span><span style="animation-delay:1.02s">E</span><span style="animation-delay:1.08s">R</span><span style="animation-delay:1.14s">Z</span><span style="animation-delay:1.2s">O</span><span class="hogar" style="animation-delay:1.4s">HOGAR</span></h1>
       <p class="lema">Tu hogar, sin complicaciones.</p>
-      <p class="intro">El cuadro de mando de nuestra inmobiliaria para jóvenes en Zaragoza: cómo va el primer año, qué pasaría si cambian las cosas y hacia dónde queremos llevar la empresa.</p>
+      <p class="intro">Facilitamos el acceso a la vivienda a los jóvenes de Zaragoza y acompañamos a cada cliente desde la primera visita hasta la firma. Esta app es nuestro cuadro de mando: cómo va el primer año, qué pasaría si cambian las cosas y hacia dónde llevamos la empresa.</p>
+      <a class="btn-entrar" href="#dashboard">Entrar al cuadro de mando</a>
       <p class="en-vivo" id="enVivo"></p>
     </div>
     <ul class="entradas">
-      <li><a href="#dashboard"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h26"/><rect x="9" y="20" width="5" height="13"/><rect x="18" y="13" width="5" height="20"/><rect x="27" y="7" width="5" height="26"/></svg><strong>Dashboard ejecutivo</strong><small>Qué está pasando, por qué y qué conviene decidir este mes.</small></a></li>
-      <li><a href="#presupuesto"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 20 L29 13"/><path d="M8 26h4M28 26h4M20 7v4"/></svg><strong>Control presupuestario</strong><small>Presupuesto frente a real, tesorería y líneas de negocio.</small></a></li>
-      <li><a href="#simulador"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 12h24M8 20h24M8 28h24"/><circle cx="15" cy="12" r="3" fill="#1E3A2A"/><circle cx="26" cy="20" r="3" fill="#1E3A2A"/><circle cx="12" cy="28" r="3" fill="#1E3A2A"/></svg><strong>Simulador de decisiones</strong><small>Contratar, invertir, subir honorarios… y ver su efecto en la caja.</small></a></li>
-      <li><a href="#cmi"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="28" width="10" height="7" rx="2"/><rect x="24" y="28" width="10" height="7" rx="2"/><rect x="15" y="5" width="10" height="7" rx="2"/><path d="M11 28 C11 20 20 20 20 12M29 28 C29 20 20 20 20 12"/></svg><strong>Cuadro de mando integral</strong><small>Objetivos por perspectiva, mapa estratégico y decisiones.</small></a></li>
+      <li><a href="#dashboard"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h26"/><rect x="9" y="20" width="5" height="13"/><rect x="18" y="13" width="5" height="20"/><rect x="27" y="7" width="5" height="26"/></svg><strong>General</strong><small>Dashboard, presupuesto frente a real, tesorería, radar de vencimientos y simulador de escenarios.</small></a></li>
+      <li><a href="#mapa"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="28" width="10" height="7" rx="2"/><rect x="24" y="28" width="10" height="7" rx="2"/><rect x="15" y="5" width="10" height="7" rx="2"/><path d="M11 28 C11 20 20 20 20 12M29 28 C29 20 20 20 20 12"/></svg><strong>Estrategia</strong><small>DAFO y CAME, cuadro de mando integral, mapa estratégico y decisiones de gestión.</small></a></li>
+      <li><a href="#portal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 19 L20 7 L34 19"/><path d="M10 16v17h20V16"/><rect x="17" y="23" width="6" height="10"/></svg><strong>Mercado y negocio</strong><small>Mercado de Zaragoza, inmuebles, cartera, portal, consultas y visitas, jóvenes y propietarios.</small></a></li>
+      <li><a href="#informes"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="5" width="22" height="30" rx="2"/><path d="M14 13h12M14 19h12M14 25h8"/></svg><strong>Información</strong><small>Informe mensual de gestión e informe de actividad comercial para la dirección.</small></a></li>
     </ul>
   </div>
 <svg class="skyline" viewBox="0 0 640 240" aria-hidden="true">
@@ -1897,7 +1902,7 @@ body.pf-abierta{overflow:hidden}
  <path class="rio" d="M10 226 C 120 218, 220 234, 330 226 S 540 218, 630 228"/>
  <path class="rio" d="M60 236 C 160 230, 260 242, 360 236 S 520 230, 600 238" style="opacity:.4"/>
 </svg>
-  <p class="pie-portada">Trabajo final de Control de Gestión, grado en ADE, Universidad de Zaragoza. Versión 0.3 (prototipo) con datos simulados y provisionales.</p>
+  <p class="pie-portada">Grupo KPIso · Estela Trasmonte, Lara Plensa, Paola Ponce, Pablo Usieto, Manuela Martínez, Alejandro Rodríguez y Hari Dextre. Trabajo final de Control de Gestión, grado en ADE, Universidad de Zaragoza. Versión <span id="pieV"></span>: plan definitivo y resultados simulados.</p>
 </div>
 
 
@@ -4997,7 +5002,7 @@ document.querySelectorAll("[data-seg]").forEach(sg=>sg.querySelectorAll("button"
 function pintarVista(v){({dashboard:pintarDashboard,presupuesto:pintarPresupuesto,tesoreria:()=>{pintarTesoreria();pintarTesRadar()},radar:pintarRadar,modelo:pintarModelo,inmuebles:()=>{filtrosInm();pintarInmuebles()},crm:()=>{pintarCRM();pintarComercial();segOn("crmTab",CRMT);$("crmSeg").hidden=CRMT!=="seg";$("crmHist").hidden=CRMT!=="hist"},mercado:()=>{pintarMercado();pintarCompZonas()},cartera:pintarCartera,portal:()=>pintarPortal(),comercial:pintarComercial,simulador:()=>pintarSim(false),dafo:()=>pintarDafo(),cmi:pintarCMI,mapa:()=>pintarMapa(),decisiones:pintarDecisiones,informes:pintarInformes})[v]();barraCmp()}
 function pintarTodo(){pintarDecisiones();rdAvisos();bannerModelo();pintarVista(vista)}
 function ir(){
-  const h=(location.hash||"#dashboard").slice(1);
+  const h=(location.hash||"#portada").slice(1);
   if(h==="portada"){document.body.classList.add("en-portada");reiniciarPortada();window.scrollTo(0,0);return}
   document.body.classList.remove("en-portada","sb-open");
   vista=VISTAS[h]?h:"dashboard";
@@ -5012,6 +5017,7 @@ function reiniciarPortada(){
   const p=$("portada");
   p.querySelectorAll(".trazo,.ventana,.nombre-marca span,.lema,.intro,.en-vivo,.entradas").forEach(el=>{el.style.animationName="none";void el.offsetWidth;el.style.animationName=""});
   const cnt=OBJ.filter(o=>estado(o,mes).s==="verde").length,a=analisis(mes,"acum");
+  $("pieV").textContent=VERSION.n;
   $("enVivo").innerHTML=`Al cierre de ${MESL[mes]} de 2026 llevamos <b>${eur(a.t.iR)}</b> facturados, un resultado de <b>${eur(a.t.rR)}</b> y <b>${cnt} de ${OBJ.length} objetivos en meta</b>. <span style="opacity:.7">(Datos simulados, versión ${VERSION.n}.)</span>`;
 }
 try{if(localStorage.getItem("ch-sb-min")==="1")document.body.classList.add("sb-min")}catch(e){}
