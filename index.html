@@ -2238,7 +2238,7 @@ const FUENTES={
   indicadores:{nivel:"C",n:"Objetivos, KPI, metas e iniciativas",estado:"definitivo",apartado:"7. Objetivos (Lara)",uso:"Cuadro de mando, alertas, mapa e informe",pendiente:"Nada en los objetivos. El valor real de cada indicador es simulado y la meta mensual intermedia la reparte la app."},
   dafo:{nivel:"C",n:"DAFO y CAME",estado:"definitivo",apartado:"5. DAFO y CAME (Paola)",uso:"Vista DAFO y CAME",pendiente:"Nada. La relación de cada acción con un objetivo del cuadro de mando es una propuesta de la app."},
   mapa:{nivel:"B",n:"Líneas estratégicas, mapa y propuesta de valor",estado:"definitivo",apartado:"6. Mapa estratégico (Pablo)",uso:"Mapa estratégico y relaciones causa-efecto de las alertas",pendiente:"Nada. Siete de los 18 objetivos del mapa no tienen ficha en el apartado 7, así que la app los dibuja pero no los mide."},
-  responsables:{nivel:"B",n:"Puestos y responsables",estado:"provisional",apartado:"2. Organigrama",uso:"Fichas, alertas y recomendaciones",pendiente:"El apartado 3 (organigrama) está vacío en el documento final. Hasta que Manuela lo añada, los responsables de cada objetivo son los que puso Lara en el apartado 7."},
+  responsables:{nivel:"B",n:"Puestos y responsables",estado:"provisional",apartado:"2. Organigrama",uso:"Fichas, alertas y recomendaciones",pendiente:"El organigrama del apartado 3 ya está hecho, pero los responsables de las fichas del apartado 7 usan otros nombres de puesto. La app muestra los del apartado 7 hasta que el grupo los unifique."},
   calendario:{nivel:"A",n:"Calendario de vencimientos",estado:"provisional",apartado:"Propuesta de la app (calendario fiscal y laboral general de una S.L. y presupuesto de tesorería)",uso:"Radar de vencimientos, avisos y tesorería",pendiente:"Confirmar con la gestoría las obligaciones reales de la empresa y los días de pago con proveedores. Los importes de IVA salen del presupuesto de tesorería."},
   mercado:{nivel:"B",n:"Datos públicos de mercado",estado:"definitivo",apartado:"AEAT (2024), Colegio de Registradores e Idealista vía Cátedra Unizar (2T 2026), padrón",uso:"Inteligencia Zaragoza, cartera, oportunidades",pendiente:"Copia fija del 29 de noviembre de 2026. La actualización automática necesita alojar la app en GitHub."},
   registro:{nivel:"A",n:"Registro de inmuebles y consultas",estado:"simulado",apartado:"Inmuebles y consultas de demostración, más las altas hechas en este navegador",uso:"Inmuebles, portal, cartera, consultas e informe comercial",pendiente:"Los inmuebles y consultas de demostración están marcados. Lo que se dé de alta se guarda en este navegador hasta que haya un servidor."},
@@ -2759,7 +2759,7 @@ const CTRL=[
  {k:"pers",t:"Agentes nuevos",min:0,max:3,step:1,f:v=>v+(v===1?" persona":" personas"),h:"2.000 € al mes cada uno; supuesto: +8 % de operaciones a los 2 meses"},
  {k:"mesPers",t:"Mes de contratación",sel:true},
  {g:"Financiación e inversión"},
- {k:"aport",t:"Capital inicial",min:20000,max:160000,step:5000,f:eur,h:"140.000 € en el presupuesto (7 socios × 20.000 €); máximo 160.000 € si entra también la octava socia"},
+ {k:"aport",t:"Capital inicial",min:20000,max:140000,step:5000,f:eur,h:"140.000 € en el presupuesto: 7 socios × 20.000 €"},
  {k:"inv",t:"Inversión adicional",min:0,max:60000,step:5000,f:eur,h:"Se amortiza en 5 años; no se supone efecto en ventas"},
  {k:"mesInv",t:"Mes de la inversión",sel:true}
 ];
