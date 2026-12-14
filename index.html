@@ -1845,6 +1845,18 @@ body.pf-abierta{overflow:hidden}
 .org-p.n2{background:var(--soft-2)}
 @media (max-width:900px){.mvv,.org{grid-template-columns:1fr}}
 .crm-tab{margin:0 0 14px;display:inline-flex}
+
+@media (max-width:700px){
+  #cmCapt table,#cmCapt tbody,#cmCapt tr,#cmCapt td{display:block;width:auto}
+  #cmCapt thead{display:none}
+  #cmCapt tr{border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  #cmCapt td{border:0!important;padding:3px 0!important;text-align:left!important}
+  #cmCapt td[data-l]{display:flex;justify-content:space-between;gap:12px}
+  #cmCapt td[data-l]::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:0 0 auto}
+  #cmCapt td.num div{display:inline;margin-left:4px}
+  .im-head h2{font-size:24px}
+  .q-acc .btn{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -2262,7 +2274,7 @@ const FUENTES={
   dafo:{nivel:"C",n:"DAFO y CAME",estado:"definitivo",apartado:"5. DAFO y CAME (Paola)",uso:"Vista DAFO y CAME",pendiente:"Nada. La relación de cada acción con un objetivo del cuadro de mando es una propuesta de la app."},
   mapa:{nivel:"B",n:"Líneas estratégicas, mapa y propuesta de valor",estado:"definitivo",apartado:"6. Mapa estratégico (Pablo)",uso:"Mapa estratégico y relaciones causa-efecto de las alertas",pendiente:"Nada. Siete de los 18 objetivos del mapa no tienen ficha en el apartado 7, así que la app los dibuja pero no los mide."},
   responsables:{nivel:"B",n:"Puestos y responsables",estado:"definitivo",apartado:"3. Organigrama (Manuela)",uso:"Fichas, alertas y recomendaciones",pendiente:"Nada. Las fichas de objetivos usan los responsables del apartado 7 y los avisos del radar, los puestos del organigrama."},
-  calendario:{nivel:"A",n:"Calendario de vencimientos",estado:"provisional",apartado:"Propuesta de la app (calendario fiscal y laboral general de una S.L. y presupuesto de tesorería)",uso:"Radar de vencimientos, avisos y tesorería",pendiente:"Confirmar con la gestoría las obligaciones reales de la empresa y los días de pago con proveedores. Los importes de IVA salen del presupuesto de tesorería."},
+  calendario:{nivel:"A",n:"Calendario de vencimientos",estado:"simulado",apartado:"Propuesta de la app (calendario fiscal y laboral general de una S.L. y presupuesto de tesorería)",uso:"Radar de vencimientos, avisos y tesorería",pendiente:"Confirmar con la gestoría las obligaciones reales de la empresa y los días de pago con proveedores. Los importes de IVA salen del presupuesto de tesorería."},
   mercado:{nivel:"B",n:"Datos públicos de mercado",estado:"definitivo",apartado:"AEAT (2024), Colegio de Registradores e Idealista vía Cátedra Unizar (2T 2026), padrón",uso:"Inteligencia Zaragoza, cartera, oportunidades",pendiente:"Copia fija del 29 de noviembre de 2026. La actualización automática necesita alojar la app en GitHub."},
   registro:{nivel:"A",n:"Registro de inmuebles y consultas",estado:"simulado",apartado:"Inmuebles y consultas de demostración, más las altas hechas en este navegador",uso:"Inmuebles, portal, cartera, consultas e informe comercial",pendiente:"Los inmuebles y consultas de demostración están marcados. Lo que se dé de alta se guarda en este navegador hasta que haya un servidor."},
   cartera:{nivel:"A",n:"Cartera de inmuebles",estado:"simulado",apartado:"Muestra simulada para la demostración",uso:"Cartera y rentabilidad, simulador de alquiler",pendiente:"Sustituir por los inmuebles reales cuando la empresa los tenga."},
@@ -2515,7 +2527,7 @@ function alertas(m){
 /* =========================================================
    6. ESTADO GLOBAL Y UTILIDADES DE INTERFAZ
    ========================================================= */
-let mes=5,vista="dashboard",sel="F1";
+let mes=10,vista="dashboard",sel="F1";
 const UI={dbSerie:"ing",pbVista:"resumen",pbPer:"mes",pbSerie:"ing",cmiEst:"todos",cmiPersp:null,decNiv:"todas",focoDec:null};
 const $=id=>document.getElementById(id);
 const NIVEL={rojo:"Crítico",ambar:"Seguimiento",verde:"En línea"};
@@ -2648,7 +2660,7 @@ function pintarDashboard(){
   const col=(tt,c,l)=>`<div><h3><i style="background:${c}"></i>${tt}</h3>${l.length?`<ul>${l.slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p class="k-s">Sin datos suficientes para destacar nada en este periodo.</p>`}</div>`;
   $("dbLec").innerHTML=col("Evoluciona bien","#2E7D5B",bien)+col("Requiere atención","#BC5A4B",aten)+col("A analizar o decidir","#B5801F",decid);
   $("dbLecSub").textContent=`Resumen de ${MESL[m]} basado en los indicadores disponibles`;
-  $("dbLecNota").innerHTML=defin?"":`<div class="orient"><b>Orientativo.</b> Calculado con datos simulados y provisionales: sirve para comprobar el sistema, no para sacar conclusiones sobre el proyecto.</div>`;
+  $("dbLecNota").innerHTML=defin?"":`<div class="orient"><b>Orientativo.</b> Calculado con datos simulados: sirve para comprobar el sistema, no para sacar conclusiones sobre el proyecto.</div>`;
 }
 
 /* =========================================================
@@ -2883,7 +2895,7 @@ function abrirFicha(id){
    <div class="dp-sec"><h3>INICIATIVA</h3><p style="margin:0">${o.ini}</p></div>
    <div class="dp-sec"><h3>META</h3><p style="margin:0">${o.metaTxt||""}</p>${/(a diciembre|en 2026|anual|a 30 de junio|a 31-12)/.test(o.metaTxt||"")?`<p class="k-s" style="margin:4px 0 0">La meta mensual del gráfico es el camino que reparte la app para llegar a la meta del documento.</p>`:""}</div>
    <div class="dp-sec"><h3>RESPONSABLE</h3><p style="margin:0">${o.resp}</p></div>
-   <div class="dp-sec"><h3>FRECUENCIA Y FUENTE</h3><p style="margin:0">${o.freq||"—"}</p><p class="k-s" style="margin:4px 0 0">El valor real es simulado: la empresa todavía no opera.</p></div>
+   <div class="dp-sec"><h3>FRECUENCIA Y FUENTE</h3><p style="margin:0">${o.freq||"—"}</p><p class="k-s" style="margin:4px 0 0">${o.fuenteReal?escR(o.fuenteReal)+" Datos simulados.":"El valor real es simulado: la empresa todavía no opera."}</p></div>
    <div class="dp-sec"><h3>DEPENDE DE</h3>${rel(causas)}</div><div class="dp-sec"><h3>INFLUYE EN</h3>${rel(efectos)}</div>
    ${FUENTES.indicadores.estado!=="definitivo"&&false?`<div class="orient">Ficha provisional: el objetivo, su meta y su responsable pueden cambiar cuando el grupo cierre el apartado de objetivos.</div>`:""}`;
   $("drawer").classList.add("on");$("drawer").setAttribute("aria-hidden","false");
@@ -2982,7 +2994,7 @@ function pintarInforme(){
   const t=ac.t;
   $("infHoja").innerHTML=`<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap"><div><h1>Informe mensual de gestión${defin?"":" · borrador"}</h1><p class="inf-meta">Cierzo Hogar · cierre de ${MESL[m]} de 2026 · versión ${VERSION.n} de la app</p></div>
    <svg viewBox="0 0 120 92" width="64" aria-hidden="true"><path d="M16 50 L60 16 L104 50" stroke="#173F35" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M86 36 V24 H95 V43" stroke="#173F35" stroke-width="7" fill="none"/><path d="M6 64 C30 50 52 76 82 64 S108 56 116 60" stroke="#173F35" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M16 74 C44 66 72 84 110 72" stroke="#C7A97F" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg></div>
-   ${defin?"":`<p class="inf-borrador"><b>Borrador con datos simulados y provisionales.</b> Sirve para validar el formato; las cifras y recomendaciones se recalcularán con los presupuestos y objetivos definitivos del grupo.</p>`}
+   ${defin?"":`<p class="inf-borrador"><b>Borrador con datos simulados.</b> Sirve para validar el formato; las cifras y recomendaciones se recalcularán con los presupuestos y objetivos definitivos del grupo.</p>`}
    <h2>1. Resumen ejecutivo</h2><p>Hasta ${MESL[m]}, Cierzo Hogar ha facturado <b>${eur(t.iR)}</b> (${sgn(pctDif(t.iR,t.iP),pct1)} frente al presupuesto) con un resultado acumulado de <b>${eur(t.rR)}</b> (${sgn(t.rR-t.rP)}). La tesorería cierra el mes en <b>${eur(REAL.saldo[m])}</b> y ${cnt.verde} de ${OBJ.length} objetivos estratégicos están en meta${al[0]?`; la situación más urgente es ${al[0].o.ind.toLowerCase()}`:""}.</p>
    <h2>2. Evolución financiera</h2>${chart({series:[{type:"bar",d:REAL.ing.map((v,i)=>i<=m?v:null),c:"#173F35"},{d:PRES.ing,c:"#C7A97F",dash:"6 4",w:2},{d:REAL.res.map((v,i)=>i<=m?v:null),c:"#B9801A",w:2.2,pts:true}],corte:m,cero:true,H:220})}
    <div class="leg"><span><i class="sw" style="background:#173F35"></i>Ingresos reales</span><span><i class="sw d" style="border-color:#C7A97F"></i>Ingresos presupuestados</span><span><i class="sw l" style="background:#B9801A"></i>Resultado real</span></div>
@@ -4249,11 +4261,14 @@ const CRM=(()=>{
       }
     });
   }
+  const r2=semilla(48048);out.forEach(c=>{if(c.cerrada)c.escrito=r2()<(c.mes<3?.93:.99)});
   return out;
 })();
 /* Contactos hasta el mes elegido: los de los dos últimos meses pueden seguir abiertos; los anteriores ya se perdieron */
 const crmHasta=m=>CRM.filter(c=>c.mes<=m).map(c=>c.cerrada?c:{...c,perdida:c.mes<m-1||c.pAb<.55});
 const CAPT=JSON.parse($("datos-captacion").textContent).oportunidades;
+/* Cada oportunidad de captación es también un inmueble del registro (CP-01…), en estado «En captación» */
+CAPT.forEach((o,i)=>{o.id="CP-"+String(i+1).padStart(2,"0");o.fotos=[["s2","k8"],["salon","k5"],["c3","k9"],["s4","k6"],["s1","k3"],["c5","k2"],["c1","k7"],["dormitorio","cocina"]][i]||[]});
 const SJ={viv:[{n:"Vivienda 1",precio:750,pers:2,gastos:90,fianza:1,garantia:0,otros:150},{n:"Vivienda 2",precio:950,pers:3,gastos:120,fianza:1,garantia:1,otros:150},{n:"Vivienda 3",precio:620,pers:1,gastos:70,fianza:1,garantia:0,otros:100}],ingreso:1300};
 function pintarComercial(){
   const CRMp=crmHasta(mes);
@@ -4268,8 +4283,18 @@ function pintarComercial(){
   const mot={};perd.forEach(c=>mot[c.motivo]=(mot[c.motivo]||0)+1);
   $("cmMot").innerHTML=Object.entries(mot).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<div class="emb-r sm"><span class="emb-n">${m}</span><span class="emb-b"><i style="width:${v/perd.length*100}%;background:var(--crit)"></i></span><b>${v}</b><span class="emb-p">${num(v/perd.length*100,0)} %</span></div>`).join("");
   $("cmCan").innerHTML=`<table class="md-t"><thead><tr><th>Canal</th><th class="num">Contactos</th><th class="num">Visitas</th><th class="num">Cerradas</th><th class="num">Conversión</th><th class="num">Coste de captación</th></tr></thead><tbody>${CANALES.map(ca=>{const a=CRMp.filter(c=>c.canal===ca),v=a.filter(c=>c.etapa>=4).length,ce=a.filter(c=>c.cerrada).length;return {ca,a:a.length,v,ce,conv:a.length?ce/a.length*100:0}}).sort((x,y)=>y.ce-x.ce).map(x=>`<tr><td>${x.ca}</td><td class="num">${x.a}</td><td class="num">${x.v}</td><td class="num">${x.ce}</td><td class="num"><b>${num(x.conv,1)} %</b></td><td class="num k-s">sin dato</td></tr>`).join("")}</tbody></table><p class="nota">El coste por canal aparecerá cuando se registre el gasto de marketing separado por canal; el presupuesto solo tiene el total mensual.</p>`;
-  $("cmCapt").innerHTML=`<table class="md-t"><thead><tr><th>Propietario e inmueble</th><th>Servicio</th><th>Contacto</th><th>Estado</th><th>Próxima acción</th><th>Responsable</th><th class="num">Ingreso posible</th></tr></thead><tbody>${CAPT.map(o=>{const z=ZON.find(q=>q.cp===o.cp);return `<tr><td><b>${o.prop}</b><div class="k-s">${o.inm} · ${z?z.n:o.cp}</div></td><td>${o.serv}</td><td>${o.fecha}</td><td>${o.estado}</td><td>${o.accion}</td><td>${o.resp}</td><td class="num">${eur(o.serv==="Gestión integral"?PRECIO.gest*12:o.serv==="Venta"?PRECIO.comp:PRECIO.alq)}${o.serv==="Gestión integral"?"<div class='k-s'>al año</div>":""}</td></tr>`}).join("")}</tbody></table>`;
+  pintarCaptacion();
   pintarSimJoven();
+}
+function pintarCaptacion(){
+  const L=INM.filter(r=>r.src==="captacion");
+  $("cmCapt").innerHTML=`<table class="md-t"><thead><tr><th>Propietario e inmueble</th><th>Servicio</th><th>Contacto</th><th>Situación</th><th>Próxima acción</th><th>Responsable</th><th class="num">Ingreso posible</th><th></th></tr></thead><tbody>${L.map(r=>{const o=r.o,e=val(r,"estadoCom"),abierta=e==="En captación";
+    return `<tr><td><b>${escR(o.prop)}</b><div class="k-s"><button type="button" class="lnk" data-inm="${r.id}">${r.id}</button> · ${escR(o.inm)} · ${escR(cpBarrio(o.cp))}</div></td><td data-l="Servicio">${o.serv}</td><td data-l="Contacto">${o.fecha}</td><td data-l="Situación">${abierta?escR(o.estado):pillCom(e)}</td><td data-l="Próxima acción">${abierta?escR(o.accion):"—"}</td><td data-l="Responsable">${escR(o.resp)}</td><td class="num" data-l="Ingreso posible">${eur(o.serv==="Gestión integral"?PRECIO.gest*12:o.serv==="Venta"?PRECIO.comp:PRECIO.alq)}${o.serv==="Gestión integral"?"<div class='k-s'>al año</div>":""}</td>
+     <td>${abierta?`<span class="im-acc" style="flex-wrap:nowrap"><button class="btn" type="button" data-capok="${r.id}">Firmar exclusiva</button><button class="btn" type="button" data-capno="${r.id}">Descartar</button></span>`:e==="Retirado"?`<button class="btn" type="button" data-capre="${r.id}">Reabrir</button>`:""}</td></tr>`}).join("")}</tbody></table>
+   <p class="nota">Cada oportunidad es un inmueble del registro en estado «En captación». Al firmar la exclusiva se publica en el portal y suma en el objetivo P1. Datos simulados.</p>`;
+  $("cmCapt").querySelectorAll("[data-capok]").forEach(b=>b.onclick=()=>{const r=inmId(b.dataset.capok);setCampo(r,"estadoCom","Publicado");setCampo(r,"publicado",true);setCampo(r,"alta",hoyISO());sincronizarAltas();recalcObjRegistro();pintarCaptacion();toast(`${r.id}: exclusiva firmada y publicada en el portal`)});
+  $("cmCapt").querySelectorAll("[data-capno]").forEach(b=>b.onclick=()=>{const r=inmId(b.dataset.capno);setCampo(r,"estadoCom","Retirado");pintarCaptacion();toast(`${r.id} descartado`)});
+  $("cmCapt").querySelectorAll("[data-capre]").forEach(b=>b.onclick=()=>{const r=inmId(b.dataset.capre);setCampo(r,"estadoCom","En captación");setCampo(r,"publicado",false);sincronizarAltas();recalcObjRegistro();pintarCaptacion();toast(`${r.id} vuelve a captación`)});
 }
 const KB_COL=[{n:"Nuevos contactos",e:[0,1]},{n:"Interesados",e:[2]},{n:"Visitas",e:[3,4]},{n:"Negociación y documentación",e:[5,6,7]},{n:"Firmados",e:[8,9]}];
 const KBS={serv:"todos"};
@@ -4314,6 +4339,7 @@ $("sjCart").onchange=e=>{const c=CART.find(x=>x.id===e.target.value);if(!c)retur
    - Altas nuevas: propias o anuncios de terceros (referencia).
    Persistencia: localStorage de este navegador (ver ARQ).
    ========================================================= */
+const FUERA_PORTAL=["Retirado","En captación","Alquilado","Vendido"];
 const GK={ov:"ch-inm-ov",meta:"ch-inm-meta",altas:"ch-inm-altas",hist:"ch-inm-hist",crm:"ch-crm-v1",img:"ch-img-meta",cmp:"ch-portal-cmp"};
 function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("No se ha podido guardar: el almacenamiento del navegador está lleno o bloqueado");return false}}
 const ORIGEN={sim:{n:"Simulado",c:"simulado",d:"Inmueble inventado para la demostración. No existe."},propio:{n:"Propio",c:"definitivo",d:"Inmueble captado por Cierzo Hogar."},tercero:{n:"Anuncio de terceros",c:"provisional",d:"Referencia de mercado de otro anunciante. No es de Cierzo Hogar: no se publica ni entra en la cartera."}};
@@ -4334,18 +4360,31 @@ const CAMPOS={tipo:"Tipo",op:"Operación",direccion:"Dirección",cp:"Código pos
 const META_K=["origen","propietario","propContacto","propConsent","gestion","estadoCom","alta","destacado","publicado","enCartera","docs","cartera"];
 
 /* Lectura y escritura de los campos nativos según de dónde viene el objeto */
+const MESN={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
+const fechaCapt=t=>{const[d,m,y]=t.split(" ");return `${y}-${String(MESN[m]+1).padStart(2,"0")}-${d.padStart(2,"0")}`};
+const habCapt=o=>{const m=o.inm.match(/(\d) dormitorios/);return /Estudio/.test(o.inm)?0:m?+m[1]:2};
+const m2Capt=o=>{const h=habCapt(o);return h?35+h*20:40};
+function precioCapt(o){const z=zonaCp(o.cp);if(o.serv==="Venta")return Math.round(m2Capt(o)*PREC_REG/1000)*1000;return Math.round((z?z.alqN:700)/10)*10}
 const NAT={
   portal:{get:(o,k)=>({tipo:o.tipo,op:o.op,direccion:o.direccion,cp:o.cp,barrio:o.barrio,m2:o.m2,hab:o.hab,banos:o.banos,planta:o.planta,ascensor:o.ascensor,exterior:o.exterior,caract:o.caract,precio:o.precio,desc:o.desc,estado:o.estado})[k],
     set:(o,k,v)=>{if(k in o||["caract","desc","estado"].includes(k))o[k]=v;if(k==="precio"||k==="m2")o.pm2=o.tipo==="habitacion"?null:Math.round(o.precio/o.m2*10)/10}},
+  captacion:{get:(o,k)=>({tipo:/Estudio/.test(o.inm)?"estudio":"piso",op:o.serv==="Venta"?"venta":"alquiler",direccion:"",cp:o.cp,barrio:cpBarrio(o.cp),m2:m2Capt(o),hab:habCapt(o),banos:1,planta:null,ascensor:null,exterior:null,caract:[],
+      precio:precioCapt(o),desc:`${o.inm}. Precio orientativo calculado con los datos públicos de la zona; se fija tras la valoración. Próxima acción: ${o.accion.toLowerCase()}.`,estado:"—"})[k],
+    set:()=>{}},
   cartera:{get:(o,k)=>({tipo:/^Estudio/.test(o.desc)?"estudio":"piso",op:o.op==="Venta"?"venta":"alquiler",direccion:o.calle,cp:o.cp,barrio:cpBarrio(o.cp),m2:o.m2,hab:o.hab,banos:o.banos,planta:null,ascensor:o.ascensor,exterior:null,
       caract:[o.ascensor?"Ascensor":null,o.terraza?"Terraza o balcón":null].filter(Boolean),precio:o.precio,desc:o.desc,estado:o.estado})[k],
     set:(o,k,v)=>{const m={direccion:"calle",m2:"m2",hab:"hab",banos:"banos",ascensor:"ascensor",precio:"precio",estado:"estado"};if(m[k])o[m[k]]=v;if(k==="caract")o.terraza=v.includes("Terraza o balcón")}}
 };
 const INM=[]; // registro único: {id, src:"portal"|"cartera"|"alta", o}
 const inmId=id=>INM.find(r=>r.id===id);
+const ALTA_SIM={"CH-01":"2026-01-08","CH-02":"2026-01-12","CH-06":"2026-01-20","CH-08":"2026-01-27","CH-04":"2026-02-02","P-01":"2026-02-10","P-02":"2026-02-17","CH-09":"2026-02-24",
+  "CH-11":"2026-03-04","P-03":"2026-03-11","P-04":"2026-03-18","P-05":"2026-03-25","P-06":"2026-04-08","CH-03":"2026-04-15","CH-12":"2026-04-22","CH-07":"2026-04-29",
+  "P-07":"2026-05-06","P-08":"2026-05-13","CH-05":"2026-05-20","P-09":"2026-05-27","P-10":"2026-06-03","CH-10":"2026-06-10","P-11":"2026-06-17","P-12":"2026-06-22","P-13":"2026-06-29"};
 function metaDef(r){
-  if(r.src==="portal"){const o=r.o;return {origen:"sim",propietario:`Propietario simulado ${o.id.slice(2)}`,propContacto:"",propConsent:true,gestion:o.op==="venta"?"Venta en exclusiva":"Alquiler",estadoCom:"Publicado",alta:o.visto_desde,destacado:["P-01","P-05","P-08"].includes(o.id),publicado:true,enCartera:false,docs:[{n:"Nota simple (simulada)",t:"Registro",f:o.visto_desde}]}}
-  if(r.src==="cartera"){const o=r.o,d=new Date(2026,Math.max(0,10-(o.meses||0)),1,12);return {origen:"sim",propietario:o.prop+" (simulado)",propContacto:"",propConsent:true,gestion:o.op,estadoCom:o.estadoCom,alta:d.toISOString().slice(0,10),destacado:false,publicado:false,enCartera:true,docs:[{n:o.op==="Venta"?"Encargo de venta (simulado)":"Contrato de gestión (simulado)",t:"Contrato",f:d.toISOString().slice(0,10)}]}}
+  if(r.src==="portal"){const o=r.o;return {origen:"sim",propietario:`Propietario simulado ${o.id.slice(2)}`,propContacto:"",propConsent:true,gestion:o.op==="venta"?"Venta en exclusiva":"Alquiler",estadoCom:"Publicado",alta:ALTA_SIM[o.id]||o.visto_desde,destacado:["P-01","P-05","P-08"].includes(o.id),publicado:true,enCartera:false,docs:[{n:"Nota simple (simulada)",t:"Registro",f:o.visto_desde}]}}
+  if(r.src==="captacion"){const o=r.o;return {origen:"sim",propietario:o.prop+" (simulado)",propContacto:"",propConsent:true,gestion:o.serv==="Venta"?"Venta en exclusiva":o.serv==="Gestión integral"?"Alquiler con gestión integral":"Alquiler",
+    estadoCom:/Descartado/.test(o.estado)?"Retirado":"En captación",alta:fechaCapt(o.fecha),destacado:false,publicado:false,enCartera:false,docs:[]}}
+  if(r.src==="cartera"){const o=r.o,d=new Date(2026,Math.max(0,10-(o.meses||0)),1,12);return {origen:"sim",propietario:o.prop+" (simulado)",propContacto:"",propConsent:true,gestion:o.op,estadoCom:o.estadoCom,alta:ALTA_SIM[o.id]||d.toISOString().slice(0,10),destacado:false,publicado:false,enCartera:true,docs:[{n:o.op==="Venta"?"Encargo de venta (simulado)":"Contrato de gestión (simulado)",t:"Contrato",f:d.toISOString().slice(0,10)}]}}
   return {};
 }
 const OV=LS.get(GK.ov,{}),MT=LS.get(GK.meta,{});
@@ -4356,7 +4395,7 @@ function val(r,k){
   return NAT[r.src].get(r.o,k);
 }
 const esSim=r=>val(r,"origen")==="sim",esTercero=r=>val(r,"origen")==="tercero";
-const tituloInm=r=>`${TIPOS[val(r,"tipo")]||"Vivienda"} en ${val(r,"direccion")||cpBarrio(val(r,"cp"))}`;
+const tituloInm=r=>`${TIPOS[val(r,"tipo")]||"Vivienda"} en ${val(r,"direccion")||barrioDe(r)}`;
 function histAdd(id,campo,antes,despues){
   const h=LS.get(GK.hist,[]);h.unshift({id,f:new Date().toISOString(),campo,antes,despues});guardar(GK.hist,h.slice(0,800));
 }
@@ -4379,7 +4418,7 @@ function guardarAltas(){guardar(GK.altas,ALTAS)}
 const tituloCorto=r=>`${TIPOS[val(r,"tipo")]||"Vivienda"}${val(r,"hab")?` de ${val(r,"hab")} ${val(r,"hab")===1?"dormitorio":"dormitorios"}`:""}`;
 function objPortal(r){const v=k=>val(r,k),z=zonaCp(v("cp"))||{lat:41.6488,lon:-0.8891,dist:"Zaragoza"},tipo=v("tipo");
   return {id:r.id,sim:false,deriv:true,op:v("op"),tipo,url:"",fotos:r.o.fotos||[],precio:v("precio"),precioAnt:null,m2:v("m2"),pm2:tipo==="habitacion"?null:Math.round(v("precio")/v("m2")*10)/10,hab:v("hab"),banos:v("banos"),planta:v("planta")||"—",ascensor:!!v("ascensor"),exterior:!!v("exterior"),
-    estado:v("estado")||"—",distrito:z.dist,barrio:cpBarrio(v("cp")),direccion:v("direccion"),cp:v("cp"),lat:z.lat,lon:z.lon,aprox:true,anunciante:"Cierzo Hogar",jovenes:false,amueblado:(v("caract")||[]).includes("Amueblado"),anio:"—",orientacion:"—",cee:"—",gastosCom:null,fianza:v("op")==="alquiler"?1:null,
+    estado:v("estado")||"—",distrito:z.dist,barrio:cpBarrio(v("cp")),direccion:v("direccion")||cpBarrio(v("cp")),cp:v("cp"),lat:z.lat,lon:z.lon,aprox:true,anunciante:"Cierzo Hogar",jovenes:false,amueblado:(v("caract")||[]).includes("Amueblado"),anio:"—",orientacion:"—",cee:"—",gastosCom:null,fianza:v("op")==="alquiler"?1:null,
     caract:v("caract")||[],desc:v("desc")||"",visto_desde:v("alta")}}
 function objCartera(r){const v=k=>val(r,k),z=zonaCp(v("cp"))||{lat:41.6488,lon:-0.8891},c=v("cartera")||{};
   return {id:r.id,deriv:true,sim:esSim(r),cp:v("cp"),desc:tituloCorto(r),op:v("gestion"),prop:v("propietario"),m2:v("m2"),hab:v("hab"),banos:v("banos"),estado:v("estado")||"—",ascensor:!!v("ascensor"),terraza:(v("caract")||[]).includes("Terraza o balcón")||(v("caract")||[]).includes("Terraza")||(v("caract")||[]).includes("Balcón"),cee:"—",precio:v("precio"),
@@ -4389,19 +4428,19 @@ function sincronizarAltas(){
   for(let i=INM.length-1;i>=0;i--)if(INM[i].src==="alta")INM.splice(i,1);
   ALTAS.forEach(a=>INM.push({id:a.id,src:"alta",o:a}));
   INM.forEach(r=>{if(esTercero(r))return;
-    if(r.src==="alta"&&val(r,"publicado"))OFSIM.ofertas.push(objPortal(r));
+    if((r.src==="alta"||r.src==="captacion")&&val(r,"publicado")&&!FUERA_PORTAL.includes(val(r,"estadoCom")))OFSIM.ofertas.push(objPortal(r));
     if(r.src!=="cartera"&&val(r,"enCartera"))CART.push(objCartera(r));});
 }
 (function iniciarRegistro(){
   OFSIM.ofertas.forEach(o=>INM.push({id:o.id,src:"portal",o}));
   CART.forEach(c=>INM.push({id:c.id,src:"cartera",o:c}));
+  CAPT.forEach(c=>INM.push({id:c.id,src:"captacion",o:c}));
   INM.forEach(r=>{const ov=OV[r.id];if(ov)for(const k in ov)NAT[r.src].set(r.o,k,ov[k]);
     if(r.src==="cartera"){const m=MT[r.id]||{};if(m.estadoCom)r.o.estadoCom=m.estadoCom;if(m.gestion)r.o.op=m.gestion}});
   sincronizarAltas();
 })();
 function nuevoIdInm(){let n=1;while(inmId("IN-"+String(n).padStart(3,"0")))n++;return "IN-"+String(n).padStart(3,"0")}
 /* ¿Se ve en el portal? Solo inmuebles no ajenos, publicados y no retirados */
-const FUERA_PORTAL=["Retirado","En captación","Alquilado","Vendido"];
 function enPortal(id){const r=inmId(id);if(!r||esTercero(r)||r.src==="cartera")return false;return !!val(r,"publicado")&&!FUERA_PORTAL.includes(val(r,"estadoCom"))}
 
 /* ===== Metadatos de imágenes: estancia, procedencia y derechos ===== */
@@ -4441,7 +4480,18 @@ function semillaCRM(){
 }
 const SEMILLA_V="2";
 let CRMQ=LS.get(GK.crm,null);if(!Array.isArray(CRMQ)||LS.get("ch-crm-semilla","")!==SEMILLA_V){CRMQ=[...semillaCRM(),...(Array.isArray(CRMQ)?CRMQ.filter(q=>!q.sim):[])];guardar(GK.crm,CRMQ);LS.set("ch-crm-semilla",SEMILLA_V)}
-const guardarCRM=()=>guardar(GK.crm,CRMQ);
+const guardarCRM=()=>{guardar(GK.crm,CRMQ);recalcObjRegistro()};
+/* P1, P2 y C3 se calculan con el registro de inmuebles y el CRM (todo simulado mientras la empresa no opera) */
+function recalcObjRegistro(){
+  const fin=m=>`2026-${String(m+1).padStart(2,"0")}-31`,ops=CRMQ.filter(q=>q.op&&q.op.f.startsWith("2026"));
+  const p1=OBJ.find(o=>o.id==="P1"),p2=OBJ.find(o=>o.id==="P2"),c3=OBJ.find(o=>o.id==="C3");
+  if(p1){p1.real=MESES.map((_,m)=>INM.filter(r=>!esTercero(r)&&!["En captación"].includes(val(r,"estadoCom"))&&!(r.src==="captacion"&&val(r,"estadoCom")==="Retirado")&&String(val(r,"alta"))<=fin(m)).length);
+    p1.fuenteReal="Calculado con el registro de inmuebles: fichas captadas (no en captación ni de terceros) con fecha de incorporación hasta fin de mes."}
+  if(p2){p2.real=MESES.map((_,m)=>{const h=CRM.filter(c=>c.cerrada&&c.mes<=m).map(c=>c.dias),q=ops.filter(x=>x.op.f<=fin(m)).map(x=>{const r=qInm(x);return r&&val(r,"alta")?Math.max(0,Math.round((fD(x.op.f)-fD(val(r,"alta")))/DIA)):null}).filter(v=>v!=null),a=[...h,...q];return a.length?Math.round(a.reduce((t,v)=>t+v,0)/a.length*10)/10:0});
+    p2.fuenteReal="Calculado con el CRM: días medios entre la captación del inmueble y la firma de las operaciones cerradas hasta ese mes."}
+  if(c3){c3.real=MESES.map((_,m)=>{const h=CRM.filter(c=>c.cerrada&&c.mes<=m),q=ops.filter(x=>x.op.f<=fin(m)),n=h.length+q.length,ok=h.filter(c=>c.escrito).length+q.filter(x=>x.op.escrito!==false).length;return n?Math.round(ok/n*1000)/10:100});
+    c3.fuenteReal="Calculado con el CRM: operaciones cerradas con los gastos y condiciones entregados por escrito ÷ operaciones cerradas."}
+}
 const qInm=q=>inmId(q.inm);
 const qSim=q=>q.sim||(qInm(q)&&esSim(qInm(q)));
 
@@ -4517,7 +4567,7 @@ function abrirInm(id){
   const r=inmId(id);if(!r)return;IM.abierta=id;
   const v=k=>val(r,k),fs=fotosInm(r),B=bib(),op=v("op"),z=zonaCp(v("cp")),ter=esTercero(r),vis=!ter&&enPortal(r.id)&&r.src!=="cartera";
   const QI=CRMQ.filter(q=>q.inm===id),H=LS.get(GK.hist,[]).filter(h=>h.id===id);
-  const dl=[["Referencia",r.id],["Tipo",TIPOS[v("tipo")]||"—"],["Operación",op==="venta"?"Venta":"Alquiler"],["Dirección",v("direccion")],["Barrio y código postal",`${barrioDe(r)} · ${v("cp")}`],["Superficie",v("m2")+" m²"],["Habitaciones",v("hab")??"—"],["Baños",v("banos")??"—"],["Planta",v("planta")||"—"],["Ascensor",v("ascensor")==null?"—":v("ascensor")?"Sí":"No"],["Exterior",v("exterior")==null?"—":v("exterior")?"Sí":"No"],["Estado",v("estado")||"—"],["Fecha de incorporación",v("alta")?fLarga(new Date(v("alta")+"T12:00")):"—"]];
+  const dl=[["Referencia",r.id],["Tipo",TIPOS[v("tipo")]||"—"],["Operación",op==="venta"?"Venta":"Alquiler"],["Dirección",v("direccion")||"Pendiente de la visita"],["Barrio y código postal",`${barrioDe(r)} · ${v("cp")}`],["Superficie",v("m2")+" m²"],["Habitaciones",v("hab")??"—"],["Baños",v("banos")??"—"],["Planta",v("planta")||"—"],["Ascensor",v("ascensor")==null?"—":v("ascensor")?"Sí":"No"],["Exterior",v("exterior")==null?"—":v("exterior")?"Sí":"No"],["Estado",v("estado")||"—"],["Fecha de incorporación",v("alta")?fLarga(new Date(v("alta")+"T12:00")):"—"]];
   $("imIn").innerHTML=`<div class="pf-top"><button class="btn" type="button" data-imcerrar>← Volver</button><div class="im-acc">
      <button class="btn" type="button" id="imEd">Editar ficha</button>${vis?`<button class="btn" type="button" data-ficha="${r.id}">Ver en el portal</button>`:""}${r.src==="cartera"||v("enCartera")?`<a class="btn" href="#cartera" data-imcart="${r.id}">Ver en la cartera</a>`:""}
      <button class="x" type="button" data-imcerrar aria-label="Cerrar">×</button></div></div>
@@ -4562,7 +4612,7 @@ function abrirInm(id){
   setTimeout(()=>$("imIn").querySelector("[data-imcerrar]").focus(),30);
 }
 function cerrarInm(){$("imFicha").classList.remove("on");$("imFicha").setAttribute("aria-hidden","true");if(!$("ptFicha").classList.contains("on"))document.body.classList.remove("pf-abierta");IM.abierta=null}
-function refrescarModulos(){if(vista==="inmuebles")pintarInmuebles();else if(vista==="portal")pintarPortal();else if(vista==="cartera")pintarCartera();else if(vista==="crm")pintarCRM();else if(vista==="informes")pintarInformes()}
+function refrescarModulos(){recalcObjRegistro();if(vista==="inmuebles")pintarInmuebles();else if(vista==="portal")pintarPortal();else if(vista==="cartera")pintarCartera();else if(vista==="crm")pintarCRM();else if(vista==="informes")pintarInformes()}
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-inm]");if(a&&!e.target.closest("[data-imf],[data-imdoc]")){e.preventDefault();if($("ptFicha").classList.contains("on"))cerrarFichaPt();abrirInm(a.dataset.inm);return}
   if(e.target.closest("[data-imcerrar]")){cerrarInm();return}
@@ -4598,7 +4648,7 @@ function formInm(r){
     ${campo("gestion","Modalidad de gestión",selx("gestion",GESTION,v("gestion")||"Alquiler"))}
     ${campo("estadoCom","Estado comercial",selx("estadoCom",ESTCOM,v("estadoCom")||"En captación"))}
     ${campo("alta","Fecha de incorporación",inpx("alta",v("alta")||hoyISO(),'type="date" max="'+hoyISO()+'"'))}
-    ${nuevo||r.src==="alta"?`<div class="fm-c"><label>&nbsp;</label><label class="im-chk"><input type="checkbox" name="publicado" ${v("publicado")?"checked":""}> Publicar en el portal</label></div>`:""}
+    ${nuevo||r.src==="alta"||r.src==="captacion"?`<div class="fm-c"><label>&nbsp;</label><label class="im-chk"><input type="checkbox" name="publicado" ${v("publicado")?"checked":""}> Publicar en el portal</label></div>`:""}
    </div><div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">${nuevo?"Dar de alta":"Guardar cambios"}</button></div></form>`,760);
   const f=$("fmInm");
   const syncG=()=>{const op=f.op.value,g=f.gestion;[...g.options].forEach(o=>o.disabled=op==="venta"?!o.value.startsWith("Venta"):o.value.startsWith("Venta"));if(g.selectedOptions[0].disabled)g.value=op==="venta"?"Venta en exclusiva":"Alquiler"};
@@ -4662,7 +4712,7 @@ function pintarCRM(){
   const cer=CRMQ.filter(q=>q.est==="cerrada"),cerP=cer.filter(q=>!qSim(q));
   $("qK").innerHTML=[["Consultas abiertas",ab.length,`${CRMQ.length} registradas · ${CRMQ.filter(qSim).length} de demostración`],["Visitas en 7 días",sem.length,sem[0]?`La próxima: ${fDia(fD(sem[0].f))} a las ${sem[0].h}`:"Ninguna programada"],
     ["Recordatorios pendientes",ag.filter(a=>a.tipo==="rec").length,venc.length?`<span class="down">${venc.length} ${venc.length===1?"vencido":"vencidos"}</span>`:"Ninguno vencido"],
-    ["Operaciones cerradas",cer.length,`${cerP.length} propias · ${cer.length-cerP.length} simuladas`],["Conversión",CRMQ.length?num(cer.length/CRMQ.length*100,0)+" %":"—","De consulta a operación cerrada"]]
+    ["Operaciones cerradas",cer.length,`${cerP.length} ${cerP.length===1?"propia":"propias"} · ${cer.length-cerP.length} ${cer.length-cerP.length===1?"simulada":"simuladas"}`],["Conversión",CRMQ.length?num(cer.length/CRMQ.length*100,0)+" %":"—","De consulta a operación cerrada"]]
     .map(([l,v,s])=>`<div class="k"><div class="k-l">${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`).join("");
   segOn("qFil",QS.fil);
   const t=QS.txt.trim().toLowerCase();
@@ -4674,7 +4724,7 @@ function pintarCRM(){
   $("qAgenda").innerHTML=ag.length?`<ul class="q-ag">${ag.slice(0,12).map(a=>{const d=diasHasta(a.f);return `<li class="${d<0?"venc":d===0?"hoy":""}"><span class="q-agf"><b>${d===0?"Hoy":d===1?"Mañana":d<0?`Hace ${-d} d`:fDia(fD(a.f)).slice(0,-5)}</b>${a.h?`<span>${a.h}</span>`:""}</span><span><b>${a.tipo==="visita"?"Visita":"Recordatorio"}</b> · ${escR(a.x)}<br><button type="button" class="lnk" data-qsel="${a.q.id}">${a.q.id} · ${escR(a.q.cli.n)}</button></span></li>`}).join("")}</ul>`:`<p class="k-s">Nada pendiente.</p>`;
   const reach=[0,1,2,3,4,5].map(i=>CRMQ.filter(q=>alcanceQ(q)>=i).length),N=CRMQ.length||1,et=["Consulta recibida","Contactado","Visita programada","Visita realizada","Negociación","Operación cerrada"];
   $("qEmb").innerHTML=et.map((e,i)=>`<div class="emb-r"><span class="emb-n">${e}</span><span class="emb-b"><i style="width:${reach[i]/N*100}%"></i></span><b>${reach[i]}</b><span class="emb-p">${i&&reach[i-1]?num(reach[i]/reach[i-1]*100,0)+" % pasa":""}</span></div>`).join("")+
-    `<p class="k-s" style="margin-top:8px">${CRMQ.filter(q=>q.est==="perdida").length} perdidas. Incluye las consultas de demostración; el informe comercial permite separarlas.</p>`;
+    `<p class="k-s" style="margin-top:8px">${(n=>n===1?"1 perdida":n+" perdidas")(CRMQ.filter(q=>q.est==="perdida").length)}. Incluye las consultas de demostración; el informe comercial permite separarlas.</p>`;
 }
 function pintarDetQ(){
   const q=CRMQ.find(x=>x.id===QS.sel),el=$("qDet");
@@ -4775,10 +4825,11 @@ function formOperacion(q){
    ${campo("f","Fecha de firma",inpx("f",hoyISO(),'type="date" max="'+hoyISO()+'"'))}
    ${campo("precio",op==="venta"?"Precio de venta (€)":"Renta mensual firmada (€)",inpx("precio",pre,'type="number" min="1"'))}
    ${campo("hon","Honorarios de Cierzo Hogar (€)",inpx("hon",hon,'type="number" min="0"'),op==="venta"?"Por defecto, el 3 % del precio":"Por defecto, una mensualidad. En vivienda habitual los paga el propietario (Ley 12/2023).")}
+   <div class="fm-c full"><label class="im-chk"><input type="checkbox" name="escrito" checked> Se entregaron por escrito los gastos y condiciones antes de firmar (objetivo C3)</label></div>
    ${esSim(r)||qSim(q)?`<p class="fm-c full k-s">El inmueble o la consulta son de demostración: la operación se guarda como simulada y no se suma a las operaciones propias.</p>`:""}
    </div><div class="fm-pie"><button class="btn" type="button" data-gmcerrar>Cancelar</button><button class="btn pri" type="submit">Cerrar la operación</button></div></form>`,600);
   $("fmO").onsubmit=e=>{e.preventDefault();const f=e.target,E={};if(!f.f.value||f.f.value<q.f||f.f.value>hoyISO())E.f="Entre la fecha de la consulta y hoy.";if(!(+f.precio.value>0))E.precio="Indica el importe.";if(!(+f.hon.value>=0))E.hon="Indica los honorarios (0 si no hay).";if(!errores(f,E))return;
-    q.op={f:f.f.value,precio:+f.precio.value,hon:+f.hon.value,tipo:op};q.est="cerrada";
+    q.op={f:f.f.value,precio:+f.precio.value,hon:+f.hon.value,tipo:op,escrito:f.escrito.checked};q.est="cerrada";
     q.rec.forEach(x=>x.ok=true);guardarCRM();
     setCampo(r,"estadoCom",op==="venta"?"Vendido":"Alquilado");if(r.src==="cartera"&&op==="alquiler"){r.o.firmado=true}
     sincronizarAltas();cerrarDlg();pintarCRM();
@@ -4932,6 +4983,7 @@ function arqHTML(){
 }
 
 document.addEventListener("click",e=>{const c=e.target.closest("[data-cmp]");if(c){e.preventDefault();togCmp(c.dataset.cmp)}});
+recalcObjRegistro();
 
 /* =========================================================
    16. NAVEGACIÓN, SIDEBAR Y SEGMENTOS
