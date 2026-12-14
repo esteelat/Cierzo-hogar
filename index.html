@@ -1844,6 +1844,7 @@ body.pf-abierta{overflow:hidden}
 .org-p.n0{grid-column:1/-1;background:var(--brand);color:#fff;border-color:var(--brand)}.org-p.n0 .k-s,.org-p.n0 p{color:rgba(255,255,255,.8)}
 .org-p.n2{background:var(--soft-2)}
 @media (max-width:900px){.mvv,.org{grid-template-columns:1fr}}
+.crm-tab{margin:0 0 14px;display:inline-flex}
 </style>
 </head>
 <body>
@@ -1909,7 +1910,7 @@ body.pf-abierta{overflow:hidden}
     <a class="nav" href="#cartera" data-v="cartera"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg><span class="lbl">Cartera y rentabilidad</span></a>
     <a class="nav" href="#portal" data-v="portal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span class="lbl">Portal inmobiliario</span></a>
     <a class="nav" href="#crm" data-v="crm"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="lbl">Consultas y visitas</span></a>
-    <a class="nav" href="#comercial" data-v="comercial"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span class="lbl">Comercial y jóvenes</span></a>
+    <a class="nav" href="#comercial" data-v="comercial"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span class="lbl">Jóvenes y propietarios</span></a>
     <div class="sb-grp">INFORMACIÓN</div>
     <a class="nav" href="#informes" data-v="informes"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lbl">Informes</span></a>
     <div class="sb-foot">
@@ -2160,27 +2161,32 @@ body.pf-abierta{overflow:hidden}
       <section class="vista" id="v-crm">
         <div class="ph"><div><h2 class="ph-t">Consultas, visitas y seguimiento</h2><p>Cada consulta queda unida a un cliente, un inmueble, una fecha y un canal. De la consulta se pasa a la visita y de la visita a la operación sin volver a escribir los datos.</p><div class="chips" data-chips="crm"></div></div>
           <div class="im-acc"><button class="btn pri" type="button" id="qNueva">Nueva consulta</button></div></div>
+        <div class="seg crm-tab" data-seg="crmTab" aria-label="Qué ver"><button data-v="seg" class="on">Seguimiento de consultas</button><button data-v="hist">Histórico del año</button></div>
+        <div id="crmSeg">
         <div class="kstrip" id="qK" style="--n:5"></div>
         <div class="q-g"><div class="panel"><div class="q-bar"><div class="seg" data-seg="qFil" aria-label="Filtrar consultas"><button data-v="abiertas" class="on">Abiertas</button><button data-v="cerrada">Cerradas</button><button data-v="perdida">Perdidas</button><button data-v="todas">Todas</button></div>
             <input type="search" id="qBus" placeholder="Buscar cliente, inmueble o necesidad" aria-label="Buscar consultas"></div><div class="q-l" id="qLista"></div></div>
           <div class="panel" id="qDet" aria-live="polite"></div></div>
         <div class="g2e"><div class="panel"><div class="panel-h"><div><h2>Agenda</h2><p>Visitas programadas y recordatorios pendientes, por fecha</p></div></div><div id="qAgenda"></div></div>
-          <div class="panel"><div class="panel-h"><div><h2>Embudo de oportunidades</h2><p>Hasta qué etapa ha llegado cada consulta</p></div></div><div id="qEmb"></div></div></div>
+          <div class="panel"><div class="panel-h"><div><h2>Embudo de estas consultas</h2><p>Hasta qué etapa ha llegado cada consulta registrada</p></div></div><div id="qEmb"></div></div></div>
+        </div>
+        <div id="crmHist" hidden>
+        <div class="kstrip" id="cmK"></div>
+        <div class="panel mb"><div class="panel-h"><div><h2>Pipeline comercial</h2><p>Contactos simulados y anónimos de enero al mes elegido en la cabecera</p></div><div class="seg" data-seg="cmServ"><button data-v="todos" class="on">Todos</button><button data-v="Alquiler">Alquiler</button><button data-v="Compraventa">Compraventa</button></div></div><div class="kb" id="cmKb"></div></div>
+        <div class="g2"><div class="panel"><div class="panel-h"><div><h2>Embudo del año</h2><p>Cuántos contactos llegan a cada etapa</p></div></div><div id="cmEmb"></div></div>
+          <div class="panel"><div class="panel-h"><div><h2>Motivos de pérdida</h2><p>Operaciones que no siguieron adelante</p></div></div><div id="cmMot"></div></div></div>
+        <div class="panel mb"><div class="panel-h"><div><h2>Canales de captación</h2><p>Qué canal trae más contactos, visitas y operaciones cerradas</p></div></div><div class="tw" id="cmCan"></div></div>
+        </div>
       </section>
 
       <section class="vista" id="v-comercial">
-        <div class="ph"><div><h2 class="ph-t">De cada contacto a la firma</h2><p>Embudo comercial, canales y captación de propietarios con datos simulados, y un simulador de alquiler para los clientes jóvenes.</p><div class="chips" data-chips="comercial"></div></div></div>
-        <div class="kstrip" id="cmK"></div>
-        <div class="panel mb"><div class="panel-h"><div><h2>Pipeline comercial</h2><p>Histórico simulado y anónimo hasta el mes elegido. El seguimiento de cada consulta está en <a href="#crm">Consultas y visitas</a>.</p></div><div class="seg" data-seg="cmServ"><button data-v="todos" class="on">Todos</button><button data-v="Alquiler">Alquiler</button><button data-v="Compraventa">Compraventa</button></div></div><div class="kb" id="cmKb"></div></div>
-        <div class="g2"><div class="panel"><div class="panel-h"><div><h2>Embudo comercial</h2><p>Cuántos contactos llegan a cada etapa</p></div></div><div id="cmEmb"></div></div>
-          <div class="panel"><div class="panel-h"><div><h2>Motivos de pérdida</h2><p>Operaciones que no siguieron adelante</p></div></div><div id="cmMot"></div></div></div>
-        <div class="panel mb"><div class="panel-h"><div><h2>Canales de captación</h2><p>Qué canal trae más contactos, visitas y operaciones cerradas</p></div></div><div class="tw" id="cmCan"></div></div>
-        <div class="panel mb"><div class="panel-h"><div><h2>Captación de propietarios</h2><p>Oportunidades abiertas y próxima acción</p></div></div><div class="tw" id="cmCapt"></div></div>
+        <div class="ph"><div><h2 class="ph-t">Jóvenes y propietarios</h2><p>Simulador de alquiler para los clientes jóvenes y seguimiento de la captación de propietarios. El embudo, los canales y cada consulta están en <a href="#crm">Consultas y visitas</a>.</p><div class="chips" data-chips="comercial"></div></div></div>
         <div class="panel"><div class="panel-h"><div><h2>Simulador de alquiler para jóvenes</h2><p>Cuánto cuesta de verdad un piso, por persona y al entrar. Se puede usar con el cliente delante.</p></div></div>
           <div class="sj-top"><label>Ingresos netos al mes de cada persona (€) <input type="number" id="sjIng" min="1" step="50"></label><select id="sjCart" aria-label="Cargar un piso de la cartera"></select></div>
           <div class="sj-g" id="sjCols"></div>
           <p class="nota">En el alquiler de vivienda habitual, los honorarios de la inmobiliaria los paga el propietario (Ley 12/2023), por eso no aparecen aquí. La fianza legal es de un mes de renta; la garantía adicional no puede pasar de dos meses. El 30 % de los ingresos es una referencia habitual, no una norma.</p></div>
-      </section>
+        <div class="panel mb" style="margin-top:16px"><div class="panel-h"><div><h2>Captación de propietarios</h2><p>Oportunidades abiertas y próxima acción</p></div></div><div class="tw" id="cmCapt"></div></div>
+</section>
 
       <section class="vista" id="v-informes">
         <div class="ph"><div><h2 class="ph-t">Informe mensual de gestión</h2><p>Informe mensual de gestión para la dirección e informe de actividad comercial con los datos del registro y del CRM.</p><div class="chips" data-chips="informes"></div><div class="inf-tipo"><div class="seg" data-seg="infTipo" aria-label="Tipo de informe"><button data-v="gestion" class="on">Gestión mensual</button><button data-v="comercial">Actividad comercial</button></div><label class="of-jov" id="infSim" hidden><input type="checkbox" id="infSimC" checked> Incluir datos simulados</label></div></div>
@@ -2265,7 +2271,7 @@ const FUENTES={
 };
 const chip=k=>`<button type="button" class="chip ${FUENTES[k].estado}" data-fuente="${k}" title="Nivel ${FUENTES[k].nivel} (${NIVELES[FUENTES[k].nivel].n.toLowerCase()}). ${FUENTES[k].n}: ${ESTADOS[FUENTES[k].estado].d}"><span class="nv nv-${FUENTES[k].nivel}">${FUENTES[k].nivel}</span>${FUENTES[k].n.split(",")[0].split(" y ")[0]} · ${ESTADOS[FUENTES[k].estado].n.toLowerCase()}</button>`;
 const todoDefinitivo=ks=>ks.every(k=>FUENTES[k].estado==="definitivo");
-const CHIPS_VISTA={inmuebles:["registro"],crm:["registro"],dafo:["dafo"],modelo:["indicadores","mapa"],mercado:["mercado"],cartera:["cartera","mercado"],comercial:["comercial","presupuesto"],radar:["calendario","presupuesto"],dashboard:["presupuesto","real","indicadores"],presupuesto:["presupuesto","real"],tesoreria:["presupuesto","real"],simulador:["presupuesto","supuestos"],cmi:["indicadores","real","responsables"],mapa:["mapa","indicadores"],decisiones:["indicadores","real","responsables"],informes:["presupuesto","real","indicadores"]};
+const CHIPS_VISTA={inmuebles:["registro"],crm:["registro","comercial"],dafo:["dafo"],modelo:["indicadores","mapa"],mercado:["mercado"],cartera:["cartera","mercado"],comercial:["comercial"],radar:["calendario","presupuesto"],dashboard:["presupuesto","real","indicadores"],presupuesto:["presupuesto","real"],tesoreria:["presupuesto","real"],simulador:["presupuesto","supuestos"],cmi:["indicadores","real","responsables"],mapa:["mapa","indicadores"],decisiones:["indicadores","real","responsables"],informes:["presupuesto","real","indicadores"]};
 
 const SOCIOS=7;
 const LIN=[{k:"alq",n:"Alquiler",u:"operaciones"},{k:"comp",n:"Compraventa",u:"operaciones"},{k:"gest",n:"Gestión integral",u:"viviendas·mes"},{k:"adic",n:"Servicios adicionales",u:"servicios"}];
@@ -4641,7 +4647,7 @@ $("imImp").onchange=e=>{const file=e.target.files[0];if(!file)return;const fr=ne
   fr.readAsText(file);e.target.value=""};
 
 /* ===== Vista: consultas, visitas y seguimiento (CRM) ===== */
-const QS={sel:null,fil:"abiertas",txt:""};
+const QS={sel:null,fil:"abiertas",txt:""};let CRMT="seg";
 const ORD_EST={consulta:0,contactado:1,visita:2,visitado:3,negociacion:4,cerrada:5};
 const alcanceQ=q=>q.est!=="perdida"?ORD_EST[q.est]:(q.vis.some(v=>v.e==="realizada")?3:q.vis.length?2:q.acc.length?1:0);
 const dHoy=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
@@ -4694,6 +4700,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-qsel]");if
 document.querySelector('[data-seg="qFil"]').addEventListener("click",e=>{const b=e.target.closest("button");if(b){QS.fil=b.dataset.v;QS.sel=null;pintarCRM()}});
 $("qBus").oninput=e=>{QS.txt=e.target.value;pintarCRM()};
 $("qNueva").onclick=()=>formConsulta(null);
+document.querySelector('[data-seg="crmTab"]').addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;CRMT=b.dataset.v;segOn("crmTab",CRMT);$("crmSeg").hidden=CRMT!=="seg";$("crmHist").hidden=CRMT!=="hist";$("qNueva").hidden=CRMT!=="seg"});
 
 function formConsulta(q,inmPre){
   const nuevo=!q,opts=INM.filter(r=>!esTercero(r)).map(r=>[r.id,`${r.id} · ${tituloInm(r)} · ${eur(val(r,"precio"))}`]);
@@ -4929,13 +4936,13 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-cmp]");if(
 /* =========================================================
    16. NAVEGACIÓN, SIDEBAR Y SEGMENTOS
    ========================================================= */
-const VISTAS={inmuebles:"Inmuebles",crm:"Consultas y visitas",dashboard:"Dashboard ejecutivo",presupuesto:"Control presupuestario",tesoreria:"Tesorería",radar:"Radar de vencimientos",simulador:"Simulador",mercado:"Inteligencia Zaragoza",cartera:"Cartera y rentabilidad",portal:"Portal inmobiliario",comercial:"Comercial y jóvenes",dafo:"DAFO y CAME",cmi:"Cuadro de mando integral",mapa:"Mapa estratégico",decisiones:"Decisiones de gestión",informes:"Informes"};
+const VISTAS={inmuebles:"Inmuebles",crm:"Consultas y visitas",dashboard:"Dashboard ejecutivo",presupuesto:"Control presupuestario",tesoreria:"Tesorería",radar:"Radar de vencimientos",simulador:"Simulador",mercado:"Inteligencia Zaragoza",cartera:"Cartera y rentabilidad",portal:"Portal inmobiliario",comercial:"Jóvenes y propietarios",dafo:"DAFO y CAME",cmi:"Cuadro de mando integral",mapa:"Mapa estratégico",decisiones:"Decisiones de gestión",informes:"Informes"};
 const GRUPO={inmuebles:"Mercado y negocio",crm:"Mercado y negocio",dashboard:"General",presupuesto:"General",tesoreria:"General",radar:"General",simulador:"General",modelo:"Estrategia",mercado:"Mercado y negocio",cartera:"Mercado y negocio",portal:"Mercado y negocio",comercial:"Mercado y negocio",dafo:"Estrategia",cmi:"Estrategia",mapa:"Estrategia",decisiones:"Estrategia",informes:"Información"};
 function segOn(name,v){document.querySelectorAll(`[data-seg="${name}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 document.querySelectorAll("[data-seg]").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
   const n=sg.dataset.seg;UI[n]=b.dataset.v;segOn(n,b.dataset.v);
   if(n==="dbSerie")pintarDashboard();else if(n.startsWith("pb"))pintarPresupuesto();else if(n==="cmiEst")pintarCMI();else if(n==="decNiv")pintarDecisiones();else if(n==="mdTab"){MOD.tab=b.dataset.v;pintarModelo()}else if(n==="mkOp"){MK.op=b.dataset.v;MK.met=MK.op==="comp"?"vref":"alq";pintarMercado()}else if(n==="cmServ"){KBS.serv=b.dataset.v;pintarKanban()}else if(n==="crOp"){CR.op=b.dataset.v;pintarCartera()}else if(n==="rdFuente"){RD.fuente=b.dataset.v;RD.off=0;RD.sim={est:{},chk:{}};RD.sel=null;RD.modo="lista";RD.cats=new Set(RD_CK);pintarRadar()}}));
-function pintarVista(v){({dashboard:pintarDashboard,presupuesto:pintarPresupuesto,tesoreria:()=>{pintarTesoreria();pintarTesRadar()},radar:pintarRadar,modelo:pintarModelo,inmuebles:()=>{filtrosInm();pintarInmuebles()},crm:pintarCRM,mercado:()=>{pintarMercado();pintarCompZonas()},cartera:pintarCartera,portal:()=>pintarPortal(),comercial:pintarComercial,simulador:()=>pintarSim(false),dafo:()=>pintarDafo(),cmi:pintarCMI,mapa:()=>pintarMapa(),decisiones:pintarDecisiones,informes:pintarInformes})[v]();barraCmp()}
+function pintarVista(v){({dashboard:pintarDashboard,presupuesto:pintarPresupuesto,tesoreria:()=>{pintarTesoreria();pintarTesRadar()},radar:pintarRadar,modelo:pintarModelo,inmuebles:()=>{filtrosInm();pintarInmuebles()},crm:()=>{pintarCRM();pintarComercial();segOn("crmTab",CRMT);$("crmSeg").hidden=CRMT!=="seg";$("crmHist").hidden=CRMT!=="hist"},mercado:()=>{pintarMercado();pintarCompZonas()},cartera:pintarCartera,portal:()=>pintarPortal(),comercial:pintarComercial,simulador:()=>pintarSim(false),dafo:()=>pintarDafo(),cmi:pintarCMI,mapa:()=>pintarMapa(),decisiones:pintarDecisiones,informes:pintarInformes})[v]();barraCmp()}
 function pintarTodo(){pintarDecisiones();rdAvisos();bannerModelo();pintarVista(vista)}
 function ir(){
   const h=(location.hash||"#dashboard").slice(1);
