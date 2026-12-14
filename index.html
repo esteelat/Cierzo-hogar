@@ -2273,7 +2273,7 @@ const ESTADOS={
   definitivo:{n:"Definitivo",d:"Dato cerrado por el grupo y coherente con el trabajo final."}
 };
 const FUENTES={
-  presupuesto:{nivel:"B",n:"Presupuesto de ventas, costes e inversión",estado:"definitivo",apartado:"4. Presupuesto de tesorería (Hari y Alejandro)",uso:"Dirección, desviaciones, líneas de negocio, tesorería y simulador",pendiente:"Nada en los totales: precios, operaciones, capital de 140.000 €, inversión, IVA, cobros (191.518,80 €), pagos (145.594,60 €) y saldos de febrero y diciembre coinciden con el documento. El reparto mensual de operaciones y marketing lo ha hecho la app para cuadrar esos totales."},
+  presupuesto:{nivel:"B",n:"Presupuesto de ventas, costes e inversión",estado:"definitivo",apartado:"4. Presupuesto de tesorería y Excel del grupo (Hari y Alejandro)",uso:"Dirección, desviaciones, líneas de negocio, tesorería y simulador",pendiente:"Nada. Unidades, precios, costes, IVA y retenciones mes a mes salen del Excel del grupo y dan sus mismas cifras: cobros 191.518,80 €, pagos 145.597,60 €, mínimo de febrero 116.420,60 € y saldo final 185.921,20 €. El PDF dice 145.594,60 € y 185.924,20 €: 3 € de diferencia con el Excel."},
   real:{nivel:"A",n:"Resultados reales mes a mes",estado:"simulado",apartado:"Generado para la demostración (la empresa es ficticia)",uso:"Indicadores, desviaciones, alertas e informe",pendiente:"Se mantendrán simulados, pero recalculados a partir del presupuesto definitivo."},
   indicadores:{nivel:"C",n:"Objetivos, KPI, metas e iniciativas",estado:"definitivo",apartado:"7. Objetivos (Lara)",uso:"Cuadro de mando, alertas, mapa e informe",pendiente:"Nada en los objetivos. El valor real de cada indicador es simulado y la meta mensual intermedia la reparte la app."},
   dafo:{nivel:"C",n:"DAFO y CAME",estado:"definitivo",apartado:"5. DAFO y CAME (Paola)",uso:"Vista DAFO y CAME",pendiente:"Nada. La relación de cada acción con un objetivo del cuadro de mando es una propuesta de la app."},
@@ -2292,48 +2292,54 @@ const CHIPS_VISTA={inmuebles:["registro"],crm:["registro","comercial"],dafo:["da
 
 const SOCIOS=7;
 const LIN=[{k:"alq",n:"Alquiler",u:"operaciones"},{k:"comp",n:"Compraventa",u:"operaciones"},{k:"gest",n:"Gestión integral",u:"viviendas·mes"},{k:"adic",n:"Servicios adicionales",u:"servicios"}];
-/* Presupuesto de tesorería definitivo del grupo (apartado 4, Hari y Alejandro). Totales del documento: 98 alquileres a 680 €,
-   12 compraventas a 4.500 €, 290 viviendas·mes de gestión a 80 € y 76 servicios adicionales a 190 € (ventas de 158.280 € sin IVA).
-   El documento da los totales anuales; el reparto mensual lo ha hecho la app y cuadra con sus cobros, pagos y saldos (febrero 116.420,60 €
-   y diciembre 185.924,20 €). Importes de ventas y costes sin IVA; el IVA se suma en cobros y pagos. */
-const BASE={alq:[2,4,6,7,8,8,9,16,18,8,6,6],comp:[0,0,1,1,1,1,1,1,2,1,1,2],gest:[5,9,13,16,19,22,25,29,33,37,40,42],adic:[1,3,5,6,6,6,7,10,9,8,8,7]};
+/* Presupuesto de ventas y tesorería del grupo (Excel «Presupuesto_Tesoreria_y_Ventas_Cierzo_Hogar_2026_7Socios», Hari y Alejandro).
+   Unidades mensuales, precios y costes copiados de la hoja «1. Hipótesis y Volumen 2026». Ventas 158.280 € sin IVA; cobros 191.518,80 €;
+   pagos 145.597,60 €; mínimo de caja en febrero 116.420,60 €; saldo final 185.921,20 €. Importes sin IVA; el IVA se suma en cobros y pagos. */
+const BASE={alq:[2,3,4,5,6,8,11,17,19,11,7,5],comp:[0,0,1,1,1,2,1,0,1,2,2,1],gest:[5,8,11,14,18,22,26,31,35,38,40,42],adic:[2,3,4,5,6,8,9,10,11,8,6,4]};
 const PRECIO={alq:680,comp:4500,gest:80,adic:190};
-/* coste variable directo de cada línea (sin IVA) */
-const CV={alq:{tipo:"pct",v:0,n:"sin comisión por operación"},comp:{tipo:"pct",v:0,n:"sin comisión por operación"},gest:{tipo:"ud",v:8,n:"8 € por vivienda y mes en pequeñas incidencias"},adic:{tipo:"ud",v:60,n:"60 € por servicio de fotógrafo o certificador externo"}};
-/* Costes fijos sin IVA. Personal = nóminas de los 7 socios (apartado 4.3): base 4.200 €/mes, refuerzo de 1.050 €/mes de junio a diciembre y gratificación de 1.050 € en diciembre.
-   Seguros y gestoría van sin IVA. El reparto del marketing es el que hace cuadrar los pagos del documento. */
+/* El presupuesto del grupo no tiene costes variables por operación */
+const CV={alq:{tipo:"pct",v:0,n:"sin coste variable en el presupuesto"},comp:{tipo:"pct",v:0,n:"sin coste variable en el presupuesto"},gest:{tipo:"ud",v:0,n:"sin coste variable en el presupuesto"},adic:{tipo:"ud",v:0,n:"sin coste variable en el presupuesto"}};
+/* Costes fijos sin IVA (hoja 1 del Excel). Personal = nóminas de los 7 socios: base 4.200 €/mes, refuerzo de 1.050 €/mes desde junio y gratificación de 1.050 € en diciembre.
+   Local 1.520 € (alquiler hub, suministros y fibra), marketing 900 € (1.380 € de julio a septiembre), software 395 €, gestoría, seguro RC y gastos corrientes 350 €. */
 const IVA=0.21;
-const FIJOS={personal:[4200,4200,4200,4200,4200,5250,5250,5250,5250,5250,5250,6300],local:900,marketing:[652.13,600,1580.889,1580.889,1580.889,1580.889,2080.889,2080.889,2080.889,1580.889,1580.889,1580.889],software:350,suministros:150,seguros:400};
-const FIJ_IVA={personal:false,local:true,marketing:true,software:true,suministros:true,seguros:false};
+const FIJOS={personal:[4200,4200,4200,4200,4200,5250,5250,5250,5250,5250,5250,6300],local:1520,marketing:[900,900,900,900,900,900,1380,1380,1380,900,900,900],software:395,seguros:350};
+const FIJ_IVA={personal:false,local:true,marketing:true,software:true,seguros:true};
 const fijoMes=(k,m)=>Array.isArray(FIJOS[k])?FIJOS[k][m]:FIJOS[k];
-const FIJN={personal:"Personal",local:"Alquiler del local",marketing:"Marketing y portales",software:"Software y plataforma",suministros:"Suministros",seguros:"Seguros y gestoría"};
-/* Inversión inicial del documento de tesorería: 12.200 € + IVA y fianza del local de 1.500 € (16.262 € pagados en enero).
-   El reparto entre partidas es provisional. */
-const INV={reforma:{v:3500,a:10,n:"Adecuación y mobiliario del local"},equipos:{v:3000,a:4,n:"Equipos informáticos y de oficina"},plataforma:{v:5700,a:3,n:"MVP de la plataforma digital"}};
+const FIJN={personal:"Nóminas de los socios",local:"Local, suministros y fibra",marketing:"Marketing y portales",software:"Software, CRM y firma digital",seguros:"Gestoría, seguro RC y gastos corrientes"};
+/* Inversión inicial del Excel: 10.200 € + IVA (adecuación del local, MVP web/app y equipos) y fianza del local de 1.700 € (14.042 € en enero). Reparto entre partidas provisional. */
+const INV={reforma:{v:3500,a:10,n:"Adecuación del local"},equipos:{v:2500,a:4,n:"Equipos informáticos"},plataforma:{v:4200,a:3,n:"MVP web y app"}};
 const INV_T=sum(Object.values(INV).map(i=>i.v));
-const FIANZA=1500, GASTOS_INI=0, PAGO_INICIAL=INV_T*(1+IVA)+FIANZA; // 14.762 inversión con IVA + 1.500 fianza
+const FIANZA=1700, GASTOS_INI=0, PAGO_INICIAL=INV_T*(1+IVA)+FIANZA; // 12.342 inversión con IVA + 1.700 fianza
+const LOCAL_ARR=850; // parte de alquiler del local sujeta a retención del 19 % (modelo 115)
+/* Retenciones (modelos 111 y 115) y pago fraccionado del IS, como en el Excel: 12 % de las nóminas del trimestre + 19 % de 3 meses de alquiler
+   del local, en abril, julio y octubre (octubre suma 1.500 € de pago fraccionado) y 1.850 € en diciembre. */
+function retenciones(fijDet){return MESES.map((_,m)=>{
+  if(m===3||m===6||m===9){const q=m-3;return Math.round(sum([q,q+1,q+2].map(i=>fijDet[i].personal))*0.12+3*LOCAL_ARR*0.19+(m===9?1500:0))}
+  return m===11?1850:0})}
 const AMORT=sum(Object.values(INV).map(i=>i.v/(i.a*12)));
 const SUP={mkt:{paso:500,efecto:0.04,max:0.24},agente:{coste:2000,efecto:0.08,rampa:2},invAnios:5};
 const DEF={capt:0,precio:0,mkt:0,pers:0,mesPers:3,fijos:0,retraso:0,aport:140000,inv:0,mesInv:5,cobAj:0,pagAj:0}; // aport = capital inicial: 7 socios × 20.000 € (documento de tesorería)
 const cvLinea=(k,ing,u)=>CV[k].tipo==="pct"?ing*CV[k].v:u*CV[k].v;
-/* Caja con IVA: cobros = ventas × 1,21; pagos de proveedores con IVA; nóminas y seguros sin IVA;
-   liquidación del IVA (repercutido − soportado) en abril, julio y octubre; si sale a compensar, pasa al trimestre siguiente. */
+/* Caja como en el Excel del grupo: cobros = ventas × 1,21 (con el retraso que fije el simulador); pagos de gastos con IVA; nóminas sin IVA;
+   IVA (modelo 303) en abril, julio y octubre = (cobros − pagos con IVA del trimestre, más la inversión en el primero) × 21/121, sin negativos;
+   retenciones y pago fraccionado del IS según retenciones(). El IVA del cuarto trimestre se paga en enero de 2027. */
 function caja(r,aport,retraso=0,extra=null,aj=null){
-  const kc=1+((aj&&aj.cobAj)||0)/100,kp=1+((aj&&aj.pagAj)||0)/100;
-  const ivaRep=[],ivaSop=[],iva=[],cob=[],pag=[],saldo=[];let s=aport,comp=0;
+  const kc=1+((aj&&aj.cobAj)||0)/100,kp=1+((aj&&aj.pagAj)||0)/100,ret=retenciones(r.fijDet);
+  const ivaRep=[],ivaSop=[],iva=[],cob=[],pag=[],saldo=[],cobB=[],gasB=[];let s=aport;
   for(let m=0;m<12;m++){
     const im=m-retraso>=0?r.ing[m-retraso]:0;
     const conIva=r.cv[m]+sum(Object.keys(r.fijDet[m]).map(k=>FIJ_IVA[k]?r.fijDet[m][k]:0));
     const sinIva=r.fij[m]-sum(Object.keys(r.fijDet[m]).map(k=>FIJ_IVA[k]?r.fijDet[m][k]:0));
-    const inv=(m===0?INV_T:0)+(extra&&m===extra.mes?extra.v:0);
-    ivaRep.push(r.ing[m]*IVA);ivaSop.push((conIva+inv)*IVA);
+    const inv=(m===0?INV_T:0)+(extra&&m===extra.mes?extra.v:0),invC=inv*(1+IVA)+(m===0?FIANZA:0);
+    const cB=im*(1+IVA);cobB.push(cB);gasB.push(conIva*(1+IVA)+invC);
+    ivaRep.push(im*IVA);ivaSop.push((conIva+inv)*IVA);
     let liq=0;
-    if(m===3||m===6||m===9){const q=m-3;liq=sum(ivaRep.slice(q,q+3))-sum(ivaSop.slice(q,q+3))-comp;comp=0;if(liq<0){comp=-liq;liq=0}}
+    if(m===3||m===6||m===9){const q=m-3;liq=Math.max(0,(sum(cobB.slice(q,q+3))-sum(gasB.slice(q,q+3)))*IVA/(1+IVA))}
     iva.push(liq);
-    const c=im*(1+IVA)*kc,pg=((conIva+inv)*(1+IVA)+sinIva+(m===0?FIANZA:0)+liq)*kp;
+    const c=cB*kc,pg=(conIva*(1+IVA)+invC+sinIva+liq+ret[m])*kp;
     s+=c-pg;cob.push(c);pag.push(pg);saldo.push(s);
   }
-  Object.assign(r,{ivaRep,ivaSop,iva,cob,pag,saldo});return r;
+  Object.assign(r,{ivaRep,ivaSop,iva,ret,cob,pag,saldo});return r;
 }
 
 function modelo(p){
@@ -2372,18 +2378,17 @@ const PRES=modelo(DEF);
    2. RESULTADOS REALES · estado en FUENTES.real (simulados: empresa ficticia)
    ========================================================= */
 const REALD={
- alq:{u:[2,4,5,7,8,7,10,15,19,8,5,6],p:[670,680,680,690,680,670,680,690,700,680,670,680]},
- comp:{u:[0,0,1,1,1,1,1,1,2,1,1,2],p:[0,0,4400,4500,4600,4400,4500,4300,4550,4500,4450,4600]},
- gest:{u:[5,8,13,15,18,21,24,28,34,36,38,41],p:Array(12).fill(80)},
- adic:{u:[1,3,4,6,7,6,7,9,10,8,7,7],p:[190,190,185,190,190,190,190,185,190,190,190,190]}
+ alq:{u:[2,3,4,6,6,7,11,16,20,10,7,5],p:[670,680,680,690,680,670,680,690,700,680,670,680]},
+ comp:{u:[0,0,1,1,1,2,1,0,1,1,2,1],p:[0,0,4400,4500,4600,4400,4500,0,4550,4500,4450,4600]},
+ gest:{u:[5,8,11,13,17,21,25,30,35,37,39,41],p:Array(12).fill(80)},
+ adic:{u:[2,3,4,5,6,7,9,11,10,8,6,4],p:[190,190,185,190,190,190,190,185,190,190,190,190]}
 };
 const FIJ_REAL={
  personal:[4200,4200,4200,4200,4200,5250,5250,5250,5600,5250,5250,6300],
- local:Array(12).fill(900),
- marketing:[650,720,1500,1580,1600,1650,2100,1900,2300,1580,1500,1550],
- software:[350,350,350,410,410,410,410,410,410,410,410,410],
- suministros:[190,180,160,140,130,150,180,200,160,150,170,190],
- seguros:Array(12).fill(400)
+ local:[1520,1520,1540,1510,1500,1530,1560,1580,1540,1520,1530,1550],
+ marketing:[900,950,880,900,920,940,1380,1420,1400,900,880,900],
+ software:[395,395,395,430,430,430,430,430,430,430,430,430],
+ seguros:[350,350,350,350,380,350,350,350,350,350,350,350]
 };
 const REAL=(()=>{
   const L={};LIN.forEach(l=>L[l.k]={u:[],ing:[],cv:[],p:[]});
@@ -2779,9 +2784,9 @@ function pintarTesoreria(){
   const fila=(n,arr,neg,b)=>`<tr${b?' class="tot"':""}><td>${n}</td>${arr.map((v,i)=>`<td class="${i>m?"prev":""} ${neg&&v<0?"down":""}">${num(v)}</td>`).join("")}</tr>`;
   const sIni=MESES.map((_,i)=>i?prev[i-1]:ini);
   const src=i=>i<=m?REAL:PRES,conIva=(r,i)=>r.cv[i]+sum(Object.keys(r.fijDet[i]).map(k=>FIJ_IVA[k]?r.fijDet[i][k]:0));
-  const pv=MESES.map((_,i)=>conIva(src(i),i)*(1+IVA)),pn=MESES.map((_,i)=>src(i).fijDet[i].personal),ps=MESES.map((_,i)=>src(i).fijDet[i].seguros),
+  const pv=MESES.map((_,i)=>conIva(src(i),i)*(1+IVA)),pn=MESES.map((_,i)=>src(i).fijDet[i].personal),pr=MESES.map((_,i)=>src(i).ret[i]),
     pq=MESES.map((_,i)=>src(i).iva[i]),pi=MESES.map((_,i)=>i===0?PAGO_INICIAL:0);
-  $("tsTabla").innerHTML=`<table><thead><tr><th>€</th>${th}</tr></thead><tbody>${fila("Saldo inicial",sIni)}${fila("Cobros (IVA incluido)",cob)}<tr class="sec"><td colspan="13">Pagos</td></tr>${fila("Proveedores y gastos (IVA incluido)",pv)}${fila("Nóminas",pn)}${fila("Seguros y gestoría",ps)}${fila("Liquidación de IVA",pq)}${fila("Inversión inicial y fianza",pi)}${fila("Total pagos",pag)}${fila("Saldo final",prev,true,true)}</tbody></table>`;
+  $("tsTabla").innerHTML=`<table><thead><tr><th>€</th>${th}</tr></thead><tbody>${fila("Saldo inicial",sIni)}${fila("Cobros (IVA incluido)",cob)}<tr class="sec"><td colspan="13">Pagos</td></tr>${fila("Proveedores y gastos (IVA incluido)",pv)}${fila("Nóminas de los socios",pn)}${fila("Liquidación de IVA (modelo 303)",pq)}${fila("Retenciones IRPF y pago fraccionado IS",pr)}${fila("Inversión inicial y fianza",pi)}${fila("Total pagos",pag)}${fila("Saldo final",prev,true,true)}</tbody></table>`;
 }
 
 /* =========================================================
@@ -2851,13 +2856,13 @@ function pintarSim(cambio){
   $("tabla").innerHTML=`<table><thead><tr><th>€</th>${MESES.map(z=>`<th>${z}</th>`).join("")}<th>Total</th></tr></thead><tbody>${fl("Ingresos",r.ing)}${fl("Costes variables",r.cv)}${fl("Costes fijos",r.fij)}${fl("Amortización",r.amort)}${fl("Gastos de lanzamiento",r.ini)}${fl("Resultado",r.res,true)}${fl("Cobros",r.cob)}${fl("Pagos",r.pag)}${fl("Saldo final",r.saldo,true)}</tbody></table>
    <p class="nota">Saldo inicial: aportación de los socios, ${eur(r.capital)}. ${P.retraso?`Quedan ${eur(r.pendiente)} pendientes de cobro a final de año.`:""}</p>`;
 }
-$("supuestos").innerHTML=`<p>Los importes salen del presupuesto de tesorería del grupo (apartado 4, estado: ${ESTADOS[FUENTES.presupuesto.estado].n.toLowerCase()}). El reparto mensual lo ha hecho la app para cuadrar con los totales del documento.</p><ul>
+$("supuestos").innerHTML=`<p>Los importes salen del presupuesto de tesorería del grupo (apartado 4, estado: ${ESTADOS[FUENTES.presupuesto.estado].n.toLowerCase()}). El reparto mes a mes es el del Excel del grupo.</p><ul>
  <li>Precios: alquiler ${eur(PRECIO.alq)} por operación, compraventa ${eur(PRECIO.comp)} (3 % de una vivienda de 150.000 €), gestión integral ${eur(PRECIO.gest)} por vivienda y mes, servicios adicionales ${eur(PRECIO.adic)}.</li>
  <li>Costes variables: ${LIN.map(l=>`${l.n.toLowerCase()}, ${CV[l.k].n}`).join("; ")}.</li>
  <li>Costes fijos de enero: ${Object.keys(FIJOS).map(k=>`${FIJN[k].toLowerCase()} ${eur(fijoMes(k,0))}`).join(", ")} (total ${eur(sum(Object.keys(FIJOS).map(k=>fijoMes(k,0))))} al mes). Nóminas de los 7 socios (58.800 € al año): base de 4.200 € al mes (600 € por socio), refuerzo operativo de 1.050 € al mes de junio a diciembre (150 € por socio) y gratificación por objetivos de 1.050 € en diciembre. El marketing sube 500 € de julio a septiembre.</li>
  <li>Pago inicial de ${eur(PAGO_INICIAL)} en enero: ${Object.values(INV).map(i=>`${i.n.toLowerCase()} ${eur(i.v)} (amortización en ${i.a} años)`).join(", ")} y fianza del local ${eur(FIANZA)} (no es gasto)${GASTOS_INI?` y ${eur(GASTOS_INI)} de lanzamiento y constitución (gasto de enero)`:""}. La inversión (${eur(INV_T)} sin IVA) es la del documento; el reparto entre partidas es provisional. Amortización mensual: ${eur(AMORT)}.</li>
  <li>Marketing adicional: +${SUP.mkt.efecto*100} % de operaciones por cada ${eur(SUP.mkt.paso)} al mes (máx. +${SUP.mkt.max*100} %). Agentes nuevos: ${eur(SUP.agente.coste)} al mes y +${SUP.agente.efecto*100} % de operaciones a los ${SUP.agente.rampa} meses.</li>
- <li>IVA del 21 %: se cobra en las ventas y se paga en local, marketing, software, suministros, costes variables e inversión. Nóminas y seguros van sin IVA. El IVA se liquida en abril, julio y octubre; si un trimestre sale a compensar, se descuenta en el siguiente.</li>\n <li>Punto muerto = (costes fijos + amortización) / 12 / margen de contribución, sin IVA. No incluye el impuesto sobre sociedades.</li></ul>`;
+ <li>IVA del 21 %: se cobra en las ventas y se paga en el local, marketing, software, gestoría e inversión; las nóminas van sin IVA. Como en el Excel, el IVA se liquida en abril, julio y octubre (cobros menos pagos con IVA del trimestre × 21/121, nunca negativo) y el del cuarto trimestre queda para enero de 2027. Retenciones de IRPF (12 % de nóminas y 19 % del alquiler del local) y pago fraccionado del IS: ${eur(sum(PRES.ret))} en el año.</li>\n <li>Punto muerto = (costes fijos + amortización) / 12 / margen de contribución, sin IVA. No incluye el impuesto sobre sociedades.</li></ul>`;
 
 /* =========================================================
    11. CUADRO DE MANDO INTEGRAL Y FICHA
@@ -3132,8 +3137,8 @@ const PREP={
 /* ---------- Generador de vencimientos ---------- */
 function ivaTrimestre(y,q){ // IVA repercutido − soportado del trimestre según el presupuesto (apartado 4)
   if(y!==AÑO_PRES)return null;
-  const ms=[q*3,q*3+1,q*3+2];
-  return Math.round(sum(ms.map(m=>PRES.ivaRep[m]))-sum(ms.map(m=>PRES.ivaSop[m])));
+  if(q<3)return Math.round(PRES.iva[q*3+3]);
+  const ms=[9,10,11];return Math.round(Math.max(0,sum(ms.map(m=>PRES.cob[m]))-sum(ms.map(m=>PRES.pag[m]-PRES.fijDet[m].personal-PRES.ret[m])))*IVA/(1+IVA));
 }
 function generar(base){
   const out=new Map(),add=e=>{if(!out.has(e.id))out.set(e.id,e)};
@@ -3144,7 +3149,6 @@ function generar(base){
     const p=enPres(y,m),mn=MESL[m],ma=MESL[(m+11)%12];
     const imp=(v)=>p?Math.round(v):null;
     add({id:`alq-local-${y}-${m}`,cat:"pag",t:"Alquiler del local",con:"Arrendador del local",tipo:"Pago domiciliado",f:fin(y,m,5),imp:imp(p&&PRES.fijDet[m].local),mov:"salida",resp:RESP.fin,prep:"pago",obs:"Importe sin IVA. La factura lleva IVA y retención del 19 %, que se ingresa con el modelo 115."});
-    add({id:`suministros-${y}-${m}`,cat:"pag",t:"Suministros",con:"Luz, agua e internet",tipo:"Pago domiciliado",f:fin(y,m,15),imp:imp(p&&PRES.fijDet[m].suministros),mov:"salida",resp:RESP.fin,prep:"pago"});
     add({id:`portales-${y}-${m}`,cat:"prov",t:"Portales inmobiliarios y marketing",con:"Portales y campañas digitales",tipo:"Pago a proveedor",f:fin(y,m,1),imp:imp(p&&PRES.fijDet[m].marketing),mov:"salida",resp:RESP.mk,prep:"pago",obs:m>=6&&m<=8?"Incluye el refuerzo de marketing de la campaña de verano.":""});
     add({id:`software-${y}-${m}`,cat:"prov",t:"Software, CRM y plataforma",con:"Proveedores tecnológicos",tipo:"Pago a proveedor",f:fin(y,m,1),imp:imp(p&&PRES.fijDet[m].software),mov:"salida",resp:RESP.tec,prep:"pago"});
     add({id:`gestoria-${y}-${m}`,cat:"prov",t:"Gestoría y seguros",con:"Gestoría y aseguradora",tipo:"Pago a proveedor",f:fin(y,m,10),imp:imp(p&&PRES.fijDet[m].seguros),mov:"salida",resp:RESP.fin,prep:"pago"});
@@ -3165,7 +3169,7 @@ function generar(base){
     /* trimestrales */
     if([0,3,6,9].includes(m)){const q=(m/3+3)%4,yq=m===0?y-1:y,lbl=`${q+1}T ${yq}`;
       const iv=ivaTrimestre(yq,q);
-      add({id:`303-${yq}-${q}`,cat:"fis",t:`IVA trimestral · modelo 303 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,m===0?30:20),imp:iv===null?null:Math.max(iv,0),impN:iv!==null&&iv<0?`Saldo a compensar ≈ ${eur(-iv)}`:null,est:true,mov:iv&&iv>0?"salida":null,resp:RESP.fin,prep:"iva",obs:"Importe del presupuesto de tesorería: IVA repercutido menos soportado del trimestre (el saldo a compensar pasa al siguiente). El importe real lo dará la gestoría."});
+      add({id:`303-${yq}-${q}`,cat:"fis",t:`IVA trimestral · modelo 303 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,m===0?30:20),imp:iv===null?null:Math.max(iv,0),impN:iv!==null&&iv<0?`Saldo a compensar ≈ ${eur(-iv)}`:null,est:true,mov:iv&&iv>0?"salida":null,resp:RESP.fin,prep:"iva",obs:"Importe del presupuesto de tesorería, calculado como en el Excel del grupo: cobros menos pagos con IVA del trimestre × 21/121. El importe real lo dará la gestoría."});
       add({id:`115-${yq}-${q}`,cat:"fis",t:`Retenciones del local · modelo 115 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,20),imp:yq===AÑO_PRES?Math.round(0.19*sum([q*3,q*3+1,q*3+2].map(k=>PRES.fijDet[k].local))):null,mov:"salida",resp:RESP.fin,prep:"ret",obs:"19 % del alquiler del local del trimestre."});
       add({id:`111-${yq}-${q}`,cat:"fis",t:`Retenciones de nóminas · modelo 111 (${lbl})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,m,20),imp:null,mov:"salida",resp:RESP.fin,prep:"ret",obs:"El importe depende de las nóminas reales del trimestre; el presupuesto no lo separa."});
       add({id:`rev-pres-${y}-${m}`,cat:"pre",t:"Revisión trimestral del presupuesto",con:`Cierre del ${lbl}`,tipo:"Presupuestos",f:habilSig(y,m,15),imp:null,mov:null,resp:RESP.fin,prep:"presu",link:"#simulador"});}
@@ -3176,7 +3180,7 @@ function generar(base){
     if(m===2)add({id:`formular-${y}`,cat:"fis",t:`Formular las cuentas anuales (${y-1})`,con:"Órgano de administración",tipo:"Obligación mercantil",f:fin(y,2,31),imp:null,mov:null,resp:RESP.dg,prep:"mercantil",obs:y-1<AÑO_PRES?"No aplica: la empresa empieza a operar en "+AÑO_PRES+".":""});
     if(m===3)add({id:`poliza-${y}`,cat:"fin",t:"Decidir si se pide una póliza de crédito",con:"Antes de la campaña de verano",tipo:"Decisión de financiación",f:fin(y,3,30),imp:null,mov:null,resp:RESP.fin,prep:"presu",obs:"El presupuesto no usa financiación externa. Conviene revisarlo con el escenario pesimista del simulador.",link:"#simulador"});
     if(m===5){add({id:`junta-${y}`,cat:"reu",t:`Junta general: aprobar las cuentas (${y-1})`,con:"Socios",tipo:"Reunión de socios",f:fin(y,5,30),imp:null,mov:null,resp:RESP.dg,prep:"mercantil"});
-      add({id:`campana-${y}`,cat:"cli",t:"Preparar la campaña de estudiantes",con:"Picos de agosto y septiembre",tipo:"Operación con clientes",f:fin(y,5,15),imp:null,mov:null,resp:RESP.com,prep:"general",obs:"En el presupuesto, agosto y septiembre concentran 34 de los 98 alquileres del año."});}
+      add({id:`campana-${y}`,cat:"cli",t:"Preparar la campaña de estudiantes",con:"Picos de agosto y septiembre",tipo:"Operación con clientes",f:fin(y,5,15),imp:null,mov:null,resp:RESP.com,prep:"general",obs:`En el presupuesto, agosto y septiembre concentran ${BASE.alq[7]+BASE.alq[8]} de los ${sum(BASE.alq)} alquileres del año.`});}
     if(m===6){add({id:`200-${y}`,cat:"fis",t:`Impuesto sobre Sociedades · modelo 200 (${y-1})`,con:"Agencia Tributaria",tipo:"Obligación fiscal",f:habilSig(y,6,25),imp:null,mov:"salida",resp:RESP.fin,prep:"anual"});
       add({id:`deposito-${y}`,cat:"fis",t:`Depositar las cuentas anuales (${y-1})`,con:"Registro Mercantil",tipo:"Obligación mercantil",f:fin(y,6,30),imp:null,mov:null,resp:RESP.dg,prep:"mercantil"});}
     if(m===10)add({id:`borrador-pres-${y}`,cat:"pre",t:`Primer borrador del presupuesto ${y+1}`,con:"Ventas, costes y tesorería",tipo:"Presupuestos",f:fin(y,10,30),imp:null,mov:null,resp:RESP.fin,prep:"presu"});
