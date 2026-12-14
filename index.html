@@ -1524,6 +1524,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 .inm-img.foto{aspect-ratio:3/2;object-fit:cover;width:100%;display:block}
 .fi-foto{width:100%;aspect-ratio:16/9;max-height:240px;object-fit:cover;border-radius:10px;display:block;margin:4px 0 6px}
+.inm-img.foto.es-collage,.fi-foto.es-collage{object-fit:contain;background:#F3EFE7}
 .fi-cap{font-size:11px;color:var(--muted);margin:0 0 6px}
 
 .md-cmp{display:grid;gap:8px;margin:2px 0 18px}
@@ -3804,7 +3805,14 @@ $("mkM2").oninput=e=>{MK.minM2=+e.target.value;pintarMercado()};
    ========================================================= */
 const CART=JSON.parse($("datos-cartera").textContent).inmuebles;
 const IMG=JSON.parse($("datos-img").textContent); // imágenes generadas con IA (Canva), no son los pisos reales
-const fotoDe=c=>IMG[["salon","dormitorio","cocina"][CART.indexOf(c)%3]];
+/* Fotos de muestra de la cartera (imágenes de la biblioteca, generadas con IA; no son de cada inmueble).
+   Los collages se enseñan enteros. Se pueden cambiar desde la ficha del inmueble o la biblioteca. */
+const FOTOS_CART={"CH-01":["s3","k6"],"CH-02":["s1","k8"],"CH-03":["salon","k9"],"CH-04":["c2","k1"],"CH-05":["dormitorio","cocina"],"CH-06":["s4","k2"],
+  "CH-07":["c3","k5"],"CH-08":["s2","k3"],"CH-09":["c1","k4"],"CH-10":["c4","k7"],"CH-11":["c5","k1"],"CH-12":["s3","k2"]};
+CART.forEach(c=>{if(!c.fotos)c.fotos=FOTOS_CART[c.id]||[]});
+const fotoPri=c=>{const f=fotosDe(c)[0];return f?bib()[f]:null};
+const fotoDe=c=>{const f=fotoPri(c);return f?f.src:IMG[["salon","dormitorio","cocina"][CART.indexOf(c)%3]]};
+const fotoCls=c=>{const f=fotoPri(c);return f&&f.tipo==="collage"?" es-collage":""};
 const PREC_REG=MERC.ciudad.filter(c=>c.ind==="Precio registral de la vivienda").slice(-1)[0].valor; // €/m², toda la ciudad
 const CUOTA_GI=PRECIO.gest; // 80 €/mes, presupuesto de tesorería
 const IDX_F={ubic:"Ubicación",precio:"Competitividad del precio",estado:"Estado",caract:"Características",demanda:"Demanda de la zona",joven:"Adecuación a jóvenes",rent:"Rentabilidad potencial"};
@@ -3865,7 +3873,7 @@ function fachada(c){
 function anillo(v10){const p=Math.max(0,Math.min(10,v10))*10,c=v10>=7?"#2F8F6F":v10>=5.5?"#C9A15B":"#C0614F";return `<span class="ring" style="--p:${p};--c:${c}" title="Índice de atractivo ${num(v10,1)} de 10">${num(v10,1)}</span>`}
 function etiquetaPrecio(d){return d>5?`<span class="pz alto">Por encima de la referencia</span>`:d<-5?`<span class="pz bajo">Por debajo de la referencia</span>`:`<span class="pz ok">Precio ajustado</span>`}
 function tarjetaInm(c,e,i){return `<article class="inm ${c.id===CR.sel?"on":""}" data-inm="${c.id}" tabindex="0" role="button" aria-label="${c.id}, ${escR(c.desc)}">
-  <div class="inm-f"><img class="inm-img foto" src="${fotoDe(c)}" alt="" loading="lazy"><span class="inm-tag">${c.estadoCom}</span><span class="inm-il ia">imagen IA</span></div>
+  <div class="inm-f"><img class="inm-img foto${fotoCls(c)}" src="${fotoDe(c)}" alt="" loading="lazy"><span class="inm-tag">${c.estadoCom}</span><span class="inm-il ia">imagen IA</span></div>
   <div class="inm-b"><div class="inm-t"><div><b>${escR(c.desc)}</b><span>${c.id} · ${escR(e.z.n)}</span></div>${anillo(i.total/10)}</div>
    <div class="inm-p"><b>${c.op==="Venta"?eur(c.precio):eur(c.precio)+"<small>/mes</small>"}</b><span>${c.m2} m² · ${c.hab} hab.</span></div>
    ${etiquetaPrecio(e.difZona)}${e.extra?`<span class="pz alto">Gasto extraordinario</span>`:""}</div></article>`}
@@ -3879,7 +3887,7 @@ function pintarFichaInm(){
   const fuertes=Object.keys(IDX_F).filter(k=>ix.f[k]>=75),debiles=Object.keys(IDX_F).filter(k=>ix.f[k]<=45);
   const bar=(l,v)=>`<div class="ix-r"><span>${l}</span><span class="ix-b"><i style="width:${v}%"></i></span><b>${num(v,0)}</b></div>`;
   $("crFichaB").innerHTML=`<div class="fz-h"><div><span class="k-s">${c.id} · ${e.z.cp} ${e.z.n}</span><h3>${c.desc}</h3></div><span class="chip simulado" style="cursor:default">Simulado</span></div>
-   <img class="fi-foto" src="${fotoDe(c)}" alt=""><p class="fi-cap">Imagen generada con IA para la demostración; no es una foto del inmueble.</p>
+   <img class="fi-foto${fotoCls(c)}" src="${fotoDe(c)}" alt=""><p class="fi-cap">Imagen generada con IA para la demostración; no es una foto del inmueble. Se cambia desde su <button type="button" class="lnk" data-inm="${c.id}">ficha del registro</button>.</p>
    <dl class="fz-dl"><dt>Operación</dt><dd>${c.op} · ${c.estadoCom}${c.dias?` · ${c.dias} días publicado`:""}</dd><dt>Propietario</dt><dd>${c.prop}</dd>
     <dt>Características</dt><dd>${c.m2} m² · ${c.hab} hab. · ${c.banos} ${c.banos===1?"baño":"baños"} · ${c.estado} · ${c.ascensor?"con":"sin"} ascensor · ${c.terraza?"con terraza":"sin terraza"} · certificado ${c.cee}</dd>
     <dt>Precio</dt><dd><b>${venta?eur(c.precio):eur(c.precio)+" al mes"}</b> · ${num(e.m2p,venta?0:1)} €/m² · ${venta?`precio registral de la ciudad ${num(PREC_REG)} €/m²`:`contratos nuevos de la zona ${num(e.refM2,1)} €/m²`} (${e.difZona>=0?"+":""}${num(e.difZona,0)} %)</dd>
@@ -4515,7 +4523,7 @@ function abrirInm(id){
    <div class="im-cols"><div>
     <section class="im-s"><h3>Datos del inmueble</h3><dl class="pf-dl">${dl.map(([k,x])=>`<div><dt>${k}</dt><dd>${escR(String(x))}</dd></div>`).join("")}</dl></section>
     <section class="im-s"><h3>Descripción</h3><p>${escR(v("desc")||"Sin descripción.")}</p><h3>Características y equipamiento</h3>${(v("caract")||[]).length?`<ul class="pf-ul">${v("caract").map(c=>`<li>${escR(c)}</li>`).join("")}</ul>`:`<p class="k-s">Sin características anotadas.</p>`}</section>
-    <section class="im-s"><h3>Fotografías <span class="k-s">${fs.length}</span></h3>${ter?`<p class="k-s">Los anuncios de terceros no llevan fotos en el registro: se consultan en su web de origen.</p>`:`<div class="im-fotos">${fs.map((fid,j)=>`<figure class="${B[fid].tipo==="collage"?"es-collage":""}"><button type="button" class="pt-bimg" data-lb="${fid}" aria-label="Ver ${escR(B[fid].n||fid)}">${imgTag(fid,'loading="lazy"')}</button><figcaption>${j===0?"<b>Principal</b> · ":""}${escR(imgMeta(fid).est.join(", "))}
+    <section class="im-s"><h3>Fotografías <span class="k-s">${fs.length}</span></h3>${esSim(r)&&fs.length?`<p class="k-s">Fotos de muestra generadas con IA: no son de este inmueble.</p>`:""}${ter?`<p class="k-s">Los anuncios de terceros no llevan fotos en el registro: se consultan en su web de origen.</p>`:`<div class="im-fotos">${fs.map((fid,j)=>`<figure class="${B[fid].tipo==="collage"?"es-collage":""}"><button type="button" class="pt-bimg" data-lb="${fid}" aria-label="Ver ${escR(B[fid].n||fid)}">${imgTag(fid,'loading="lazy"')}</button><figcaption>${j===0?"<b>Principal</b> · ":""}${escR(imgMeta(fid).est.join(", "))}
        <span class="im-fb">${j?`<button type="button" class="lnk" data-imf="pri" data-j="${j}">Principal</button>`:""}<button type="button" class="lnk" data-imf="del" data-j="${j}">Quitar</button></span></figcaption></figure>`).join("")||`<p class="k-s">Todavía no tiene fotos.</p>`}</div>
      <div class="im-acc" style="margin-top:8px"><label class="pf-add">Añadir desde la biblioteca <select id="imFAdd"><option value="">Elige una imagen…</option>${Object.entries(B).filter(([fid])=>!fs.includes(fid)).map(([fid,x])=>`<option value="${fid}">${escR(x.n||fid)} · ${escR(imgMeta(fid).est.join(", "))}</option>`).join("")}</select></label><label class="btn pf-up">Subir una foto<input type="file" accept="image/*" id="imFUp" hidden></label></div>`}</section>
     <section class="im-s"><h3>Documentación</h3>${(v("docs")||[]).length?`<ul class="im-docs">${v("docs").map((d,j)=>`<li><b>${escR(d.n)}</b><span class="k-s">${escR(d.t||"")} · ${d.f?fDia(new Date(d.f+"T12:00")):""}</span><button type="button" class="lnk" data-imdoc="${j}">Quitar</button></li>`).join("")}</ul>`:`<p class="k-s">Sin documentos anotados.</p>`}
